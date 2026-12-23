@@ -1,0 +1,116 @@
+.pastel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pastel-banner {
+  border-radius: var(--radius-lg);
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.pastel-banner--lavender {
+  background: var(--color-primary-pastel);
+}
+
+.pastel-banner--lilac {
+  background: var(--color-primary-lilac);
+}
+
+.pastel-banner--reverse .pastel-banner__copy {
+  order: -1;
+}
+
+.pastel-banner__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pastel-banner__insert {
+  width: 100%;
+  min-height: 290px;
+  border-radius: 20px;
+  background: #FEFEFE;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.pastel-banner__badge-card {
+  position: absolute;
+  left: -14px;
+  top: 20px;
+  background: var(--color-primary);
+  color: #FEFEFE;
+  border-radius: 14px;
+  padding: 12px 16px;
+  box-shadow: var(--shadow-sm);
+  max-width: 170px;
+}
+
+.pastel-banner__badge-title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pastel-banner__badge-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  opacity: 0.88;
+}
+
+.pastel-banner__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pastel-banner__title {
+  margin: 0;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 900px) {
+  .pastel-banner {
+    grid-template-columns: 1fr;
+    padding: 26px 20px;
+    gap: 24px;
+  }
+
+  .pastel-banner--reverse .pastel-banner__copy {
+    order: 0;
+  }
+
+  .pastel-banner__badge-card {
+    position: static;
+    margin-bottom: 12px;
+    max-width: 100%;
+  }
+
+  .pastel-banner__visual {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pastel-banner__insert {
+    min-height: 200px;
+  }
+}

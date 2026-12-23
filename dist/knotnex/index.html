@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/knotnex/images/knotnex-logo.png" />
+    <title>KnotNex — Your Ability. Your Voice. Your Opportunities.</title>
+    <meta
+      name="description"
+      content="A space to connect with people, showcase your talents, discover opportunities, and be part of an inclusive community."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/knotnex/assets/index-L9NTUkfd.js"></script>
+    <link rel="stylesheet" crossorigin href="/knotnex/assets/index-DaYBQrUg.css">
+    <style>
+      header, nav, footer { display: none !important; }
+
+      /* ================================================================
+         KnotKnex Motion & Interactive Polish
+         ================================================================ */
+      html {
+        scroll-behavior: smooth;
+      }
+
+      /* 1. Hero Entrance Choreography */
+      @keyframes knFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(28px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes knPopIn {
+        0% {
+          opacity: 0;
+          transform: translateY(34px) scale(0.94);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes knSlideLeft {
+        from {
+          opacity: 0;
+          transform: translateX(-32px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes knSlideRight {
+        from {
+          opacity: 0;
+          transform: translateX(32px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      @keyframes knFloatA {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-9px); }
+      }
+
+      @keyframes knFloatB {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(8px); }
+      }
+
+      @keyframes knArchPulse {
+        0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.92; }
+        50% { transform: translateX(-50%) scale(1.035); opacity: 1; }
+      }
+
+      @keyframes knShimmer {
+        0% { transform: translateX(-140%) skewX(-18deg); }
+        100% { transform: translateX(260%) skewX(-18deg); }
+      }
+
+      @keyframes knGradientShift {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .hero__intro {
+        animation: knFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+
+      .hero__phone-center {
+        animation: knPopIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+      }
+
+      .hero__float-col--left {
+        animation: knSlideLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+      }
+
+      .hero__float-col--right {
+        animation: knSlideRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+      }
+
+      .hero__arch {
+        animation: knArchPulse 6.5s ease-in-out infinite;
+      }
+
+      /* Gentle ambient bob on floating hero cards */
+      .hero__float-col--left .hero-mini-card,
+      .hero__float-col--left .hero-stat-card {
+        animation: knFloatA 5.2s ease-in-out infinite;
+      }
+
+      .hero__float-col--right .hero-mini-card,
+      .hero__float-col--right .hero-stat-card {
+        animation: knFloatB 5.8s ease-in-out infinite;
+      }
+
+      .hero__float-col--left > *:nth-child(2),
+      .hero__float-col--right > *:nth-child(2) {
+        animation-delay: 0.9s;
+      }
+
+      /* Shimmer sweep on Hero CTA pill */
+      .hero__cta-pill {
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease !important;
+      }
+
+      .hero__cta-pill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 42%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+        transform: translateX(-140%) skewX(-18deg);
+        animation: knShimmer 4.2s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .hero__cta-pill:hover {
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 14px 32px rgba(27, 46, 35, 0.22);
+      }
+
+      .hero__cta-circle {
+        transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+      }
+
+      .hero__cta-group:hover .hero__cta-circle {
+        transform: rotate(12deg) scale(1.08);
+      }
+
+      /* Subtle interactive hover on hero strip pills */
+      .hero-strip__item {
+        transition: transform 0.25s ease, color 0.25s ease;
+      }
+
+      .hero-strip__item:hover {
+        transform: translateY(-2px);
+      }
+
+      /* 2. Scroll-triggered reveal system (synced from parent scroll) */
+      .kn-reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform, opacity;
+      }
+
+      .kn-reveal.kn-inview {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 3. Interactive card lift, glow & icon spring on every section */
+      .benchmark-card,
+      .opps-mini-card,
+      .community-card,
+      .pastel-banner,
+      .orgs-center-card,
+      .orgs-lavender-panel__item {
+        transition:
+          transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.28s ease !important;
+      }
+
+      .benchmark-card:hover,
+      .opps-mini-card:hover,
+      .community-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 22px 44px rgba(24, 34, 48, 0.12) !important;
+      }
+
+      .pastel-banner:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 26px 56px rgba(34, 40, 62, 0.12) !important;
+      }
+
+      .benchmark-card__icon {
+        transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      .benchmark-card:hover .benchmark-card__icon {
+        transform: scale(1.14) rotate(-6deg);
+      }
+
+      .community-card__action {
+        transition: transform 0.25s ease, gap 0.25s ease;
+      }
+
+      .community-card:hover .community-card__action {
+        transform: translateX(4px);
+      }
+
+      /* Subtle interactive hover on Organisation step buttons */
+      .orgs-step-btn {
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.28s ease,
+          border-color 0.28s ease,
+          box-shadow 0.28s ease !important;
+      }
+
+      .orgs-step-btn:hover {
+        transform: translateX(5px);
+      }
+
+      .orgs-admin-showcase {
+        transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      }
+
+      .orgs-admin-showcase:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 28px 60px rgba(24, 34, 48, 0.14);
+      }
+
+      /* 4. FAQ Accordion polish */
+      .faq-item {
+        transition:
+          transform 0.28s ease,
+          box-shadow 0.28s ease,
+          border-color 0.28s ease !important;
+      }
+
+      .faq-item:hover {
+        transform: translateX(4px);
+        box-shadow: 0 10px 26px rgba(24, 34, 48, 0.06);
+      }
+
+      .faq-item__icon {
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      }
+
+      .faq-item__trigger[aria-expanded='true'] .faq-item__icon {
+        transform: rotate(45deg);
+      }
+
+      /* 5. Final CTA living gradient feel & focus ring */
+      .final-cta__box {
+        background-size: 160% 160% !important;
+        animation: knGradientShift 9s ease-in-out infinite;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+      }
+
+      .final-cta__box:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 32px 68px rgba(20, 38, 28, 0.18);
+      }
+
+      .final-cta__email-bar {
+        transition: box-shadow 0.28s ease, transform 0.28s ease;
+      }
+
+      .final-cta__email-bar:focus-within {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 34px rgba(15, 32, 22, 0.14);
+      }
+
+      /* 6. Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .hero__intro,
+        .hero__phone-center,
+        .hero__float-col--left,
+        .hero__float-col--right,
+        .hero__arch,
+        .hero__float-col--left .hero-mini-card,
+        .hero__float-col--left .hero-stat-card,
+        .hero__float-col--right .hero-mini-card,
+        .hero__float-col--right .hero-stat-card,
+        .hero__cta-pill::after,
+        .final-cta__box {
+          animation: none !important;
+        }
+        .kn-reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        const REVEAL_SELECTORS = [
+          '.benchmarks-section',
+          '.benchmark-card',
+          '.pastel-banner',
+          '.opps-section',
+          '.opps-mini-card',
+          '.orgs-section',
+          '.orgs-admin-showcase',
+          '.orgs-bento-3 > *',
+          '.community-section',
+          '.community-card',
+          '.faq-section',
+          '.faq-item',
+          '.final-cta__box',
+        ].join(',');
+
+        const tagged = [];
+
+        function tagElements() {
+          const nodes = document.querySelectorAll(REVEAL_SELECTORS);
+          nodes.forEach((el) => {
+            if (el.dataset.knTagged) return;
+            el.dataset.knTagged = '1';
+            el.classList.add('kn-reveal');
+            const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+            const idx = Math.max(0, siblings.indexOf(el));
+            el.style.transitionDelay = Math.min(idx * 70, 320) + 'ms';
+            tagged.push(el);
+          });
+        }
+
+        function revealVisible(viewTop, viewBottom) {
+          tagged.forEach((el) => {
+            if (el.classList.contains('kn-inview')) return;
+            const rect = el.getBoundingClientRect();
+            const absTop = rect.top;
+            const absBottom = rect.bottom;
+            if (absTop <= viewBottom - 40 && absBottom >= viewTop - 80) {
+              el.classList.add('kn-inview');
+            }
+          });
+        }
+
+        function revealAll() {
+          tagged.forEach((el) => el.classList.add('kn-inview'));
+        }
+
+        // Sync reveal bands sent by parent React wrapper
+        window.addEventListener('message', (event) => {
+          const data = event.data;
+          if (!data || data.type !== 'KNOTKNEX_SCROLL_SYNC') return;
+          tagElements();
+          revealVisible(data.viewTop, data.viewBottom);
+        });
+
+        // Subtle interactive tilt on cards (desktop pointer only)
+        function bindTilt() {
+          if (window.matchMedia('(pointer: coarse)').matches) return;
+          document.addEventListener('pointermove', (e) => {
+            const card = e.target.closest('.benchmark-card, .opps-mini-card, .community-card');
+            if (!card) return;
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform =
+              'perspective(900px) translateY(-6px) rotateX(' +
+              (-py * 5).toFixed(2) +
+              'deg) rotateY(' +
+              (px * 5).toFixed(2) +
+              'deg)';
+          });
+          document.addEventListener(
+            'pointerleave',
+            (e) => {
+              const card = e.target && e.target.closest ? e.target.closest('.benchmark-card, .opps-mini-card, .community-card') : null;
+              if (card) card.style.transform = '';
+            },
+            true
+          );
+          document.addEventListener('pointerout', (e) => {
+            const card = e.target && e.target.closest ? e.target.closest('.benchmark-card, .opps-mini-card, .community-card') : null;
+            if (card && (!e.relatedTarget || !card.contains(e.relatedTarget))) {
+              card.style.transform = '';
+            }
+          });
+        }
+
+        // Wait for compiled React bundle to render sections
+        const boot = setInterval(() => {
+          tagElements();
+          if (tagged.length > 0) {
+            clearInterval(boot);
+            bindTilt();
+            // Send section map to parent for progress bar / quick-jump
+            const sections = Array.from(document.querySelectorAll('main > section')).map((s, i) => ({
+              index: i,
+              top: s.getBoundingClientRect().top,
+              id: s.id || 'section-' + i,
+            }));
+            window.parent.postMessage({ type: 'KNOTKNEX_READY', sections }, '*');
+            // Safety fallback so nothing ever stays hidden
+            setTimeout(() => {
+              if (tagged.every((el) => !el.classList.contains('kn-inview'))) {
+                revealAll();
+              }
+            }, 1800);
+          }
+        }, 120);
+      })();
+    </script>
+  </body>
+</html>

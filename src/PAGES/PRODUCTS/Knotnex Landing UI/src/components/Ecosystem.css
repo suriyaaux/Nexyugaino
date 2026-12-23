@@ -1,0 +1,60 @@
+.benchmarks-section {
+  background: var(--color-surface-soft);
+}
+
+.benchmarks-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #FEFEFE;
+  font-size: 0.78rem;
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+.benchmarks-grid-2x2 {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.benchmark-card {
+  background: #FEFEFE;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.benchmark-card__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benchmark-card__title {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 680px) {
+  .benchmarks-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+}

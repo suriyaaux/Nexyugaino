@@ -1,0 +1,162 @@
+.orgs-section {
+  background: var(--color-surface);
+}
+
+/* ReelUp-style 3-column Results Row */
+.orgs-bento-3 {
+  display: grid;
+  grid-template-columns: 0.78fr 1.35fr 0.87fr;
+  gap: 20px;
+  align-items: stretch;
+  margin-bottom: 48px;
+}
+
+.orgs-insert-slot {
+  min-height: 290px;
+  border-radius: 18px;
+}
+
+.orgs-center-card {
+  background: #FEFEFE;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.orgs-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orgs-step-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.orgs-step-btn--active {
+  background: #FEFEFE;
+  border-color: var(--color-primary);
+}
+
+.orgs-step-btn__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.orgs-step-btn__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.orgs-step-btn__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.orgs-step-btn--active .orgs-step-btn__num {
+  background: var(--color-primary);
+  color: #FEFEFE;
+}
+
+.orgs-step-btn__title {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.orgs-step-btn__detail {
+  margin: 8px 0 0 34px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+}
+
+/* Right Soft Lavender Summary Panel */
+.orgs-lavender-panel {
+  background: var(--color-primary-pastel);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.orgs-lavender-panel__item {
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(99, 54, 235, 0.14);
+}
+
+.orgs-lavender-panel__item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.orgs-lavender-panel__title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 3px;
+}
+
+.orgs-lavender-panel__sub {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+/* Admin Portal Showcase Container below */
+.orgs-admin-showcase {
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  padding: 20px;
+}
+
+.orgs-admin-showcase__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.orgs-admin-showcase__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 1024px) {
+  .orgs-bento-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .orgs-insert-slot {
+    min-height: 200px;
+  }
+}

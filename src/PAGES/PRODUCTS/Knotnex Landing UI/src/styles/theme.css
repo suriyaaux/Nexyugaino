@@ -1,0 +1,72 @@
+:root {
+  /* KnotNex Brand Palette */
+  --color-primary: #6336EB;
+  --color-primary-hover: #5227D6;
+  --color-primary-active: #451EC0;
+  --color-primary-soft: #EFEAFE;
+  --color-primary-pastel: #E4DBFE;
+  --color-primary-lilac: #EFE8FE;
+  --color-primary-tint: rgba(99, 54, 235, 0.08);
+  --color-primary-on-dark: #D9CCFF;
+
+  /* Secondary White & Soft Neutral Surfaces */
+  --color-bg: #FEFEFE;
+  --color-surface: #FEFEFE;
+  --color-surface-soft: #F8F8FB;
+  --color-dark: #160B3B;
+
+  /* Ink & Text Hierarchy */
+  --color-text-primary: #111116;
+  --color-text-secondary: #4D495C;
+  --color-text-muted: #706C80;
+  --color-text-on-primary: #FEFEFE;
+  --color-text-on-dark: #FEFEFE;
+  --color-text-on-dark-muted: #CBC5E3;
+
+  /* Borders & Dividers */
+  --color-border: #E8E5F2;
+  --color-border-strong: #D4CFE4;
+
+  /* Status */
+  --color-success: #0F6B43;
+  --color-success-bg: #E8F7EE;
+  --color-error: #B92B3B;
+  --color-error-bg: #FDEEEF;
+
+  /* Typography */
+  --font-family-base: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --heading-tagline-line-height: 62px;
+  --heading-tagline-letter-spacing: -1.62px;
+  --heading-text-font-size: 38px;
+  --heading-text-line-height: 45.6px;
+  --heading-text-letter-spacing: -1.14px;
+  --heading-font-weight: 500;
+  --body-line-height: 24px;
+  --body-letter-spacing: normal;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
+  --radius-pill: 9999px;
+
+  /* Restrained Shadows */
+  --shadow-xs: 0 2px 6px rgba(17, 17, 22, 0.04);
+  --shadow-sm: 0 10px 28px rgba(17, 17, 22, 0.06);
+
+  /* Layout */
+  --container-max: 1180px;
+  --section-pad-y: 84px;
+  --transition-fast: 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

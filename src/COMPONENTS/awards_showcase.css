@@ -1,0 +1,305 @@
+.journey-path-stage {
+  position: relative;
+  width: 100%;
+  background-color: transparent;
+  outline: none;
+}
+
+.journey-road__viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.journey-road__camera {
+  position: relative;
+  width: 100%;
+  transform-origin: 0% 0%;
+  will-change: transform;
+}
+
+.journey-road__bg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+.journey-road__glows,
+.journey-road__stones-overlay,
+.journey-road__cards {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.journey-road__glows {
+  z-index: 2;
+  display: block;
+}
+
+.journey-stone-glow {
+  transform-box: fill-box;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.journey-road__stones-overlay {
+  z-index: 3;
+  display: block;
+  user-select: none;
+}
+
+.journey-card-slot {
+  position: absolute;
+  width: clamp(260px, 24vw, 330px);
+  z-index: 4;
+  will-change: opacity, transform;
+}
+
+.journey-card-slot--right {
+  transform: translate(-6%, -106%);
+}
+
+.journey-card-slot--left {
+  transform: translate(-94%, -106%);
+}
+
+.journey-road__path0 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 5;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.journey-road__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 75% at 50% 50%,
+    rgba(23, 58, 37, 0.25) 0%,
+    rgba(9, 31, 20, 0.82) 100%
+  );
+  will-change: opacity;
+}
+
+.journey-mobile-nav__btn:focus-visible {
+  outline: 2px solid #2e5e3b;
+  outline-offset: 2px;
+}
+
+/* Mobile Bottom Navigation Bar (hidden on desktop) */
+.journey-mobile-nav {
+  display: none;
+}
+
+.journey-awards-mobile {
+  display: none;
+}
+
+.journey-award-mobile-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.journey-award-mobile-step {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e9f5ee;
+  color: #173c25;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.journey-award-mobile-stone {
+  width: 34px;
+  aspect-ratio: 216 / 196;
+  overflow: hidden;
+  display: inline-block;
+}
+
+.journey-award-mobile-fade {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.journey-award-mobile-svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+
+@media (max-width: 900px) {
+  .journey-path-stage {
+    min-height: auto;
+    padding-bottom: 36px;
+  }
+
+  .journey-road__viewport {
+    position: relative;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .journey-road__bg {
+    height: 100%;
+    object-fit: cover;
+    object-position: center 72%;
+  }
+
+  .journey-road__path0,
+  .journey-road__glows,
+  .journey-road__stones-overlay,
+  .journey-road__cards {
+    display: none;
+  }
+
+  .journey-mobile-nav {
+    position: sticky;
+    bottom: 14px;
+    z-index: 15;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 6px 8px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(46, 94, 59, 0.22);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 10px 26px rgba(9, 31, 20, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .journey-mobile-nav__btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    border: 1px solid rgba(46, 94, 59, 0.24);
+    background: #2e5e3b;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+  }
+
+  .journey-mobile-nav__btn:disabled {
+    background: #e5ece7;
+    border-color: transparent;
+    color: rgba(46, 94, 59, 0.45);
+    cursor: not-allowed;
+  }
+
+  .journey-mobile-nav__progress {
+    font-family: var(--font-inter);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #2e5e3b;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .journey-awards-mobile {
+    display: grid;
+    gap: 18px;
+    padding: 20px 14px 0;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .journey-award-mobile-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #ffffff 0%, #f4faf5 100%);
+    border: 1.5px solid rgba(46, 94, 59, 0.16);
+    box-shadow: 0 14px 32px rgba(10, 31, 19, 0.14);
+    overflow: hidden;
+  }
+
+  .journey-award-mobile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 4px;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(90deg, #173a25 0%, #2e5e3b 62%, #a3e635 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-path-stage {
+    min-height: auto;
+    padding-bottom: 36px;
+  }
+
+  .journey-road__viewport {
+    position: relative;
+    height: auto;
+  }
+
+  .journey-road__glows,
+  .journey-road__stones-overlay,
+  .journey-road__cards {
+    display: none;
+  }
+
+  .journey-awards-mobile {
+    display: grid;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+
+  .journey-award-mobile-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+    background: linear-gradient(155deg, #ffffff 0%, #f4faf5 100%);
+    border: 1.5px solid rgba(46, 94, 59, 0.16);
+    box-shadow: 0 14px 32px rgba(10, 31, 19, 0.14);
+    overflow: hidden;
+  }
+
+  .journey-award-mobile-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 16px;
+    height: 4px;
+    border-radius: 0 0 999px 999px;
+    background: linear-gradient(90deg, #173a25 0%, #2e5e3b 62%, #a3e635 100%);
+  }
+}

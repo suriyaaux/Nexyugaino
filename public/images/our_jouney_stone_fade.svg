@@ -1,0 +1,66 @@
+<svg width="216" height="412" viewBox="0 0 216 412" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_4227_11175)">
+<foreignObject x="0" y="0" width="216" height="412" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:216px;height:412px">
+<div style="position:absolute;left:0;top:0;margin:0;width:175.64px;height:175.64px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 20, 20);transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="175.64" height="175.64" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+</svg>
+<div style="position:absolute;left:0;top:0;margin:0;width:175.64px;height:175.64px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="175.64" height="175.64" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+</svg>
+<div style="position:absolute;left:0;top:0;margin:0;width:134.3167px;height:134.3167px;transform-origin:0 0;transform:matrix(0.9231, -0.3846, 0.3846, 0.9231, 0, 58.6484) translate(50%, 50%) translateZ(-7.0403px) rotateX(48.454deg) rotateY(20.7913deg) rotateZ(-38.105deg) translate(-50%, -50%)">
+<svg xmlns="http://www.w3.org/2000/svg" width="134.317" height="134.317" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<g filter="url(#filter0_d_4227_11175)">
+<circle cx="67.1583" cy="67.1583" r="67.1583" fill="#124E36"/>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+<foreignObject x="0" y="0" width="216" height="412" overflow="visible" data-figma-3d="true">
+<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:216px;height:412px">
+<div style="position:absolute;left:0;top:0;margin:0;width:175.64px;height:175.64px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 20, 215.6406);transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="175.64" height="175.64" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+</svg>
+<div style="position:absolute;left:0;top:0;margin:0;width:175.64px;height:175.64px;transform-origin:0 0;transform:matrix(1, 0, 0, 1, 0, 0);transform-style:preserve-3d">
+<svg xmlns="http://www.w3.org/2000/svg" width="175.64" height="175.64" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+</svg>
+<div style="position:absolute;left:0;top:0;margin:0;width:134.3167px;height:134.3167px;transform-origin:0 0;transform:matrix(0.9231, -0.3846, 0.3846, 0.9231, 0, 51.6484) translate(50%, 50%) translateZ(-7.0403px) rotateX(48.454deg) rotateY(20.7913deg) rotateZ(-38.105deg) translate(-50%, -50%)">
+<svg xmlns="http://www.w3.org/2000/svg" width="134.317" height="134.317" overflow="visible" style="position:absolute;left:0;top:0;overflow:visible">
+<g filter="url(#filter1_d_4227_11175)">
+<circle cx="67.1583" cy="67.1583" r="67.1583" fill="#124E36"/>
+</g>
+</svg>
+</div>
+</div>
+</div>
+</div>
+</foreignObject>
+</g>
+<rect x="0.5" y="0.5" width="214.64" height="410.281" rx="4.5" stroke="#8A38F5" stroke-dasharray="10 5"/>
+<defs>
+<filter id="filter0_d_4227_11175" x="-20.6877" y="-20.686" width="175.686" height="175.686" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4227_11175"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4227_11175" result="shape"/>
+</filter>
+<filter id="filter1_d_4227_11175" x="-29.1487" y="-22.6088" width="184.147" height="186.839" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-5" dy="10"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_4227_11175"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_4227_11175" result="shape"/>
+</filter>
+<clipPath id="clip0_4227_11175">
+<rect width="215.64" height="411.281" rx="5" fill="white"/>
+</clipPath>
+</defs>
+</svg>
