@@ -81,39 +81,8 @@ const ECOSYSTEM_PARTNERS = [
   { name: 'Tech4', sub: 'Innovation Partner', image: '/images/tech4.png' },
 ];
 
-const ABOUT_ACCORDION = [
-  {
-    id: 'inclusion',
-    label: 'Inclusion',
-    title: 'Human-Centred Design',
-    stat: '100%',
-    statLabel: 'Commitment',
-    desc: 'Co-created with specially-abled learners, families, and educators for real everyday dignity.',
-    tone: 'forest',
-  },
-  {
-    id: 'innovation',
-    label: 'Innovation',
-    title: 'Tactile & Audio Tools',
-    stat: '21.5L+',
-    statLabel: 'Learners',
-    desc: 'Intuitive Braille and voice-guided learning products built for joyful, independent growth.',
-    tone: 'sage',
-  },
-  {
-    id: 'impact',
-    label: 'Impact',
-    title: 'Community Ecosystem',
-    stat: '15+',
-    statLabel: 'Partners',
-    desc: 'Connecting institutions, mentors, and innovators to open lasting doors of opportunity.',
-    tone: 'deep',
-  },
-];
-
 export default function HomePage({ onNavigate }) {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [aboutActiveIdx, setAboutActiveIdx] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const pageRef = useRef(null);
   const heroRef = useRef(null);
@@ -172,7 +141,7 @@ export default function HomePage({ onNavigate }) {
       }
 
       if (statsRef.current) {
-        animateStatCounters(statsRef.current, '.home-about__stat-val');
+        animateStatCounters(statsRef.current, '.home-about__bento-val');
       }
     }, pageRef);
 
@@ -240,140 +209,121 @@ export default function HomePage({ onNavigate }) {
       {/* 3. About Nexyuga Innovations */}
       <section className="section home-about-section">
         <div className="container home-about">
-          <ScrollReveal className="home-about__header" variant="up">
-            <PillBadge
-              label="About Us"
-              icon={<LightningBadgeIcon />}
-            />
-            <h2 className="home-about__title">
-              Empowering Inclusive Futures
-              <br />
-              with Accessible Innovation
-            </h2>
-          </ScrollReveal>
-
-          <div className="home-about__grid">
-            <ScrollReveal className="home-about__visuals" variant="left">
-              <div className="home-about__top-photo-wrap">
-                <div className="home-about__photo home-about__photo--top">
-                  <SmartImage
-                    src={ASSETS.home.aboutCards[0]}
-                    alt="Accessible learning workshop"
-                    fallbackLabel="About Photo 1"
-                    className="home-about__img"
-                  />
-                </div>
-                <div className="home-about__seal" aria-hidden="true">
-                  <svg viewBox="0 0 100 100" className="home-about__seal-svg">
-                    <defs>
-                      <path
-                        id="homeAboutSealPath"
-                        d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
-                      />
-                    </defs>
-                    <circle cx="50" cy="50" r="46" fill="#173a25" />
-                    <circle cx="50" cy="50" r="20" fill="#a3e635" />
-                    <path
-                      d="M44 50h12m-4-4 4 4-4 4"
-                      stroke="#173a25"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      fill="none"
-                    />
-                    <text fill="#ffffff" fontSize="8.2" fontWeight="700" letterSpacing="1.6">
-                      <textPath href="#homeAboutSealPath" startOffset="0%">
-                        NEXYUGA • INCLUSION •
-                      </textPath>
-                    </text>
-                  </svg>
-                </div>
-              </div>
-
-              <div className="home-about__photo home-about__photo--bottom">
-                <SmartImage
-                  src={ASSETS.home.aboutCards[1]}
-                  alt="Inclusive innovation showcase"
-                  fallbackLabel="About Photo 2"
-                  className="home-about__img"
-                />
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal className="home-about__content" variant="right">
-              <p className="home-about__text">
-                Nexyuga Innovations builds accessible assistive technology so
-                every individual can learn, grow, and live independently—turning
-                everyday barriers into meaningful possibilities.
-              </p>
-
-              <div
-                className="home-about__accordion"
-                role="tablist"
-                aria-label="What drives Nexyuga"
-              >
-                {ABOUT_ACCORDION.map((item, idx) => {
-                  const isActive = idx === aboutActiveIdx;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      className={`home-about__panel home-about__panel--${item.tone}${
-                        isActive ? ' home-about__panel--active' : ''
-                      }`}
-                      onMouseEnter={() => setAboutActiveIdx(idx)}
-                      onFocus={() => setAboutActiveIdx(idx)}
-                      onClick={() => setAboutActiveIdx(idx)}
-                    >
-                      <span className="home-about__panel-vertical" aria-hidden={isActive}>
-                        {item.label}
-                      </span>
-
-                      <div className="home-about__panel-content" aria-hidden={!isActive}>
-                        <span className="home-about__panel-pill">{item.label}</span>
-                        <div className="home-about__panel-stat-row">
-                          <span className="home-about__panel-stat">{item.stat}</span>
-                          <span className="home-about__panel-stat-lbl">{item.statLabel}</span>
-                        </div>
-                        <h3 className="home-about__panel-title">{item.title}</h3>
-                        <p className="home-about__panel-desc">{item.desc}</p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                className="home-about__cta"
-                onClick={() => onNavigate('our-journey')}
-              >
-                Explore Our Story <span aria-hidden="true">→</span>
-              </button>
-            </ScrollReveal>
+          {/* Top Row: Embossed Section Tagline */}
+          <div className="home-about__tagline-row">
+            <span className="home-about__tagline">
+              <span className="home-about__tagline-dot" aria-hidden="true" />
+              <span className="home-about__tagline-label">About Us</span>
+            </span>
+            <span className="home-about__tagline-line" aria-hidden="true" />
           </div>
 
-          <div className="home-about__stats-row" ref={statsRef}>
-            {[
-              { value: '1.39Cr+', label: 'Persons with Disabilities (PWD)' },
-              { value: '21.5 L+', label: 'Special Needs Students' },
-              { value: '100%', label: 'Inclusivity' },
-              { value: '15+', label: 'Partnership' },
-            ].map((stat, idx) => (
-              <div key={stat.label} className="home-about__stat">
-                {idx > 0 && (
-                  <span className="home-about__stat-divider" aria-hidden="true">
-                    <span className="home-about__stat-dot" />
-                  </span>
-                )}
-                <div className="home-about__stat-body">
-                  <span className="home-about__stat-val">{stat.value}</span>
-                  <span className="home-about__stat-lbl">{stat.label}</span>
-                </div>
+          {/* Middle Row: Left Eyebrow + Right Editorial Statement */}
+          <div className="home-about__split">
+            <div className="home-about__eyebrow-col">
+              <span className="home-about__eyebrow-dot" aria-hidden="true" />
+              <span className="home-about__eyebrow-text">Who We Are at Nexyuga</span>
+            </div>
+
+            <div className="home-about__statement-col">
+              <h2 className="home-about__statement">
+                With deep empathy and assistive technology, we&apos;re committed
+                to empowering specially-abled learners to thrive independently.
+                Together, we&apos;re shaping a more inclusive future for every
+                ability.
+              </h2>
+              <p className="home-about__statement-desc">
+                By combining human-centred design with affordable Braille and
+                audio tools, we help institutions, educators, and families remove
+                everyday barriers to learning and participation.
+              </p>
+              <button
+                type="button"
+                className="home-about__learn-btn"
+                onClick={() => onNavigate('our-journey')}
+              >
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          {/* Bottom Row: 4-Column Alternating Photo & Stat Bento Grid */}
+          <div className="home-about__bento" ref={statsRef}>
+            <div className="home-about__bento-photo">
+              <SmartImage
+                src={ASSETS.home.aboutCards[0]}
+                alt="Accessible learning workshop"
+                fallbackLabel="About Photo 1"
+                className="home-about__bento-img"
+              />
+            </div>
+
+            <div className="home-about__bento-card home-about__bento-card--light">
+              <div className="home-about__bento-head">
+                <span className="home-about__bento-val">21.5L+</span>
+                <button
+                  type="button"
+                  className="home-about__bento-arrow"
+                  aria-label="Explore products"
+                  onClick={() => onNavigate('products')}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
               </div>
-            ))}
+              <div className="home-about__bento-body">
+                <h3 className="home-about__bento-title">Special Needs Students</h3>
+                <p className="home-about__bento-desc">
+                  Empowering learners across India with tactile Braille and
+                  synchronized audio resources built for independent growth.
+                </p>
+              </div>
+            </div>
+
+            <div className="home-about__bento-photo">
+              <SmartImage
+                src={ASSETS.home.aboutCards[1]}
+                alt="Inclusive innovation showcase"
+                fallbackLabel="About Photo 2"
+                className="home-about__bento-img"
+              />
+            </div>
+
+            <div className="home-about__bento-card home-about__bento-card--lime">
+              <div className="home-about__bento-head">
+                <span className="home-about__bento-val">100%</span>
+                <button
+                  type="button"
+                  className="home-about__bento-arrow"
+                  aria-label="Explore our journey"
+                  onClick={() => onNavigate('our-journey')}
+                >
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path
+                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div className="home-about__bento-body">
+                <h3 className="home-about__bento-title">Commitment to Inclusion</h3>
+                <p className="home-about__bento-desc">
+                  With 15+ ecosystem partners and 1.39Cr+ lives in focus, every
+                  solution is co-created for dignity and lasting opportunity.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

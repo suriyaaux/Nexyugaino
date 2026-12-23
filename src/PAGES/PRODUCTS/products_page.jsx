@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import { prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
 import {
@@ -77,6 +77,9 @@ export default function ProductsPage({ onNavigate }) {
   const [letterIdx, setLetterIdx] = useState(0);
   const [trackIdx, setTrackIdx] = useState(ENV_LOOP_BASE);
   const [isInstant, setIsInstant] = useState(false);
+  const [spotlightBook, setSpotlightBook] = useState(false);
+  const scrollRafRef = useRef(0);
+  const spotlightTimerRef = useRef(0);
 
   const currentLetter = BRAILLE_LETTERS[letterIdx];
   const slideIdx = ((trackIdx % ENV_LOOP_BASE) + ENV_LOOP_BASE) % ENV_LOOP_BASE;
@@ -113,6 +116,89 @@ export default function ProductsPage({ onNavigate }) {
     return () => window.cancelAnimationFrame(raf);
   }, [isInstant]);
 
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current) window.cancelAnimationFrame(scrollRafRef.current);
+      if (spotlightTimerRef.current) window.clearTimeout(spotlightTimerRef.current);
+    };
+  }, []);
+
+  const smoothScrollToSection = (e, targetId, onArrive) => {
+    e.preventDefault();
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    const getEndY = () => {
+      const navOffset =
+        parseFloat(
+          window.getComputedStyle(document.documentElement).getPropertyValue('--navbar-height')
+        ) || 100;
+      return Math.max(
+        0,
+        target.getBoundingClientRect().top + window.scrollY - navOffset + 12
+      );
+    };
+
+    const endY = getEndY();
+
+    if (prefersReducedMotion()) {
+      window.scrollTo(0, endY);
+      return;
+    }
+
+    if (scrollRafRef.current) window.cancelAnimationFrame(scrollRafRef.current);
+    if (spotlightTimerRef.current) window.clearTimeout(spotlightTimerRef.current);
+
+    const startY = window.scrollY;
+    const distance = Math.abs(endY - startY);
+    const duration = Math.min(1100, Math.max(680, distance * 0.38));
+    let startTime = 0;
+
+    // Gentle ease-out cubic scroll; recomputes target Y on each frame in case content-visibility expands
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const currentEndY = getEndY();
+      window.scrollTo(0, startY + (currentEndY - startY) * eased);
+
+      if (t < 1) {
+        scrollRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        scrollRafRef.current = 0;
+        if (onArrive) onArrive(target);
+      }
+    };
+
+    scrollRafRef.current = window.requestAnimationFrame(step);
+  };
+
+  const handleExploreClick = (e) => {
+    smoothScrollToSection(e, 'vithara-book-demo', () => {
+      setSpotlightBook(false);
+      window.requestAnimationFrame(() => {
+        setSpotlightBook(true);
+        spotlightTimerRef.current = window.setTimeout(() => {
+          setSpotlightBook(false);
+        }, 950);
+      });
+    });
+  };
+
+  const handleEnquireClick = (e) => {
+    smoothScrollToSection(e, 'product-contact', (section) => {
+      const shell = section.querySelector('.product-contact__shell');
+      if (!shell) return;
+      shell.classList.remove('product-contact__shell--spotlight');
+      void shell.offsetWidth;
+      shell.classList.add('product-contact__shell--spotlight');
+      spotlightTimerRef.current = window.setTimeout(() => {
+        shell.classList.remove('product-contact__shell--spotlight');
+      }, 950);
+    });
+  };
+
   const selectSlide = (idx) => {
     setIsInstant(false);
     setTrackIdx(ENV_LOOP_BASE + idx);
@@ -143,8 +229,13 @@ export default function ProductsPage({ onNavigate }) {
                     label="Explore Vithara"
                     variant="green"
                     href="#vithara-book-demo"
+                    onClick={handleExploreClick}
                   />
-                  <a href="#product-contact" className="btn-outline-pill">
+                  <a
+                    href="#product-contact"
+                    className="btn-outline-pill"
+                    onClick={handleEnquireClick}
+                  >
                     Enquire About Vithara
                   </a>
                 </div>
@@ -202,6 +293,99 @@ export default function ProductsPage({ onNavigate }) {
       {/* Interactive Braille Book Demo */}
       <section className="vithara-section" id="vithara-book-demo">
         <div className="container">
+          <div className="vithara-demo-book-wrap">
+            <ScrollReveal
+              className={`braille-book${spotlightBook ? ' braille-book--spotlight' : ''}`}
+              variant="scale"
+            >
+              <SmartImage
+                src={ASSETS.products.vitharaBook}
+                alt="Vithara open Braille learning book"
+                className="braille-book__bg"
+                fallbackLabel="Vithara Book"
+              />
+              <div className="braille-book__overlay">
+                <div className="braille-book__letter-slot" aria-live="polite">
+                  <span className="braille-book__letter">
+                    {currentLetter.letter}
+                  </span>
+                </div>
+
+                <div
+                  className="braille-cell"
+                  aria-label={`Braille pattern for ${currentLetter.letter}`}
+                >
+                  {BRAILLE_GRID_DOTS.map((dotNum) => (
+                    <span
+                      key={dotNum}
+                      className={`braille-dot ${
+                        currentLetter.dots.includes(dotNum)
+                          ? 'braille-dot--active'
+                          : ''
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                <div className="braille-audio-pill" aria-live="polite">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M11 5L6 9H2v6h4l5 4V5z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span>{currentLetter.label}</span>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <div className="letter-switcher" aria-label="Select Braille letter">
+              <button
+                type="button"
+                className="letter-switcher__btn"
+                aria-label="Previous letter"
+                onClick={() =>
+                  setLetterIdx(
+                    (i) => (i - 1 + BRAILLE_LETTERS.length) % BRAILLE_LETTERS.length
+                  )
+                }
+              >
+                ‹
+              </button>
+              {BRAILLE_LETTERS.map((item, idx) => (
+                <button
+                  key={item.letter}
+                  type="button"
+                  className={`letter-switcher__btn ${
+                    idx === letterIdx ? 'letter-switcher__btn--active' : ''
+                  }`}
+                  onClick={() => setLetterIdx(idx)}
+                >
+                  {item.letter}
+                </button>
+              ))}
+              <button
+                type="button"
+                className="letter-switcher__btn"
+                aria-label="Next letter"
+                onClick={() =>
+                  setLetterIdx((i) => (i + 1) % BRAILLE_LETTERS.length)
+                }
+              >
+                ›
+              </button>
+            </div>
+          </div>
+
           <div className="vithara-demo-head">
             <div className="vithara-demo-head__left">
               <h2 className="vithara-demo-head__title">
@@ -219,95 +403,8 @@ export default function ProductsPage({ onNavigate }) {
                 variant="green"
                 onClick={() => onNavigate('product-2')}
               />
-              <div className="letter-switcher" aria-label="Select Braille letter">
-                <button
-                  type="button"
-                  className="letter-switcher__btn"
-                  aria-label="Previous letter"
-                  onClick={() =>
-                    setLetterIdx(
-                      (i) => (i - 1 + BRAILLE_LETTERS.length) % BRAILLE_LETTERS.length
-                    )
-                  }
-                >
-                  ‹
-                </button>
-                {BRAILLE_LETTERS.map((item, idx) => (
-                  <button
-                    key={item.letter}
-                    type="button"
-                    className={`letter-switcher__btn ${
-                      idx === letterIdx ? 'letter-switcher__btn--active' : ''
-                    }`}
-                    onClick={() => setLetterIdx(idx)}
-                  >
-                    {item.letter}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  className="letter-switcher__btn"
-                  aria-label="Next letter"
-                  onClick={() =>
-                    setLetterIdx((i) => (i + 1) % BRAILLE_LETTERS.length)
-                  }
-                >
-                  ›
-                </button>
-              </div>
             </div>
           </div>
-
-          <ScrollReveal className="braille-book" variant="scale">
-            <SmartImage
-              src={ASSETS.products.vitharaBook}
-              alt="Vithara open Braille learning book"
-              className="braille-book__bg"
-              fallbackLabel="Vithara Book"
-            />
-            <div className="braille-book__overlay">
-              <div className="braille-book__letter-slot" aria-live="polite">
-                <span className="braille-book__letter">
-                  {currentLetter.letter}
-                </span>
-              </div>
-
-              <div
-                className="braille-cell"
-                aria-label={`Braille pattern for ${currentLetter.letter}`}
-              >
-                {BRAILLE_GRID_DOTS.map((dotNum) => (
-                  <span
-                    key={dotNum}
-                    className={`braille-dot ${
-                      currentLetter.dots.includes(dotNum)
-                        ? 'braille-dot--active'
-                        : ''
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <div className="braille-audio-pill" aria-live="polite">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path
-                    d="M11 5L6 9H2v6h4l5 4V5z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span>{currentLetter.label}</span>
-              </div>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 

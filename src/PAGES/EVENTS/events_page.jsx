@@ -98,7 +98,7 @@ export default function EventsPage({ onNavigate }) {
             open doors to opportunities that create lasting impact today.
           </p>
           <ActionButton
-            label="Explore the Journey"
+            label="Explore Vyuga"
             variant="green"
             href="#ability-carnival"
           />
