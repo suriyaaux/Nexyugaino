@@ -41,7 +41,7 @@
 }
 
 .journey-road__glows {
-  z-index: 2;
+  z-index: 3;
   display: block;
 }
 
@@ -52,7 +52,7 @@
 }
 
 .journey-road__stones-overlay {
-  z-index: 3;
+  z-index: 2;
   display: block;
   user-select: none;
 }
@@ -89,11 +89,9 @@
   inset: 0;
   z-index: 10;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse 80% 75% at 50% 50%,
-    rgba(23, 58, 37, 0.25) 0%,
-    rgba(9, 31, 20, 0.82) 100%
-  );
+  background: radial-gradient(ellipse 80% 75% at 50% 50%,
+      rgba(23, 58, 37, 0.25) 0%,
+      rgba(9, 31, 20, 0.82) 100%);
   will-change: opacity;
 }
 

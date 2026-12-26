@@ -18,17 +18,17 @@ const TRANSITION = {
   milestoneHold: 1.4,
 };
 
-// Exact stone centers (% of our_journey_full.svg 1080x1532)
-// Solid #124E36 ellipses match the wide flat shadow tucked slightly beneath each stone base in the reference video
+// Exact stone top-face centers (% of our_journey_full.svg 1080x1532)
+// Flat horizontal circles in perspective (front view = oval, top view = circle), finishing strictly inside each stone
 const MILESTONES = [
-  { id: 1, sx: 54.54, sy: 87.42, side: 'right', zoom: 1.22, stoneScale: 1.0, oval: { cx: 589.0, cy: 1347.8, rx: 74.9, ry: 27.0 } },
-  { id: 2, sx: 33.52, sy: 75.92, side: 'left', zoom: 1.24, stoneScale: 0.94, oval: { cx: 362.0, cy: 1171.0, rx: 69.1, ry: 24.9 } },
-  { id: 3, sx: 51.55, sy: 65.23, side: 'right', zoom: 1.26, stoneScale: 0.84, oval: { cx: 556.8, cy: 1005.8, rx: 56.9, ry: 20.5 } },
-  { id: 4, sx: 58.01, sy: 49.72, side: 'right', zoom: 1.26, stoneScale: 0.8, oval: { cx: 626.5, cy: 767.9, rx: 54.0, ry: 19.4 } },
-  { id: 5, sx: 40.59, sy: 43.52, side: 'left', zoom: 1.26, stoneScale: 0.76, oval: { cx: 438.3, cy: 672.6, rx: 50.9, ry: 18.3 } },
-  { id: 6, sx: 43.89, sy: 32.75, side: 'left', zoom: 1.28, stoneScale: 0.68, oval: { cx: 474.0, cy: 506.2, rx: 38.9, ry: 14.0 } },
-  { id: 7, sx: 60.46, sy: 26.21, side: 'right', zoom: 1.28, stoneScale: 0.64, oval: { cx: 653.0, cy: 405.8, rx: 37.4, ry: 13.5 } },
-  { id: 8, sx: 49.45, sy: 18.44, side: 'right', zoom: 1.24, stoneScale: 0.56, oval: { cx: 534.0, cy: 285.1, rx: 23.1, ry: 8.3 } },
+  { id: 1, sx: 54.54, sy: 87.42, side: 'right', zoom: 1.22, stoneScale: 1.0, oval: { cx: 591.0, cy: 1329.5, rx: 42, ry: 18, rotate: 0 } },
+  { id: 2, sx: 33.52, sy: 75.92, side: 'left', zoom: 1.24, stoneScale: 0.94, oval: { cx: 363.9, cy: 1154.1, rx: 39, ry: 17, rotate: 0 } },
+  { id: 3, sx: 51.55, sy: 65.23, side: 'right', zoom: 1.26, stoneScale: 0.84, oval: { cx: 558.3, cy: 991.8, rx: 32, ry: 14, rotate: 0 } },
+  { id: 4, sx: 58.01, sy: 49.72, side: 'right', zoom: 1.26, stoneScale: 0.8, oval: { cx: 628.0, cy: 754.6, rx: 30, ry: 13, rotate: 0 } },
+  { id: 5, sx: 40.59, sy: 43.52, side: 'left', zoom: 1.26, stoneScale: 0.76, oval: { cx: 439.7, cy: 660.1, rx: 28, ry: 12, rotate: 0 } },
+  { id: 6, sx: 43.89, sy: 32.75, side: 'left', zoom: 1.28, stoneScale: 0.68, oval: { cx: 475.0, cy: 496.6, rx: 22, ry: 9, rotate: 0 } },
+  { id: 7, sx: 60.46, sy: 26.21, side: 'right', zoom: 1.28, stoneScale: 0.64, oval: { cx: 654.0, cy: 396.6, rx: 21, ry: 9, rotate: 0 } },
+  { id: 8, sx: 49.45, sy: 18.44, side: 'right', zoom: 1.24, stoneScale: 0.56, oval: { cx: 534.7, cy: 279.4, rx: 13, ry: 5.5, rotate: 0 } },
 ];
 
 export default function AwardsShowcase() {
@@ -68,7 +68,7 @@ export default function AwardsShowcase() {
       gsap.set(viewport, { scale: 1, borderRadius: 0 });
       if (veil) gsap.set(veil, { autoAlpha: 0 });
 
-      gsap.set(glows, { autoAlpha: 0, scale: 0.5, yPercent: -14, transformOrigin: '50% 50%' });
+      gsap.set(glows, { autoAlpha: 0, scale: 0.25, transformOrigin: '50% 50%' });
       gsap.set(cards, { autoAlpha: 0, scale: 0.96 });
       if (path0) gsap.set(path0, { autoAlpha: 1 });
       gsap.set(camera, {
@@ -157,8 +157,7 @@ export default function AwardsShowcase() {
             prevGlow,
             {
               autoAlpha: 0,
-              scale: 0.5,
-              yPercent: -14,
+              scale: 0.25,
               duration: TRANSITION.glowOut,
               ease: 'power2.inOut',
             },
@@ -204,7 +203,7 @@ export default function AwardsShowcase() {
           );
         }
 
-        // Incoming card crossfades smoothly; solid green shadow emerges cleanly right as camera settles
+        // Incoming card crossfades smoothly; round green stone shadow zooms out from behind the stone
         const tEnter = prevCard ? tStart + TRANSITION.crossfadeOffset : tStart + TRANSITION.travelVia * 0.8;
         const tGlowEnter = prevGlow ? tStart + TRANSITION.glowInDelay : tStart + TRANSITION.travelVia * 0.9;
         tl.to(
@@ -212,7 +211,6 @@ export default function AwardsShowcase() {
           {
             autoAlpha: 1,
             scale: 1,
-            yPercent: 0,
             duration: TRANSITION.glowIn,
             ease: 'power2.out',
           },
@@ -239,7 +237,7 @@ export default function AwardsShowcase() {
         tl.to(
           nextGlow,
           {
-            scale: 1.03,
+            scale: 0.92,
             duration: TRANSITION.milestoneHold * 0.5,
             ease: 'sine.inOut',
           },
@@ -286,8 +284,7 @@ export default function AwardsShowcase() {
           lastGlow,
           {
             autoAlpha: 0,
-            scale: 0.5,
-            yPercent: -14,
+            scale: 0.25,
             duration: TRANSITION.glowOut,
             ease: 'power2.inOut',
           },
@@ -544,31 +541,7 @@ export default function AwardsShowcase() {
             onLoad={() => ScrollTrigger.refresh()}
           />
 
-          {/* Layer 2: Solid #124E36 Elliptical Shadow Behind Stone */}
-          <svg
-            className="journey-road__glows"
-            viewBox="0 0 1080 1532"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            {MILESTONES.map((m, idx) => (
-              <ellipse
-                key={`stone-${m.id}`}
-                ref={(el) => {
-                  glowRefs.current[idx] = el;
-                }}
-                cx={m.oval.cx}
-                cy={m.oval.cy}
-                rx={m.oval.rx}
-                ry={m.oval.ry}
-                fill="#124E36"
-                className="journey-stone-glow"
-              />
-            ))}
-          </svg>
-
-          {/* Layer 2.5: Stones Overlay so solid green ellipse sits cleanly behind each stone */}
+          {/* Layer 2: Stones Overlay */}
           <img
             src="/images/our_journey_stones_overlay.svg"
             alt=""
@@ -576,6 +549,41 @@ export default function AwardsShowcase() {
             aria-hidden="true"
             loading="eager"
           />
+
+          {/* Layer 2.5: Flat circular #124E36 shadow on each stone (oval in front/perspective view) */}
+          <svg
+            className="journey-road__glows"
+            viewBox="0 0 1080 1532"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="stoneOvalGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#124E36" stopOpacity="0.92" />
+                <stop offset="65%" stopColor="#124E36" stopOpacity="0.6" />
+                <stop offset="100%" stopColor="#124E36" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            {MILESTONES.map((m, idx) => (
+              <g
+                key={`stone-${m.id}`}
+                transform={`translate(${m.oval.cx} ${m.oval.cy}) rotate(${m.oval.rotate})`}
+              >
+                <ellipse
+                  ref={(el) => {
+                    glowRefs.current[idx] = el;
+                  }}
+                  cx="0"
+                  cy="0"
+                  rx={m.oval.rx}
+                  ry={m.oval.ry}
+                  fill="url(#stoneOvalGlow)"
+                  className="journey-stone-glow"
+                />
+              </g>
+            ))}
+          </svg>
 
           {/* Layer 3: Redesigned Dark-Green & Gold Award Showcase Cards */}
           <div className="journey-road__cards">
