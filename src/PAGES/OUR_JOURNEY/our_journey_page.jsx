@@ -47,6 +47,26 @@ export default function OurJourneyPage({ onNavigate }) {
     return () => ctx.revert();
   }, []);
 
+  const handleExploreJourney = (e) => {
+    e.preventDefault();
+    const target = document.getElementById('journey-timeline');
+    if (!target) return;
+
+    const navOffset =
+      parseFloat(
+        window.getComputedStyle(document.documentElement).getPropertyValue('--navbar-height')
+      ) || 100;
+    const endY = Math.max(
+      0,
+      target.getBoundingClientRect().top + window.scrollY - navOffset + 8
+    );
+
+    window.scrollTo({
+      top: endY,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  };
+
   return (
     <div className="reveal our-journey-page">
       {/* Slide 1: Hero */}
@@ -61,14 +81,13 @@ export default function OurJourneyPage({ onNavigate }) {
               Nexyuga began with a belief that every child deserves equal access
               to education. We build affordable, accessible learning solutions
               that encourage independence.
-              <br />
-              <br />
-              Our story continues...
             </p>
+            <p className="journey-hero__kicker">Our story continues…</p>
             <ActionButton
               label="Explore Our Journey"
               variant="green"
               href="#journey-timeline"
+              onClick={handleExploreJourney}
             />
           </div>
 
