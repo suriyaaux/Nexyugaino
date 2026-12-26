@@ -30,13 +30,13 @@ const WHAT_WE_DO_SLIDES = [
     imageLabel: 'Vithara tactile & Braille learning device',
   },
   {
-    id: 'knotnex',
+    id: 'knotknex',
     heading: 'Connecting communities through inclusive digital experiences.',
-    desc: 'Knotnex brings learners, educators, and assistive innovators together on one accessible platform built for collaboration and shared growth.',
-    ctaLabel: 'Explore Product 2',
+    desc: 'KnotKnex brings specially-abled individuals, families, educators, and assistive innovators together on one accessible platform built for collaboration and shared growth.',
+    ctaLabel: 'Explore KnotKnex',
     ctaRoute: 'product-2',
     image: ASSETS.home.whatWeDoSlides[1],
-    imageLabel: 'Knotnex community platform preview',
+    imageLabel: 'KnotKnex community platform preview',
   },
 ];
 
@@ -227,15 +227,13 @@ export default function HomePage({ onNavigate }) {
 
             <div className="home-about__statement-col">
               <h2 className="home-about__statement">
-                With deep empathy and assistive technology, we&apos;re committed
-                to empowering specially-abled learners to thrive independently.
-                Together, we&apos;re shaping a more inclusive future for every
-                ability.
+                Empowering Inclusive Futures with Accessible Innovation
               </h2>
               <p className="home-about__statement-desc">
-                By combining human-centred design with affordable Braille and
-                audio tools, we help institutions, educators, and families remove
-                everyday barriers to learning and participation.
+                Nexyuga builds human-centred assistive solutions so
+                specially-abled individuals can navigate daily life, participate
+                fully, and live independently—turning everyday barriers into
+                meaningful possibilities.
               </p>
               <button
                 type="button"
@@ -260,7 +258,7 @@ export default function HomePage({ onNavigate }) {
 
             <div className="home-about__bento-card home-about__bento-card--light">
               <div className="home-about__bento-head">
-                <span className="home-about__bento-val">21.5L+</span>
+                <span className="home-about__bento-val">1.39Cr+</span>
                 <button
                   type="button"
                   className="home-about__bento-arrow"
@@ -279,10 +277,10 @@ export default function HomePage({ onNavigate }) {
                 </button>
               </div>
               <div className="home-about__bento-body">
-                <h3 className="home-about__bento-title">Special Needs Students</h3>
+                <h3 className="home-about__bento-title">Lives in Focus</h3>
                 <p className="home-about__bento-desc">
-                  Empowering learners across India with tactile Braille and
-                  synchronized audio resources built for independent growth.
+                  Creating accessible tools that support specially-abled
+                  individuals across daily living, work, and community life.
                 </p>
               </div>
             </div>
@@ -317,10 +315,10 @@ export default function HomePage({ onNavigate }) {
                 </button>
               </div>
               <div className="home-about__bento-body">
-                <h3 className="home-about__bento-title">Commitment to Inclusion</h3>
+                <h3 className="home-about__bento-title">Human-Centred Design</h3>
                 <p className="home-about__bento-desc">
-                  With 15+ ecosystem partners and 1.39Cr+ lives in focus, every
-                  solution is co-created for dignity and lasting opportunity.
+                  Co-created with specially-abled individuals, families, and
+                  partners for real everyday dignity and independence.
                 </p>
               </div>
             </div>
