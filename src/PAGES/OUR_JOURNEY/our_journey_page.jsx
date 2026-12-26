@@ -11,6 +11,133 @@ import { ASSETS } from '../../DATA/assets';
 import { TIMELINE_STEPS } from '../../DATA/journey_data';
 import './our_journey_page.css';
 
+function TimelineIllustration({ step }) {
+  switch (step) {
+    case '01':
+      // The Beginning — rising spark/idea + sprouting leaf + subtle Braille dots
+      return (
+        <svg viewBox="0 0 220 76" fill="none" className="timeline-card__svg" aria-hidden="true">
+          <ellipse cx="110" cy="64" rx="74" ry="8" fill="#e1f0da" />
+          <path d="M58 64c12-16 32-24 52-24s40 8 52 24" fill="#d3e8c9" />
+          {/* Soft radiating rays */}
+          <path d="M110 8v7M82 18l5 5M138 18l-5 5M71 38h7M142 38h7" stroke="#96d35f" strokeWidth="2.2" strokeLinecap="round" />
+          {/* Minimal bulb / spark of inclusive access */}
+          <path
+            d="M110 18c-9.5 0-17 7.4-17 16.6 0 6 3.2 11.3 8 14.3V53a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4.1c4.8-3 8-8.3 8-14.3 0-9.2-7.5-16.6-17-16.6Z"
+            fill="#2e5e3b"
+          />
+          <rect x="103" y="55" width="14" height="4.5" rx="2" fill="#173a25" />
+          <rect x="105" y="60.5" width="10" height="3.2" rx="1.6" fill="#173a25" />
+          {/* Sprouting leaf inside bulb */}
+          <path d="M110 47V34" stroke="#a3e635" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M110 38c-5.5 0-8.5-3.5-8.5-8 4.8 0 8.5 3.2 8.5 8Z" fill="#a3e635" />
+          <path d="M110 35c5 0 8-3 8-7.2-4.4 0-8 2.8-8 7.2Z" fill="#e6fee6" />
+          {/* Subtle Braille 6-dot motif */}
+          <circle cx="48" cy="30" r="2.6" fill="#2e5e3b" opacity="0.55" />
+          <circle cx="48" cy="39" r="2.6" fill="#a3e635" />
+          <circle cx="48" cy="48" r="2.6" fill="#2e5e3b" opacity="0.28" />
+          <circle cx="57" cy="30" r="2.6" fill="#2e5e3b" opacity="0.28" />
+          <circle cx="57" cy="39" r="2.6" fill="#2e5e3b" opacity="0.55" />
+          <circle cx="57" cy="48" r="2.6" fill="#2e5e3b" opacity="0.28" />
+          {/* Right floating seed dots */}
+          <circle cx="168" cy="28" r="3" fill="#a3e635" opacity="0.9" />
+          <circle cx="177" cy="41" r="2.2" fill="#2e5e3b" opacity="0.4" />
+          <circle cx="162" cy="47" r="2.4" fill="#2e5e3b" opacity="0.65" />
+        </svg>
+      );
+
+    case '02':
+      // The Innovation — tactile Braille book + synchronized audio waveform
+      return (
+        <svg viewBox="0 0 220 76" fill="none" className="timeline-card__svg" aria-hidden="true">
+          <ellipse cx="110" cy="65" rx="72" ry="7" fill="#e1f0da" />
+          {/* Soft backing shape */}
+          <rect x="44" y="13" width="132" height="48" rx="14" fill="#d9edd1" opacity="0.6" />
+          {/* Open tactile book */}
+          <path d="M58 21c0-2.8 2.2-5 5-5h47v43H63c-2.8 0-5-2.2-5-5V21Z" fill="#ffffff" stroke="#2e5e3b" strokeWidth="2.2" />
+          <path d="M162 21c0-2.8-2.2-5-5-5h-47v43h47c2.8 0 5-2.2 5-5V21Z" fill="#2e5e3b" stroke="#2e5e3b" strokeWidth="2.2" />
+          {/* Spine shadow */}
+          <line x1="110" y1="16" x2="110" y2="59" stroke="#173a25" strokeWidth="2.4" />
+          {/* Left page: raised Braille cells */}
+          <circle cx="75" cy="28" r="2.8" fill="#2e5e3b" />
+          <circle cx="85" cy="28" r="2.8" fill="#cfe2c6" />
+          <circle cx="75" cy="37.5" r="2.8" fill="#a3e635" />
+          <circle cx="85" cy="37.5" r="2.8" fill="#2e5e3b" />
+          <circle cx="75" cy="47" r="2.8" fill="#cfe2c6" />
+          <circle cx="85" cy="47" r="2.8" fill="#2e5e3b" />
+          <rect x="94" y="26" width="8" height="3" rx="1.5" fill="#d6e5cf" />
+          <rect x="94" y="36" width="8" height="3" rx="1.5" fill="#d6e5cf" />
+          <rect x="94" y="46" width="8" height="3" rx="1.5" fill="#d6e5cf" />
+          {/* Right page: synchronized audio waveform */}
+          <rect x="122" y="33" width="4.5" height="9" rx="2.25" fill="#a3e635" />
+          <rect x="130.5" y="26" width="4.5" height="23" rx="2.25" fill="#e6fee6" />
+          <rect x="139" y="29" width="4.5" height="17" rx="2.25" fill="#a3e635" />
+          <rect x="147.5" y="33" width="4.5" height="9" rx="2.25" fill="#e6fee6" />
+          {/* Floating innovation sparkle */}
+          <path d="M178 13l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8 1.8-4.2Z" fill="#a3e635" />
+          <circle cx="38" cy="24" r="2.5" fill="#2e5e3b" opacity="0.4" />
+        </svg>
+      );
+
+    case '03':
+      // Real-World Impact — connected people + expanding ripples + uplift growth bars
+      return (
+        <svg viewBox="0 0 220 76" fill="none" className="timeline-card__svg" aria-hidden="true">
+          <ellipse cx="110" cy="65" rx="74" ry="7" fill="#e1f0da" />
+          {/* Expanding impact ripple rings */}
+          <circle cx="110" cy="39" r="31" stroke="#b9dda9" strokeWidth="1.6" strokeDasharray="4 4" />
+          <circle cx="110" cy="39" r="22" fill="#d9edd1" opacity="0.7" />
+          {/* Left rising growth bars */}
+          <rect x="44" y="47" width="8" height="14" rx="2.5" fill="#b7d8aa" />
+          <rect x="55" y="39" width="8" height="22" rx="2.5" fill="#6ca06e" />
+          {/* Right person */}
+          <circle cx="122" cy="28" r="6" fill="#2e5e3b" />
+          <path d="M111 55c0-6.5 4.8-11 11-11s11 4.5 11 11v3h-22v-3Z" fill="#2e5e3b" />
+          {/* Left person */}
+          <circle cx="97" cy="30" r="5.5" fill="#173a25" />
+          <path d="M87 55c0-5.8 4.4-10 10-10s10 4.2 10 10v3H87v-3Z" fill="#173a25" />
+          {/* Uplifting heart/spark badge above */}
+          <circle cx="110" cy="14" r="7" fill="#a3e635" />
+          <path
+            d="M110 17.5s-3.6-2.1-3.6-4.2c0-1.1.8-1.9 1.8-1.9.7 0 1.3.4 1.8 1 .5-.6 1.1-1 1.8-1 1 0 1.8.8 1.8 1.9 0 2.1-3.6 4.2-3.6 4.2Z"
+            fill="#173a25"
+          />
+          {/* Right rising accent bars */}
+          <rect x="157" y="38" width="8" height="23" rx="2.5" fill="#a3e635" />
+          <rect x="168" y="29" width="8" height="32" rx="2.5" fill="#2e5e3b" />
+        </svg>
+      );
+
+    case '04':
+    default:
+      // Growing the Ecosystem — hub & partner network + rising horizon arc
+      return (
+        <svg viewBox="0 0 220 76" fill="none" className="timeline-card__svg" aria-hidden="true">
+          <ellipse cx="110" cy="66" rx="76" ry="6.5" fill="#e1f0da" />
+          {/* Orbit / horizon arc */}
+          <path d="M40 54c18-28 45-42 70-42s52 14 70 42" stroke="#b9dda9" strokeWidth="1.8" strokeDasharray="4 4" />
+          {/* Connection lines */}
+          <path d="M110 38L68 25M110 38L58 51M110 38L152 24M110 38L164 51M110 38L110 15" stroke="#2e5e3b" strokeWidth="2" opacity="0.45" strokeLinecap="round" />
+          {/* Partner outer nodes */}
+          <circle cx="68" cy="25" r="7" fill="#ffffff" stroke="#2e5e3b" strokeWidth="2.2" />
+          <circle cx="68" cy="25" r="2.6" fill="#a3e635" />
+          <circle cx="58" cy="51" r="6" fill="#a3e635" />
+          <circle cx="152" cy="24" r="7" fill="#2e5e3b" />
+          <circle cx="152" cy="24" r="2.5" fill="#a3e635" />
+          <circle cx="164" cy="51" r="6" fill="#ffffff" stroke="#2e5e3b" strokeWidth="2.2" />
+          <circle cx="110" cy="14" r="5.5" fill="#a3e635" stroke="#ffffff" strokeWidth="1.8" />
+          {/* Central Nexyuga hub */}
+          <circle cx="110" cy="39" r="14" fill="#173a25" />
+          <circle cx="110" cy="39" r="8" fill="#a3e635" />
+          <path d="M107.2 39.2l2 2 4-4.2" stroke="#173a25" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Tiny twinkling dots */}
+          <circle cx="42" cy="34" r="2.2" fill="#2e5e3b" opacity="0.35" />
+          <circle cx="179" cy="31" r="2.4" fill="#a3e635" />
+        </svg>
+      );
+  }
+}
+
 export default function OurJourneyPage({ onNavigate }) {
   const timelineRef = useRef(null);
 
@@ -24,9 +151,9 @@ export default function OurJourneyPage({ onNavigate }) {
         ease: 'none',
         scrollTrigger: {
           trigger: timelineRef.current,
-          start: 'top 82%',
-          end: 'center 55%',
-          scrub: 1.4,
+          start: 'top 86%',
+          end: 'top 42%',
+          scrub: 0.9,
         },
       });
 
@@ -69,42 +196,57 @@ export default function OurJourneyPage({ onNavigate }) {
 
   return (
     <div className="reveal our-journey-page">
-      {/* Slide 1: Hero */}
+      {/* Slide 1: Our Story Hero (Full-Bleed Green + Split Header + Wide Banner) */}
       <section className="journey-hero journey-slide">
-        <div className="container journey-hero__grid">
-          <div className="journey-hero__content">
-            <PillBadge label="Our Story" />
-            <h1 className="journey-hero__title">
-              It Started With a Need, It Grew Into a Purpose.
+        <div className="container journey-hero__inner">
+          {/* Top Split Header Row */}
+          <div className="story-hero-head">
+            <h1 className="story-hero-head__title">
+              It Started With a Need,
+              <br />
+              It Grew Into a Purpose.
             </h1>
-            <p className="journey-hero__desc">
-              Nexyuga began with a belief that every child deserves equal access
-              to education. We build affordable, accessible learning solutions
-              that encourage independence.
-            </p>
-            <p className="journey-hero__kicker">Our story continues…</p>
-            <ActionButton
-              label="Explore Our Journey"
-              variant="green"
-              href="#journey-timeline"
-              onClick={handleExploreJourney}
-            />
+
+            <div className="story-hero-head__right">
+              <p className="story-hero-head__desc">
+                Nexyuga began with a belief that every child deserves equal
+                access to education and independence.
+              </p>
+              <a
+                href="#journey-timeline"
+                className="story-hero-cta"
+                onClick={handleExploreJourney}
+              >
+                <span>Explore Our Journey</span>
+                <span className="story-hero-cta__icon" aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
-          <div className="journey-hero__visual">
-            <img
-              src={ASSETS.journey.heroCurve}
-              alt=""
-              className="journey-hero__ribbon-img"
-              aria-hidden="true"
+          {/* Large Rounded Full-Width Hero Photo Banner + Frosted Stat Card */}
+          <div className="story-hero-banner">
+            <SmartImage
+              src="/images/our_story_photo.jpg"
+              alt="Smiling learner at Nexyuga Innovations"
+              loading="eager"
+              className="story-hero-banner__img"
+              fallbackLabel="Add /images/our_story_photo.jpg"
             />
-            <div className="journey-hero__card">
-              <SmartImage
-                src={ASSETS.journey.heroStory}
-                alt="Nexyuga story showcase"
-                loading="eager"
-                fallbackLabel="Add /images/journey-hero.jpg"
-              />
+            <div className="story-hero-banner__scrim" aria-hidden="true" />
+
+            <div className="story-glass-card">
+              <span className="story-glass-card__label">Learners we empower</span>
+              <span className="story-glass-card__val">21.5L+</span>
+              <div className="story-glass-card__bar" aria-hidden="true">
+                <span className="story-glass-card__fill" style={{ width: '100%' }} />
+              </div>
+              <div className="story-glass-card__meta">
+                <span>1.39Cr+ PWD Community</span>
+                <span>100%</span>
+              </div>
+              <p className="story-glass-card__note">
+                Affordable, Accessible Learning Solutions
+              </p>
             </div>
           </div>
         </div>
@@ -136,7 +278,9 @@ export default function OurJourneyPage({ onNavigate }) {
                   <div className="timeline-item" key={step.number}>
                     <span className="timeline-item__num">{step.number}</span>
                     <article className="timeline-card">
-                      <div className="timeline-card__media" aria-hidden="true" />
+                      <div className="timeline-card__media" aria-hidden="true">
+                        <TimelineIllustration step={step.number} />
+                      </div>
                       <h2 className="timeline-card__title">{step.title}</h2>
                       <p className="timeline-card__desc">{step.description}</p>
                       <div className="timeline-card__tag">{step.tag}</div>
