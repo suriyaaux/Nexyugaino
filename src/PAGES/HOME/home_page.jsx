@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import {
   animateStatCounters,
@@ -19,24 +19,25 @@ const IMPACT_STATS = [
   { value: '100%', label: 'INCLUSIVITY' },
 ];
 
-const WHAT_WE_DO_SLIDES = [
+const WHAT_WE_DO_PRODUCTS = [
   {
     id: 'vithara',
-    heading: 'Our products are created to make everyday life more accessible.',
-    desc: 'From tactile and Braille-based learning resources to inclusive community connections, each solution is designed to support greater access, participation and opportunity.',
-    ctaLabel: 'Explore Vithara',
+    name: 'Vithara',
+    desc: 'Tactile Braille and synchronized audio resources built to support independent education, confidence, and everyday growth.',
+    ctaLabel: 'Vithara',
     ctaRoute: 'products',
-    image: ASSETS.home.whatWeDoSlides[0],
-    imageLabel: 'Vithara tactile & Braille learning device',
+    image: '/images/home_wwd_vithara.jpg',
+    imageLabel: 'Vithara tactile Braille & audio learning illustration',
   },
   {
     id: 'knotknex',
-    heading: 'Connecting communities through inclusive digital experiences.',
-    desc: 'KnotKnex brings specially-abled individuals, families, educators, and assistive innovators together on one accessible platform built for collaboration and shared growth.',
-    ctaLabel: 'Explore KnotKnex',
+    name: 'KnotKnex',
+    desc: 'An accessible digital platform connecting specially-abled individuals, families, educators, and innovators for shared growth.',
+    ctaLabel: 'KnotKnex',
     ctaRoute: 'product-2',
-    image: ASSETS.home.whatWeDoSlides[1],
-    imageLabel: 'KnotKnex community platform preview',
+    image: '/images/home_wwd_knotknex_app.jpg',
+    imageLabel: 'KnotKnex mobile app preview inside iPhone',
+    isPhoneMockup: true,
   },
 ];
 
@@ -82,12 +83,9 @@ const ECOSYSTEM_PARTNERS = [
 ];
 
 export default function HomePage({ onNavigate }) {
-  const [slideIdx, setSlideIdx] = useState(0);
-  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
   const pageRef = useRef(null);
   const heroRef = useRef(null);
   const statsRef = useRef(null);
-  const currentSlide = WHAT_WE_DO_SLIDES[slideIdx];
   const supporterLoop = [...ECOSYSTEM_PARTNERS, ...ECOSYSTEM_PARTNERS];
 
   useEffect(() => {
@@ -147,14 +145,6 @@ export default function HomePage({ onNavigate }) {
 
     return () => ctx.revert();
   }, []);
-
-  useEffect(() => {
-    if (isCarouselPaused) return undefined;
-    const timer = window.setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % WHAT_WE_DO_SLIDES.length);
-    }, 4500);
-    return () => window.clearInterval(timer);
-  }, [isCarouselPaused]);
 
   return (
     <div className="reveal" ref={pageRef}>
@@ -328,64 +318,78 @@ export default function HomePage({ onNavigate }) {
 
       {/* 5. What We Do */}
       <section className="section home-what-we-do-wrap">
-        <div
-          className="container home-what-we-do"
-          onMouseEnter={() => setIsCarouselPaused(true)}
-          onMouseLeave={() => setIsCarouselPaused(false)}
-          onFocus={() => setIsCarouselPaused(true)}
-          onBlur={() => setIsCarouselPaused(false)}
-        >
-          <div className="home-what-we-do__left">
-            <ScrollReveal className="home-what-we-do__card" variant="left">
-              <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
-              <div key={currentSlide.id} className="home-what-we-do__slide-body">
-                <h2 className="home-what-we-do__title">{currentSlide.heading}</h2>
-                <p className="home-what-we-do__desc">{currentSlide.desc}</p>
-                <div className="home-what-we-do__actions">
-                  <ActionButton
-                    label={currentSlide.ctaLabel}
-                    variant="green"
-                    onClick={() => onNavigate(currentSlide.ctaRoute)}
-                  />
+        <div className="container home-wwd">
+          <ScrollReveal className="home-wwd__header" variant="up">
+            <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
+            <h2 className="home-wwd__title">
+              Inclusive innovation built
+              <br />
+              for everyday independence.
+            </h2>
+          </ScrollReveal>
+
+          <div className="home-wwd__grid">
+            {WHAT_WE_DO_PRODUCTS.map((product) => (
+              <ScrollReveal
+                key={product.id}
+                className="home-wwd__card"
+                variant="up"
+              >
+                <div className="home-wwd__card-top">
+                  <h3 className="home-wwd__card-title">{product.name}</h3>
+                  <p className="home-wwd__card-desc">{product.desc}</p>
                   <button
                     type="button"
-                    className="home-what-we-do__secondary"
-                    onClick={() => onNavigate('careers')}
+                    className="home-wwd__cta"
+                    onClick={() => onNavigate(product.ctaRoute)}
                   >
-                    Partner With Us
+                    <span>{product.ctaLabel}</span>
+                    <svg
+                      width="15"
+                      height="15"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      aria-hidden="true"
+                      className="home-wwd__cta-arrow"
+                    >
+                      <path
+                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                   </button>
                 </div>
-              </div>
-            </ScrollReveal>
 
-            <div className="home-what-we-do__dots" role="tablist" aria-label="Product highlights">
-              {WHAT_WE_DO_SLIDES.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === slideIdx}
-                  aria-label={`Show ${slide.id}`}
-                  className={`home-what-we-do__dot ${
-                    idx === slideIdx ? 'home-what-we-do__dot--active' : ''
-                  }`}
-                  onClick={() => setSlideIdx(idx)}
-                />
-              ))}
-            </div>
+                <div className="home-wwd__visual-wrap">
+                  {product.isPhoneMockup ? (
+                    <div className="home-wwd__phone" aria-label={product.imageLabel}>
+                      <span className="home-wwd__phone-island" aria-hidden="true" />
+                      <div className="home-wwd__phone-screen">
+                        <SmartImage
+                          src={product.image}
+                          alt={product.imageLabel}
+                          fallbackLabel={product.imageLabel}
+                          className="home-wwd__phone-img"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="home-wwd__media">
+                      <SmartImage
+                        src={product.image}
+                        alt={product.imageLabel}
+                        fallbackLabel={product.imageLabel}
+                        className="home-wwd__img"
+                      />
+                    </div>
+                  )}
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
-
-          <ScrollReveal className="home-what-we-do__media" variant="right" delay={100}>
-            <div className="home-what-we-do__media-zoom">
-              <SmartImage
-                key={currentSlide.id}
-                src={currentSlide.image}
-                alt={currentSlide.imageLabel}
-                fallbackLabel={currentSlide.imageLabel}
-                className="home-what-we-do__img"
-              />
-            </div>
-          </ScrollReveal>
         </div>
       </section>
 
