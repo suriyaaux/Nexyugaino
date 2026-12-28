@@ -143,6 +143,7 @@ export default function EventsPage({ onNavigate }) {
                 key={item.id}
                 variant="up"
                 delay={idx * 90}
+                tabIndex={0}
               >
                 <SmartImage
                   src={item.src}
