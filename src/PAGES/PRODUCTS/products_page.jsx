@@ -399,9 +399,14 @@ export default function ProductsPage({ onNavigate }) {
 
             <div className="vithara-demo-head__right">
               <ActionButton
-                label="Explore KnotKnex"
+                label="Contact Us"
                 variant="green"
-                onClick={() => onNavigate('product-2')}
+                onClick={() => {
+                  const target = document.getElementById('product-contact');
+                  if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }
+                }}
               />
             </div>
           </div>

@@ -331,10 +331,18 @@ export default function EventsPage({ onNavigate }) {
             </p>
 
             <blockquote className="testimonial-card">
-              <span className="testimonial-card__quote-mark" aria-hidden="true">
-                “
-              </span>
-              <div className="testimonial-card__author">
+              <div className="testimonial-card__head">
+                <span className="testimonial-card__quote-mark" aria-hidden="true">
+                  “
+                </span>
+                <span className="testimonial-card__verified">Verified Review</span>
+              </div>
+              <p className="testimonial-card__quote">
+                As a librarian, I’m amazed — these tactile books make reading
+                more inclusive and joyful for all learners. It will help our
+                children a lot.
+              </p>
+              <footer className="testimonial-card__footer">
                 <div className="testimonial-card__avatar">
                   <SmartImage
                     src={ASSETS.events.testimonialAvatar}
@@ -342,16 +350,11 @@ export default function EventsPage({ onNavigate }) {
                     fallbackLabel="CT"
                   />
                 </div>
-                <div>
+                <div className="testimonial-card__meta">
                   <div className="testimonial-card__role">Librarian</div>
                   <div className="testimonial-card__org">Chetna Trust</div>
                 </div>
-              </div>
-              <p className="testimonial-card__quote">
-                “As a librarian, I’m amazed, these tactile books make reading
-                more inclusive and joyful for all learners, it will help our
-                children a lot”
-              </p>
+              </footer>
             </blockquote>
           </div>
 
