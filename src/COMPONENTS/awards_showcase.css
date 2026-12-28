@@ -41,18 +41,16 @@
 }
 
 .journey-road__glows {
-  z-index: 3;
+  z-index: 2;
   display: block;
 }
 
 .journey-stone-glow {
-  transform-box: fill-box;
-  transform-origin: center center;
   will-change: transform, opacity;
 }
 
 .journey-road__stones-overlay {
-  z-index: 2;
+  z-index: 3;
   display: block;
   user-select: none;
 }
@@ -65,11 +63,30 @@
 }
 
 .journey-card-slot--right {
-  transform: translate(-6%, -106%);
+  transform: translate(-6%, -111%);
 }
 
 .journey-card-slot--left {
-  transform: translate(-94%, -106%);
+  transform: translate(-94%, -111%);
+}
+
+.journey-card-pointer {
+  position: absolute;
+  top: calc(100% - 2px);
+  width: 32px;
+  height: 28px;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(7, 20, 12, 0.34));
+  z-index: 1;
+}
+
+.journey-card-pointer--left {
+  right: 16px;
+}
+
+.journey-card-pointer--right {
+  left: 16px;
 }
 
 .journey-road__path0 {
