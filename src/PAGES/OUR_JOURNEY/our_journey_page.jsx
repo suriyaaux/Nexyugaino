@@ -174,9 +174,9 @@ export default function OurJourneyPage({ onNavigate }) {
     return () => ctx.revert();
   }, []);
 
-  const handleExploreJourney = (e) => {
+  const scrollToSection = (e, targetId) => {
     e.preventDefault();
-    const target = document.getElementById('journey-timeline');
+    const target = document.getElementById(targetId);
     if (!target) return;
 
     const navOffset =
@@ -193,6 +193,8 @@ export default function OurJourneyPage({ onNavigate }) {
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     });
   };
+
+  const handleExploreJourney = (e) => scrollToSection(e, 'journey-timeline');
 
   return (
     <div className="reveal our-journey-page">
@@ -214,14 +216,12 @@ export default function OurJourneyPage({ onNavigate }) {
                     Nexyuga began with a belief that every child deserves equal
                     access to education and independence.
                   </p>
-                  <a
+                  <ActionButton
+                    label="Explore Our Journey"
+                    variant="white"
                     href="#journey-timeline"
-                    className="story-hero-cta"
                     onClick={handleExploreJourney}
-                  >
-                    <span>Explore Our Journey</span>
-                    <span className="story-hero-cta__icon" aria-hidden="true">→</span>
-                  </a>
+                  />
                 </div>
               </div>
             </div>
@@ -230,7 +230,7 @@ export default function OurJourneyPage({ onNavigate }) {
             <div className="story-hero-banner">
               <SmartImage
                 src="/images/our_story_photo.jpg"
-                alt="Smiling learner at Nexyuga Innovations"
+                alt="Smiling children of diverse abilities walking and laughing together outdoors"
                 loading="eager"
                 className="story-hero-banner__img"
                 fallbackLabel="Add /images/our_story_photo.jpg"
@@ -257,6 +257,77 @@ export default function OurJourneyPage({ onNavigate }) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Section 02: Our Beginning (2-Column Editorial Layout) */}
+      <section className="journey-slide journey-beginning" id="our-beginning">
+        <div className="container beginning-grid">
+          {/* Left Column: Soft Rounded Card (#F3F4F3) */}
+          <ScrollReveal className="beginning-card" variant="left">
+            <span className="beginning-card__label">Our Beginning</span>
+            <h2 className="beginning-card__title">
+              A Need for Inclusion.
+              <br />
+              A Purpose for Innovation.
+            </h2>
+
+            <div className="beginning-card__media">
+              <SmartImage
+                src={ASSETS.home.aboutCards[1]}
+                alt="Inclusive learning environment with teacher and student exploring Braille"
+                className="beginning-card__img"
+                fallbackLabel="Inclusive learning environment"
+              />
+              <div className="beginning-card__scrim" aria-hidden="true" />
+              <div className="beginning-card__caption" aria-hidden="true">
+                <span className="beginning-card__caption-title">
+                  Designed around real everyday needs
+                </span>
+                <span className="beginning-card__caption-sub">
+                  Co-created with learners, families &amp; educators
+                </span>
+              </div>
+            </div>
+
+            <div className="beginning-card__tags" aria-label="Core principles">
+              <span className="beginning-card__tag beginning-card__tag--accent">
+                Accessibility First
+              </span>
+              <span className="beginning-card__tag">Inclusive Innovation</span>
+              <span className="beginning-card__tag">Equal Opportunities</span>
+              <span className="beginning-card__tag">Empowerment</span>
+            </div>
+          </ScrollReveal>
+
+          {/* Right Column: Open Editorial Narrative + Dual CTAs */}
+          <ScrollReveal className="beginning-content" variant="right" delay={80}>
+            <h2 className="beginning-content__title">
+              Every Great Change Begins With Understanding.
+            </h2>
+
+            <div className="beginning-content__desc">
+              <p>
+                Nexyuga began with a belief that everyone deserves equal access
+                to learning, opportunities, and independence.
+              </p>
+              <p>
+                What started as a purpose to address everyday challenges faced
+                by specially-abled individuals evolved into a journey of
+                creating inclusive products, meaningful connections, and
+                accessible opportunities.
+              </p>
+            </div>
+
+            <div className="beginning-content__actions">
+              <ActionButton
+                label="Discover Our Story"
+                variant="green"
+                href="#journey-timeline"
+                onClick={(e) => scrollToSection(e, 'journey-timeline')}
+              />
+            </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -317,7 +388,7 @@ export default function OurJourneyPage({ onNavigate }) {
       </section>
 
       {/* Slide 3: Our Journey Path Full-Screen Image */}
-      <section className="journey-slide journey-slide--path">
+      <section className="journey-slide journey-slide--path" id="journey-milestones">
         <AwardsShowcase />
       </section>
 
