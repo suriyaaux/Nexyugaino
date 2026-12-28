@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import AwardsShowcase from '../../COMPONENTS/awards_showcase';
 import { gsap, prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
@@ -140,39 +140,34 @@ function TimelineIllustration({ step }) {
 
 export default function OurJourneyPage({ onNavigate }) {
   const timelineRef = useRef(null);
+  const [activeStepIdx, setActiveStepIdx] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion() || !timelineRef.current) return undefined;
+    if (prefersReducedMotion() || isCarouselPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveStepIdx((prev) => (prev + 1) % TIMELINE_STEPS.length);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [isCarouselPaused]);
 
-    const ctx = gsap.context(() => {
-      gsap.from('.timeline-line', {
-        scaleX: 0,
-        transformOrigin: 'left center',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: timelineRef.current,
-          start: 'top 86%',
-          end: 'top 42%',
-          scrub: 0.9,
-        },
-      });
+  const handlePrevStep = () => {
+    setActiveStepIdx(
+      (prev) => (prev - 1 + TIMELINE_STEPS.length) % TIMELINE_STEPS.length
+    );
+  };
 
-      gsap.from('.timeline-item', {
-        opacity: 0,
-        y: 26,
-        duration: 1.0,
-        stagger: 0.18,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: timelineRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      });
-    }, timelineRef);
+  const handleNextStep = () => {
+    setActiveStepIdx((prev) => (prev + 1) % TIMELINE_STEPS.length);
+  };
 
-    return () => ctx.revert();
-  }, []);
+  const getRelativeOffset = (idx) => {
+    const total = TIMELINE_STEPS.length;
+    let diff = idx - activeStepIdx;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  };
 
   const handleExploreJourney = (e) => {
     e.preventDefault();
@@ -272,21 +267,89 @@ export default function OurJourneyPage({ onNavigate }) {
               />
             </svg>
             <div className="container timeline-band__inner">
-              <div className="timeline-grid">
-                <div className="timeline-line" aria-hidden="true" />
-                {TIMELINE_STEPS.map((step) => (
-                  <div className="timeline-item" key={step.number}>
-                    <span className="timeline-item__num">{step.number}</span>
-                    <article className="timeline-card">
-                      <div className="timeline-card__media" aria-hidden="true">
-                        <TimelineIllustration step={step.number} />
-                      </div>
-                      <h2 className="timeline-card__title">{step.title}</h2>
-                      <p className="timeline-card__desc">{step.description}</p>
-                      <div className="timeline-card__tag">{step.tag}</div>
-                    </article>
+              <div className="tl-carousel-head">
+                <h2 className="tl-carousel-head__title">
+                  From a Spark.
+                  <br />
+                  To Lasting Impact.
+                </h2>
+              </div>
+
+              <div
+                className="tl-carousel"
+                onMouseEnter={() => setIsCarouselPaused(true)}
+                onMouseLeave={() => setIsCarouselPaused(false)}
+                onFocus={() => setIsCarouselPaused(true)}
+                onBlur={() => setIsCarouselPaused(false)}
+              >
+                <div className="tl-carousel__stage">
+                  {TIMELINE_STEPS.map((step, idx) => {
+                    const offset = getRelativeOffset(idx);
+                    const positionClass =
+                      offset === 0
+                        ? 'is-center'
+                        : offset === -1
+                        ? 'is-prev'
+                        : offset === 1
+                        ? 'is-next'
+                        : 'is-hidden';
+
+                    return (
+                      <article
+                        key={step.number}
+                        className={`tl-carousel__card ${positionClass}`}
+                        aria-hidden={offset !== 0}
+                        onClick={() => {
+                          if (offset !== 0) setActiveStepIdx(idx);
+                        }}
+                      >
+                        <div className="tl-carousel__meta">
+                          <span className="tl-carousel__num">{step.number}</span>
+                          <span className="tl-carousel__tag">{step.tag}</span>
+                        </div>
+                        <div className="tl-carousel__media" aria-hidden="true">
+                          <TimelineIllustration step={step.number} />
+                        </div>
+                        <h3 className="tl-carousel__title">{step.title}</h3>
+                        <p className="tl-carousel__desc">{step.description}</p>
+                      </article>
+                    );
+                  })}
+                </div>
+
+                <div className="tl-carousel__controls">
+                  <button
+                    type="button"
+                    className="tl-carousel__arrow"
+                    onClick={handlePrevStep}
+                    aria-label="Previous milestone"
+                  >
+                    ←
+                  </button>
+                  <div className="tl-carousel__dots" role="tablist" aria-label="Journey stages">
+                    {TIMELINE_STEPS.map((step, idx) => (
+                      <button
+                        key={`dot-${step.number}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === activeStepIdx}
+                        aria-label={`Show ${step.title}`}
+                        className={`tl-carousel__dot ${
+                          idx === activeStepIdx ? 'tl-carousel__dot--active' : ''
+                        }`}
+                        onClick={() => setActiveStepIdx(idx)}
+                      />
+                    ))}
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    className="tl-carousel__arrow"
+                    onClick={handleNextStep}
+                    aria-label="Next milestone"
+                  >
+                    →
+                  </button>
+                </div>
               </div>
             </div>
           </div>

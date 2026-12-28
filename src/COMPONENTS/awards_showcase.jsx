@@ -667,7 +667,9 @@ export default function AwardsShowcase() {
             ref={(el) => {
               mobileCardRefs.current[idx] = el;
             }}
-            className="journey-award-mobile-wrap"
+            className={`journey-award-mobile-wrap ${
+              idx === activeIdx ? 'journey-award-mobile-wrap--active' : ''
+            }`.trim()}
           >
             <AwardCard
               award={MILESTONE_AWARDS[idx]}

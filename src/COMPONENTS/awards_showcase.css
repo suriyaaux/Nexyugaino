@@ -168,21 +168,11 @@
 @media (max-width: 900px) {
   .journey-path-stage {
     min-height: auto;
-    padding-bottom: 36px;
+    padding-block: 8px 36px;
   }
 
-  .journey-road__viewport {
-    position: relative;
-    height: auto;
-    aspect-ratio: 16 / 10;
-  }
-
-  .journey-road__bg {
-    height: 100%;
-    object-fit: cover;
-    object-position: center 72%;
-  }
-
+  /* Hide desktop road canvas completely on mobile — no empty cropped SVG box */
+  .journey-road__viewport,
   .journey-road__path0,
   .journey-road__glows,
   .journey-road__stones-overlay,
@@ -190,12 +180,65 @@
     display: none;
   }
 
+  /* Sleek vertical milestone timeline on mobile */
+  .journey-awards-mobile {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding: 8px 16px 4px 40px;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .journey-awards-mobile::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 26px;
+    bottom: 26px;
+    width: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      180deg,
+      #173a25 0%,
+      #2e5e3b 52%,
+      #9fe870 100%
+    );
+    opacity: 0.35;
+  }
+
+  .journey-award-mobile-wrap {
+    position: relative;
+  }
+
+  .journey-award-mobile-wrap::before {
+    content: '';
+    position: absolute;
+    left: -26px;
+    top: 26px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #173a25;
+    border: 3px solid #e9f5ee;
+    box-shadow: 0 0 0 2px rgba(46, 94, 59, 0.3);
+    transition: transform 0.28s ease, background-color 0.28s ease, box-shadow 0.28s ease;
+    z-index: 2;
+  }
+
+  .journey-award-mobile-wrap--active::before {
+    background: #9fe870;
+    border-color: #173a25;
+    transform: scale(1.18);
+    box-shadow: 0 0 0 5px rgba(159, 232, 112, 0.35);
+  }
+
   .journey-mobile-nav {
     position: sticky;
     bottom: 14px;
     z-index: 15;
     width: fit-content;
-    margin: 20px auto 0;
+    margin: 22px auto 0;
     padding: 6px 8px;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.94);
@@ -236,14 +279,6 @@
     color: #2e5e3b;
     min-width: 56px;
     text-align: center;
-  }
-
-  .journey-awards-mobile {
-    display: grid;
-    gap: 18px;
-    padding: 20px 14px 0;
-    max-width: 520px;
-    margin-inline: auto;
   }
 
   .journey-award-mobile-card {

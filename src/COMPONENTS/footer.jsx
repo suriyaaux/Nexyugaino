@@ -224,7 +224,7 @@ export default function Footer({ onNavigate }) {
                     aria-label={`View gallery: ${img.alt}`}
                     onClick={(e) => handlePageClick(e, 'events')}
                   >
-                    <img src={img.src} alt={img.alt} loading="lazy" />
+                    <img src={img.src} alt={img.alt} loading="eager" decoding="async" />
                   </a>
                 ))}
               </div>
