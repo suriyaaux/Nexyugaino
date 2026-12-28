@@ -196,57 +196,65 @@ export default function OurJourneyPage({ onNavigate }) {
 
   return (
     <div className="reveal our-journey-page">
-      {/* Slide 1: Our Story Hero (Full-Bleed Green + Split Header + Wide Banner) */}
+      {/* Slide 1: Our Story Hero (Exact Reference Structure + Nexyuga Content) */}
       <section className="journey-hero journey-slide">
-        <div className="container journey-hero__inner">
-          {/* Top Split Header Row */}
-          <div className="story-hero-head">
-            <h1 className="story-hero-head__title">
-              It Started With a Need,
-              <br />
-              It Grew Into a Purpose.
-            </h1>
+        <div className="journey-hero__shell">
+          <div className="journey-hero__inner">
+            {/* Inner lime-outlined header frame containing split headline + copy/CTA */}
+            <div className="story-hero-header-frame">
+              <div className="story-hero-head">
+                <h1 className="story-hero-head__title">
+                  It Started With a Need,
+                  <br />
+                  It Grew Into a Purpose.
+                </h1>
 
-            <div className="story-hero-head__right">
-              <p className="story-hero-head__desc">
-                Nexyuga began with a belief that every child deserves equal
-                access to education and independence.
-              </p>
-              <a
-                href="#journey-timeline"
-                className="story-hero-cta"
-                onClick={handleExploreJourney}
-              >
-                <span>Explore Our Journey</span>
-                <span className="story-hero-cta__icon" aria-hidden="true">→</span>
-              </a>
+                <div className="story-hero-head__right">
+                  <p className="story-hero-head__desc">
+                    Nexyuga began with a belief that every child deserves equal
+                    access to education and independence.
+                  </p>
+                  <a
+                    href="#journey-timeline"
+                    className="story-hero-cta"
+                    onClick={handleExploreJourney}
+                  >
+                    <span>Explore Our Journey</span>
+                    <span className="story-hero-cta__icon" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
 
-          {/* Large Rounded Full-Width Hero Photo Banner + Frosted Stat Card */}
-          <div className="story-hero-banner">
-            <SmartImage
-              src="/images/our_story_photo.jpg"
-              alt="Smiling learner at Nexyuga Innovations"
-              loading="eager"
-              className="story-hero-banner__img"
-              fallbackLabel="Add /images/our_story_photo.jpg"
-            />
-            <div className="story-hero-banner__scrim" aria-hidden="true" />
+            {/* Large Rounded Full-Width Hero Photo Banner + Frosted Stat Card */}
+            <div className="story-hero-banner">
+              <SmartImage
+                src="/images/our_story_photo.jpg"
+                alt="Smiling learner at Nexyuga Innovations"
+                loading="eager"
+                className="story-hero-banner__img"
+                fallbackLabel="Add /images/our_story_photo.jpg"
+              />
+              <div className="story-hero-banner__scrim" aria-hidden="true" />
 
-            <div className="story-glass-card">
-              <span className="story-glass-card__label">Learners we empower</span>
-              <span className="story-glass-card__val">21.5L+</span>
-              <div className="story-glass-card__bar" aria-hidden="true">
-                <span className="story-glass-card__fill" style={{ width: '100%' }} />
+              <div className="story-glass-card">
+                <div className="story-glass-card__top">
+                  <span className="story-glass-card__label">Learners we empower</span>
+                  <span className="story-glass-card__val">21.5L+</span>
+                </div>
+                <div className="story-glass-card__progress">
+                  <div className="story-glass-card__bar" aria-hidden="true">
+                    <span className="story-glass-card__fill" style={{ width: '86%' }} />
+                  </div>
+                  <div className="story-glass-card__meta">
+                    <span>1.39Cr+ PWD Community</span>
+                    <span>100%</span>
+                  </div>
+                </div>
+                <p className="story-glass-card__note">
+                  Affordable, Accessible Learning Solutions
+                </p>
               </div>
-              <div className="story-glass-card__meta">
-                <span>1.39Cr+ PWD Community</span>
-                <span>100%</span>
-              </div>
-              <p className="story-glass-card__note">
-                Affordable, Accessible Learning Solutions
-              </p>
             </div>
           </div>
         </div>
