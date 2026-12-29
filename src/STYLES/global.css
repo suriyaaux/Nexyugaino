@@ -133,12 +133,13 @@ button {
 }
 
 .section-split__desc {
-  max-width: 395px;
+  max-width: 420px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   font-weight: var(--fw-light);
   line-height: 1.65;
-  color: var(--color-text-primary);
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 @media (max-width: 767px) {

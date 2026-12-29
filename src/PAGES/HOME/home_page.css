@@ -121,10 +121,10 @@
   max-width: 722px;
   flex-shrink: 0;
   font-family: var(--font-sans);
-  font-size: clamp(14.5px, 1.15vw, 16px);
-  font-weight: 300;
+  font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   color: rgba(255, 255, 255, 0.84);
 }
 
@@ -398,12 +398,13 @@
 
 .home-about__statement-desc {
   margin: 0;
-  max-width: 640px;
+  max-width: 680px;
   font-family: var(--font-sans);
-  font-size: clamp(14.5px, 1.05vw, 15.5px);
+  font-size: var(--fs-base);
   font-weight: var(--fw-light);
-  line-height: var(--lh-relaxed);
-  color: var(--color-text-secondary);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .home-about__learn-btn {
@@ -985,7 +986,9 @@
 .home-mv__eyebrow {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
+  letter-spacing: 0;
   color: rgba(255, 255, 255, 0.85);
 }
 
@@ -1383,12 +1386,13 @@
 
 .home-wwd__card-desc {
   margin: 0;
-  max-width: 375px;
-  min-height: 3.1em;
+  max-width: 390px;
+  min-height: 3.3em;
   font-family: var(--font-sans);
   font-size: 13.5px;
-  font-weight: var(--fw-normal);
-  line-height: 1.54;
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  letter-spacing: 0;
   color: rgba(255, 255, 255, 0.86);
 }
 
@@ -1744,8 +1748,10 @@
 .home-action-header__desc {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: #292524;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .home-action-moments {

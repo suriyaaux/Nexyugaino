@@ -186,8 +186,9 @@
   color: var(--green-primary);
   font-family: var(--font-sans);
   font-size: var(--fs-base);
-  font-weight: 400;
+  font-weight: var(--fw-light);
   line-height: 1.65;
+  letter-spacing: 0;
 }
 
 /* Carnival Section */
@@ -478,9 +479,11 @@
 
 .sponsors-card__sub {
   font-family: var(--font-sans);
-  font-size: clamp(13.5px, 1vw, 14.5px);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   color: rgba(214, 211, 209, 0.85);
-  line-height: 1.55;
+  line-height: 1.65;
+  letter-spacing: 0;
 }
 
 .sponsors-card__right {
@@ -609,11 +612,13 @@
 }
 
 .vithara-grid__desc {
-  max-width: 360px;
+  max-width: 390px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: var(--text-primary);
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .vithara-grid__visual {
@@ -715,11 +720,13 @@
 }
 
 .voices-grid__desc {
-  max-width: 400px;
+  max-width: 420px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: var(--text-primary);
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .testimonial-card {
@@ -1092,10 +1099,12 @@
 
 .impact-ahead__sub {
   max-width: 680px;
-  color: var(--text-secondary);
+  color: #4b5563;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
+  letter-spacing: 0;
 }
 
 .impact-cards {

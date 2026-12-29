@@ -36,7 +36,8 @@
   font-size: var(--fs-base);
   font-weight: var(--fw-light);
   line-height: 1.65;
-  color: var(--color-text-secondary);
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .type-eyebrow {

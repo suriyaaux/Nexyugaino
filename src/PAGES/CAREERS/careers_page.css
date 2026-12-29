@@ -63,7 +63,9 @@
   max-width: 566px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
+  letter-spacing: 0;
   color: #ffffff;
 }
 
@@ -105,11 +107,13 @@
 }
 
 .purpose-grid__desc {
-  max-width: 400px;
+  max-width: 420px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: #525252;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .purpose-grid__media {
@@ -152,8 +156,10 @@
 .positions-header__sub {
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: #525252;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .positions-controls {
@@ -297,11 +303,13 @@
 }
 
 .careers-form__sub {
-  max-width: 400px;
+  max-width: 420px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
+  font-weight: var(--fw-light);
   line-height: 1.65;
-  color: #525252;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .careers-form__row {

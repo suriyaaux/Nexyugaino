@@ -80,11 +80,13 @@
 
 .pc-bento__sub {
   margin: 0;
-  max-width: 360px;
+  max-width: 390px;
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: var(--color-text-secondary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 .pc-bento__sub strong {
@@ -348,11 +350,13 @@ a.pc-channel:hover {
 
 .pc-success__desc {
   margin: 0 0 6px;
-  max-width: 340px;
+  max-width: 380px;
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-light);
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: #4b5563;
 }
 
 @media (max-width: 880px) {
