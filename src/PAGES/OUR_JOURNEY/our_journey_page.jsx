@@ -234,20 +234,20 @@ export default function OurJourneyPage({ onNavigate }) {
 
               <div className="story-glass-card">
                 <div className="story-glass-card__top">
-                  <span className="story-glass-card__label">Learners we empower</span>
-                  <span className="story-glass-card__val">21.5L+</span>
+                  <span className="story-glass-card__label">Community united at Vyuga</span>
+                  <span className="story-glass-card__val">500+</span>
                 </div>
                 <div className="story-glass-card__progress">
                   <div className="story-glass-card__bar" aria-hidden="true">
-                    <span className="story-glass-card__fill" style={{ width: '86%' }} />
+                    <span className="story-glass-card__fill" style={{ width: '80%' }} />
                   </div>
                   <div className="story-glass-card__meta">
-                    <span>1.39Cr+ PWD Community</span>
-                    <span>100%</span>
+                    <span>Differently-abled participants</span>
+                    <span>80%</span>
                   </div>
                 </div>
                 <p className="story-glass-card__note">
-                  Affordable, Accessible Learning Solutions
+                  7 Recognitions · 45+ Teams · 2 Products
                 </p>
               </div>
             </div>
@@ -255,66 +255,25 @@ export default function OurJourneyPage({ onNavigate }) {
         </div>
       </section>
 
-      {/* Section 02: Our Beginning (2-Column Editorial Layout) */}
+      {/* Section 02: Our Beginning (Editorial Split Header + 3-Card Row) */}
       <section className="journey-slide journey-beginning" id="our-beginning">
-        <div className="container beginning-grid">
-          {/* Left Column: Soft Rounded Card (#F3F4F3) */}
-          <ScrollReveal className="beginning-card" variant="left">
-            <span className="beginning-card__label">Our Beginning</span>
-            <h2 className="beginning-card__title">
-              A Need for Inclusion.
+        <div className="container beginning-wrap">
+          {/* Top Split Header Row */}
+          <ScrollReveal className="beginning-head" variant="up">
+            <h2 className="beginning-head__title">
+              Every Great Change
               <br />
-              A Purpose for Innovation.
+              Begins With
+              <br />
+              Understanding.
             </h2>
 
-            <div className="beginning-card__media">
-              <SmartImage
-                src={ASSETS.home.aboutCards[1]}
-                alt="Inclusive learning environment with teacher and student exploring Braille"
-                className="beginning-card__img"
-                fallbackLabel="Inclusive learning environment"
-              />
-              <div className="beginning-card__scrim" aria-hidden="true" />
-              <div className="beginning-card__caption" aria-hidden="true">
-                <span className="beginning-card__caption-title">
-                  Designed around real everyday needs
-                </span>
-                <span className="beginning-card__caption-sub">
-                  Co-created with learners, families &amp; educators
-                </span>
-              </div>
-            </div>
-
-            <div className="beginning-card__tags" aria-label="Core principles">
-              <span className="beginning-card__tag beginning-card__tag--accent">
-                Accessibility First
-              </span>
-              <span className="beginning-card__tag">Inclusive Innovation</span>
-              <span className="beginning-card__tag">Equal Opportunities</span>
-              <span className="beginning-card__tag">Empowerment</span>
-            </div>
-          </ScrollReveal>
-
-          {/* Right Column: Open Editorial Narrative + Dual CTAs */}
-          <ScrollReveal className="beginning-content" variant="right" delay={80}>
-            <h2 className="beginning-content__title">
-              Every Great Change Begins With Understanding.
-            </h2>
-
-            <div className="beginning-content__desc">
-              <p>
+            <div className="beginning-head__right">
+              <p className="beginning-head__desc">
                 Nexyuga began with a belief that everyone deserves equal access
-                to learning, opportunities, and independence.
+                to learning, opportunities, and independence—turning everyday
+                challenges into inclusive products and meaningful connections.
               </p>
-              <p>
-                What started as a purpose to address everyday challenges faced
-                by specially-abled individuals evolved into a journey of
-                creating inclusive products, meaningful connections, and
-                accessible opportunities.
-              </p>
-            </div>
-
-            <div className="beginning-content__actions">
               <ActionButton
                 label="Discover Our Story"
                 variant="green"
@@ -322,6 +281,49 @@ export default function OurJourneyPage({ onNavigate }) {
                 onClick={(e) => scrollToSection(e, 'journey-timeline')}
               />
             </div>
+          </ScrollReveal>
+
+          {/* Bottom 3-Column Feature Cards Row */}
+          <ScrollReveal className="beginning-cards" variant="up" delay={80}>
+            <div className="beginning-tile beginning-tile--photo">
+              <SmartImage
+                src={ASSETS.home.aboutCards[1]}
+                alt="Teacher and student exploring inclusive Braille learning together"
+                className="beginning-tile__img"
+                fallbackLabel="Inclusive Learning"
+              />
+              <div className="beginning-tile__scrim" aria-hidden="true" />
+              <span className="beginning-tile__label">Inclusive Learning</span>
+            </div>
+
+            <div className="beginning-tile beginning-tile--photo">
+              <SmartImage
+                src={ASSETS.home.aboutCards[0]}
+                alt="Accessible learning workshop empowering diverse learners"
+                className="beginning-tile__img beginning-tile__img--center"
+                fallbackLabel="Assistive Innovation"
+              />
+              <div className="beginning-tile__scrim" aria-hidden="true" />
+              <span className="beginning-tile__label">Assistive Innovation</span>
+            </div>
+
+            <a
+              href="#journey-timeline"
+              className="beginning-tile beginning-tile--dark"
+              onClick={(e) => scrollToSection(e, 'journey-timeline')}
+            >
+              <p className="beginning-tile__statement">
+                A Need for Inclusion.
+                <br />
+                A Purpose for Innovation.
+              </p>
+              <span className="beginning-tile__link">
+                <span>Learn More</span>
+                <span className="beginning-tile__arrow" aria-hidden="true">
+                  →
+                </span>
+              </span>
+            </a>
           </ScrollReveal>
         </div>
       </section>
