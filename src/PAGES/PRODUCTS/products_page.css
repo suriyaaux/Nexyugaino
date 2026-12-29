@@ -265,7 +265,7 @@
 /* Interactive Braille Book Section */
 .vithara-section {
   padding-block: clamp(48px, 6vw, 76px);
-  content-visibility: auto;
+  content-visibility: visible;
   contain-intrinsic-size: auto 560px;
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import {
   animateStatCounters,
@@ -47,12 +47,90 @@ const IMPACT_ICONS = {
   'independent-education': BookOpenIcon,
 };
 
+const TESTIMONIALS = [
+  {
+    id: 'librarian-chetna',
+    name: 'Librarian',
+    role: 'Chetna Trust',
+    initials: 'CT',
+    avatar: '/images/testimonial_librarian.jpg',
+    quote:
+      'As a librarian, I’m amazed — these tactile books make reading more inclusive and joyful for all learners. It will help our children a lot.',
+  },
+  {
+    id: 'dr-tk-bansal',
+    name: 'Dr. T K Bansal',
+    role: 'Trustee & Founder, Blind to Visionaries Trust',
+    initials: 'TB',
+    avatar: '/images/testimonial_bansal.jpg',
+    quote:
+      'Out of scale 10, I’ll give 11 — it’s that impactful! I love this product.',
+  },
+  {
+    id: 'kaviraj-prithvi',
+    name: 'Kaviraj Prithvi',
+    role: 'Founder, Udot',
+    initials: 'KP',
+    avatar: '/images/testimonial_kaviraj.jpg',
+    quote:
+      'This will help children learn easily — such a nice product!',
+  },
+  {
+    id: 'akshay-saxena',
+    name: 'Akshay Saxena',
+    role: 'Co-Founder, Avanti Fellows',
+    initials: 'AS',
+    avatar: '/images/testimonial_akshay.jpg',
+    quote:
+      'I see how this can bridge gaps in access and empower every child to learn.',
+  },
+  {
+    id: 'dr-suman-jinger',
+    name: 'Dr. Suman Jinger',
+    role: 'Founder & Director, Nurturing Tatvas Agrocare Pvt. Ltd.',
+    initials: 'SJ',
+    avatar: '/images/testimonial_suman.jpg',
+    quote:
+      'A brilliant idea that makes inclusive education a reality.',
+  },
+  {
+    id: 'menaga',
+    name: 'Menaga',
+    role: 'Psychologist, Agam Wellness Center',
+    initials: 'MN',
+    avatar: '/images/testimonial_menaga.jpg',
+    quote:
+      'This is what true inclusive education really means — a great product!',
+  },
+  {
+    id: 'phalgun-nagendran',
+    name: 'Phalgun Nagendran',
+    role: 'HR Leader, Renault Nissan Tech & Business Center India',
+    initials: 'PN',
+    avatar: '/images/testimonial_phalgun.jpg',
+    quote:
+      'Wow, this is such a cool product.',
+  },
+];
+
 export default function EventsPage({ onNavigate }) {
   const heroImages = [
     '/images/events_background.svg',
     '/images/events_background.svg',
   ];
   const statsRef = useRef(null);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+
+  const currentTestimonial = TESTIMONIALS[activeTestimonial];
+
+  useEffect(() => {
+    if (prefersReducedMotion() || isTestimonialPaused) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
+    }, 7200);
+    return () => window.clearInterval(timer);
+  }, [isTestimonialPaused]);
 
   useEffect(() => {
     if (prefersReducedMotion() || !statsRef.current) return undefined;
@@ -330,32 +408,85 @@ export default function EventsPage({ onNavigate }) {
               more inclusive learning through real experiences and feedback.
             </p>
 
-            <blockquote className="testimonial-card">
-              <div className="testimonial-card__head">
-                <span className="testimonial-card__quote-mark" aria-hidden="true">
-                  “
-                </span>
-                <span className="testimonial-card__verified">Verified Review</span>
+            <div
+              className="testimonial-carousel"
+              onMouseEnter={() => setIsTestimonialPaused(true)}
+              onMouseLeave={() => setIsTestimonialPaused(false)}
+              onFocus={() => setIsTestimonialPaused(true)}
+              onBlur={() => setIsTestimonialPaused(false)}
+            >
+              <blockquote
+                key={currentTestimonial.id}
+                className="testimonial-card testimonial-card--animated"
+              >
+                <div className="testimonial-card__head">
+                  <span className="testimonial-card__quote-mark" aria-hidden="true">
+                    “
+                  </span>
+                  <span className="testimonial-card__verified">Verified Review</span>
+                </div>
+                <p className="testimonial-card__quote">
+                  {currentTestimonial.quote}
+                </p>
+                <footer className="testimonial-card__footer">
+                  <div className="testimonial-card__avatar">
+                    {currentTestimonial.avatar ? (
+                      <SmartImage
+                        src={currentTestimonial.avatar}
+                        alt={`${currentTestimonial.name} — ${currentTestimonial.role}`}
+                        fallbackLabel={currentTestimonial.initials}
+                      />
+                    ) : (
+                      <span>{currentTestimonial.initials}</span>
+                    )}
+                  </div>
+                  <div className="testimonial-card__meta">
+                    <div className="testimonial-card__role">{currentTestimonial.name}</div>
+                    <div className="testimonial-card__org">{currentTestimonial.role}</div>
+                  </div>
+                </footer>
+              </blockquote>
+
+              <div className="testimonial-controls">
+                <button
+                  type="button"
+                  className="testimonial-controls__btn"
+                  aria-label="Previous testimonial"
+                  onClick={() =>
+                    setActiveTestimonial(
+                      (prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
+                    )
+                  }
+                >
+                  ←
+                </button>
+                <div className="testimonial-controls__dots" role="tablist" aria-label="Testimonials">
+                  {TESTIMONIALS.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === activeTestimonial}
+                      aria-label={`Show testimonial from ${item.name}`}
+                      className={`testimonial-controls__dot ${
+                        idx === activeTestimonial ? 'testimonial-controls__dot--active' : ''
+                      }`}
+                      onClick={() => setActiveTestimonial(idx)}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  className="testimonial-controls__btn"
+                  aria-label="Next testimonial"
+                  onClick={() =>
+                    setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)
+                  }
+                >
+                  →
+                </button>
               </div>
-              <p className="testimonial-card__quote">
-                As a librarian, I’m amazed — these tactile books make reading
-                more inclusive and joyful for all learners. It will help our
-                children a lot.
-              </p>
-              <footer className="testimonial-card__footer">
-                <div className="testimonial-card__avatar">
-                  <SmartImage
-                    src={ASSETS.events.testimonialAvatar}
-                    alt="Librarian at Chetna Trust"
-                    fallbackLabel="CT"
-                  />
-                </div>
-                <div className="testimonial-card__meta">
-                  <div className="testimonial-card__role">Librarian</div>
-                  <div className="testimonial-card__org">Chetna Trust</div>
-                </div>
-              </footer>
-            </blockquote>
+            </div>
           </div>
 
           <div className="voices-grid__visual">

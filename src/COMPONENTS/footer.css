@@ -7,7 +7,7 @@
   padding-bottom: clamp(36px, 4vw, 48px);
   border-top: 1px solid rgba(1, 151, 178, 0.14);
   overflow: hidden;
-  scroll-snap-align: end;
+  scroll-snap-align: none;
 }
 
 .footer__container {

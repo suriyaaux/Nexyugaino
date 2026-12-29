@@ -378,28 +378,32 @@ export default function AwardsShowcase() {
       };
 
       // Center-zone wheel handler:
-      // - Scrolling over the CENTER path area (22%–78% width) locks page scroll and slowly advances one award per scroll.
-      // - Scrolling on the LEFT (<22%) or RIGHT (>78%) margins scrolls the page normally.
-      // - At intro (scrolling up) or outro (scrolling down), normal page scroll takes over immediately.
+      // - While scrolling over the CENTER path area (22%–78% width), the page and
+      //   our_journey_full.svg viewport stay strictly still while stepping awards.
+      // - Only scrolling on the LEFT (<22%) or RIGHT (>78%) margins scrolls the page.
       const handleWheel = (e) => {
         const rect = viewport.getBoundingClientRect();
         if (!rect.width) return;
         const xRatio = (e.clientX - rect.left) / rect.width;
         if (xRatio < 0.22 || xRatio > 0.78) return;
-        if (Math.abs(e.deltaY) < 4) return;
+
+        // Always keep the page locked still when scrolling in the center zone
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (Math.abs(rect.top) > 1) {
+          window.scrollTo({
+            top: window.scrollY + rect.top,
+            behavior: 'auto',
+          });
+        }
+
+        if (Math.abs(e.deltaY) < 4 || isStepping) return;
 
         const dir = e.deltaY > 0 ? 1 : -1;
         const currentIdx = getCurrentStopIndex();
-        const nextIdx = currentIdx + dir;
-
-        // Release cleanly to normal page scrolling at start/end boundaries
-        if (nextIdx < 0 || nextIdx >= stops.length) {
-          return;
-        }
-
-        e.preventDefault();
-        e.stopPropagation();
-        if (isStepping) return;
+        const nextIdx = Math.max(0, Math.min(stops.length - 1, currentIdx + dir));
+        if (nextIdx === currentIdx) return;
 
         const targetTime = tl.labels[stops[nextIdx]];
         if (typeof targetTime !== 'number') return;
