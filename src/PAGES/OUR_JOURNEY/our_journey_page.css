@@ -894,7 +894,7 @@
 /* Section Headers */
 .journey-section {
   padding-block: clamp(56px, 7vw, 88px);
-  content-visibility: auto;
+  content-visibility: visible;
   contain-intrinsic-size: auto 520px;
 }
 
