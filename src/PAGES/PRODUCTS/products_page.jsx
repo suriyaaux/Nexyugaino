@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
-import { prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
+import {
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from '../../COMPONENTS/gsap_helpers';
 import {
   BookOpenIcon,
   CompassIcon,
@@ -9,7 +13,6 @@ import {
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
 import ProductContactForm from '../../COMPONENTS/product_contact_form';
-import ScrollReveal from '../../COMPONENTS/scroll_reveal';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
 import './products_page.css';
@@ -79,6 +82,7 @@ export default function ProductsPage({ onNavigate }) {
   const [isInstant, setIsInstant] = useState(false);
   const [spotlightBook, setSpotlightBook] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const pageRef = useRef(null);
   const scrollRafRef = useRef(0);
   const spotlightTimerRef = useRef(0);
   const bookRef = useRef(null);
@@ -185,6 +189,317 @@ export default function ProductsPage({ onNavigate }) {
     setLetterIdx(normalized);
     speakLetter(BRAILLE_LETTERS[normalized]);
   };
+
+  // Micro-transition on Braille letter & active dots when switching letters
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+    const node = bookRef.current;
+    if (!node) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.braille-book__letter',
+        { scale: 0.84, opacity: 0.35, y: 8 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.42, ease: 'power3.out' }
+      );
+      gsap.fromTo(
+        '.braille-dot--active',
+        { scale: 0.65 },
+        { scale: 1.1, duration: 0.36, stagger: 0.06, ease: 'back.out(2)' }
+      );
+    }, node);
+
+    return () => ctx.revert();
+  }, [letterIdx]);
+
+  // Coordinated GSAP & ScrollTrigger choreography across the entire Vithara page
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
+    let refreshTimer;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      // -----------------------------------------------------------------
+      // 1. HERO ENTRANCE TIMELINE (all viewports)
+      // -----------------------------------------------------------------
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .fromTo(
+          '.vithara-hero__badge',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.62 }
+        )
+        .fromTo(
+          '.vh-line-inner',
+          { yPercent: 108, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.14 },
+          0.1
+        )
+        .fromTo(
+          '.vithara-hero__desc',
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.72, ease: 'power2.out' },
+          0.34
+        )
+        .fromTo(
+          '.vithara-hero__actions > *',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.62, stagger: 0.1 },
+          0.48
+        )
+        .fromTo(
+          '.vithara-hero__caption',
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5 },
+          0.62
+        )
+        .fromTo(
+          '.vithara-hero__media',
+          {
+            clipPath: 'inset(10% 6% 10% 6% round 26px)',
+            opacity: 0.8,
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 24px)',
+            opacity: 1,
+            duration: 1.05,
+            ease: 'power3.out',
+          },
+          0.2
+        )
+        .fromTo(
+          '.vithara-hero__media img',
+          { scale: 1.09 },
+          { scale: 1, duration: 1.15, ease: 'power2.out' },
+          0.2
+        )
+        .fromTo(
+          '.vithara-hero__media-meta',
+          { y: 10, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55 },
+          0.74
+        )
+        .fromTo(
+          '.vithara-pillar',
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.68, stagger: 0.11 },
+          0.56
+        );
+
+      // Subtle continuous floating on the 3D open book
+      gsap.to('.braille-book-float', {
+        y: -8,
+        duration: 3.8,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      });
+
+      // -----------------------------------------------------------------
+      // 2. DESKTOP (>= 768px) — Directional Reveals, Clip-Path & Parallax
+      // -----------------------------------------------------------------
+      mm.add('(min-width: 768px)', () => {
+        // Subtle parallax zoom on hero visual as user scrolls away
+        gsap.fromTo(
+          '.vithara-hero__media-wrap',
+          { y: 0 },
+          {
+            y: -26,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.vithara-hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.1,
+            },
+          }
+        );
+
+        // Open 3D Book entrance + switcher + opposite-side heading/CTA split
+        const bookTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#vithara-book-demo',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        bookTl
+          .fromTo(
+            '.braille-book',
+            { scale: 0.9, opacity: 0, y: 28 },
+            { scale: 1, opacity: 1, y: 0, duration: 0.95 }
+          )
+          .fromTo(
+            '.letter-switcher__btn',
+            { y: 14, opacity: 0, scale: 0.88 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: 0.06 },
+            0.35
+          )
+          .fromTo(
+            '.vithara-demo-head__left > *',
+            { x: -32, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78, stagger: 0.12 },
+            0.28
+          )
+          .fromTo(
+            '.vithara-demo-head__right',
+            { x: 32, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.75 },
+            0.42
+          );
+
+        // Adaptive Learning Environment — header from left, clip-path card, parallax bg
+        const envTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#vithara-env',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        envTl
+          .fromTo(
+            '.adaptive-header',
+            { x: -36, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78 }
+          )
+          .fromTo(
+            '.adaptive-card',
+            {
+              clipPath: 'inset(6% 0% 6% 0% round 22px)',
+              scale: 0.98,
+              opacity: 0.85,
+            },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 20px)',
+              scale: 1,
+              opacity: 1,
+              duration: 1.05,
+            },
+            0.16
+          )
+          .fromTo(
+            '.adaptive-card__stage',
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.75 },
+            0.42
+          )
+          .fromTo(
+            '.adaptive-card__dots',
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5 },
+            0.56
+          );
+
+        gsap.fromTo(
+          '.adaptive-card__bg img',
+          { yPercent: -3, scale: 1.08 },
+          {
+            yPercent: 3,
+            scale: 1.08,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#vithara-env',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
+
+        // Contact Form — opposite left/right reveal
+        const contactTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#product-contact',
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        contactTl
+          .fromTo(
+            '.pc-bento__left',
+            { x: -30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78 }
+          )
+          .fromTo(
+            '.pc-form-card',
+            { x: 30, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78 },
+            0.12
+          );
+      });
+
+      // -----------------------------------------------------------------
+      // 3. MOBILE (< 768px) — Shorter-Distance Entrances, No Scrub
+      // -----------------------------------------------------------------
+      mm.add('(max-width: 767px)', () => {
+        gsap.fromTo(
+          '.braille-book, .letter-switcher, .vithara-demo-head__left, .vithara-demo-head__right',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#vithara-book-demo',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.adaptive-header, .adaptive-card',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#vithara-env',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.pc-bento__left, .pc-form-card',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#product-contact',
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      });
+
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+      return () => {
+        window.clearTimeout(refreshTimer);
+        mm.revert();
+      };
+    }, pageRef);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      ctx.revert();
+    };
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
@@ -334,7 +649,7 @@ export default function ProductsPage({ onNavigate }) {
   };
 
   return (
-    <div className="reveal">
+    <div className="vithara-page" ref={pageRef}>
       {/* Hero Frame (Hero + Marquee locked to a single desktop viewport) */}
       <div className="vithara-hero-frame">
         <section className="vithara-hero">
@@ -342,11 +657,17 @@ export default function ProductsPage({ onNavigate }) {
           <div className="vithara-hero__grid">
             <div className="vithara-hero__left">
               <div className="vithara-hero__content">
-                <PillBadge label="NEXYUGA PRODUCT · VITHARA" />
+                <div className="vithara-hero__badge">
+                  <PillBadge label="NEXYUGA PRODUCT · VITHARA" />
+                </div>
                 <h1 className="vithara-hero__title">
-                  Learning Beyond Sight.
-                  <span className="vithara-hero__italic">
-                    Exploring Through Touch.
+                  <span className="vh-line">
+                    <span className="vh-line-inner">Learning Beyond Sight.</span>
+                  </span>
+                  <span className="vh-line">
+                    <span className="vh-line-inner vithara-hero__italic">
+                      Exploring Through Touch.
+                    </span>
                   </span>
                 </h1>
                 <p className="vithara-hero__desc">
@@ -423,9 +744,9 @@ export default function ProductsPage({ onNavigate }) {
       <section className="vithara-section" id="vithara-book-demo">
         <div className="container">
           <div className="vithara-demo-book-wrap" ref={bookRef}>
-            <ScrollReveal
+            <div className="braille-book-float">
+            <div
               className={`braille-book${spotlightBook ? ' braille-book--spotlight' : ''}`}
-              variant="scale"
             >
               <SmartImage
                 src={ASSETS.products.vitharaBook}
@@ -500,7 +821,8 @@ export default function ProductsPage({ onNavigate }) {
                   <span>{currentLetter.label}</span>
                 </button>
               </div>
-            </ScrollReveal>
+            </div>
+            </div>
 
             <div className="letter-switcher" aria-label="Select Braille letter">
               <button
@@ -564,16 +886,16 @@ export default function ProductsPage({ onNavigate }) {
       {/* Adaptive Learning */}
       <section className="vithara-section" id="vithara-env">
         <div className="container">
-          <ScrollReveal className="adaptive-header" variant="up">
+          <div className="adaptive-header">
             <div className="adaptive-header__eyebrow">
               HOW VITHARA TRANSFORMS LEARNING
             </div>
             <h2 className="adaptive-header__title">
               Adaptive learning in every environment.
             </h2>
-          </ScrollReveal>
+          </div>
 
-          <ScrollReveal className="adaptive-card" variant="up" delay={100}>
+          <div className="adaptive-card">
             <div className="adaptive-card__bg">
               <SmartImage
                 src={ASSETS.products.vitharaEnv}
@@ -631,7 +953,7 @@ export default function ProductsPage({ onNavigate }) {
                 />
               ))}
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 

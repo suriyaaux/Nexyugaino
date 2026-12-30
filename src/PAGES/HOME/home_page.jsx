@@ -23,21 +23,28 @@ const IMPACT_STATS = [
 const WHAT_WE_DO_PRODUCTS = [
   {
     id: 'vithara',
+    index: '01',
+    category: 'Tactile Learning System',
     name: 'Vithara',
     desc: 'Tactile Braille and synchronized audio resources built to support independent education, confidence, and everyday growth.',
-    ctaLabel: 'Vithara',
+    ctaLabel: 'Explore Vithara',
     ctaRoute: 'products',
     image: '/images/home_wwd_vithara.jpg',
     imageLabel: 'Vithara tactile Braille & audio learning illustration',
+    tags: ['Braille Literacy', 'Synchronized Audio', 'Independent Study'],
+    badgeTop: 'Touch · Listen · Learn',
   },
   {
     id: 'knotknex',
+    index: '02',
+    category: 'Inclusive Social Platform',
     name: 'KnotKnex',
     desc: 'An accessible digital platform connecting specially-abled individuals, families, educators, and innovators for shared growth.',
-    ctaLabel: 'KnotKnex',
+    ctaLabel: 'Explore KnotKnex',
     ctaRoute: 'product-2',
     image: '/images/home_wwd_knotknex_app.jpg',
     imageLabel: 'KnotKnex mobile app preview inside iPhone',
+    tags: ['Community Feed', 'Inclusive Events', 'Careers & Schemes'],
     isPhoneMockup: true,
   },
 ];
@@ -222,55 +229,171 @@ export default function HomePage({ onNavigate }) {
             0.18
           );
 
-        // C. WHAT WE DO — Heading Reveal, Clip-Path Media Reveal, Stagger Cards & Parallax
-        const wwdTl = gsap.timeline({
+        // C. WHAT WE DO — Editorial Dual Showcase Choreography
+        const wwdIntroTl = gsap.timeline({
           scrollTrigger: {
-            trigger: '.home-what-we-do-wrap',
+            trigger: '.home-wwd__header',
+            start: 'top 82%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        wwdIntroTl
+          .fromTo(
+            '.home-wwd__head-left > *, .home-wwd__head-right > *',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.78, stagger: 0.1 }
+          )
+          .fromTo(
+            '.home-wwd__rule',
+            { scaleX: 0, transformOrigin: 'left center' },
+            { scaleX: 1, duration: 0.9, ease: 'power2.out' },
+            0.22
+          );
+
+        // Vithara asymmetric showcase (visual clip-path left, story right)
+        const vitharaTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.wwd-row--vithara',
             start: 'top 78%',
             toggleActions: 'play none none reverse',
           },
           defaults: { ease: 'power3.out' },
         });
-        wwdTl
+        vitharaTl
           .fromTo(
-            '.home-wwd__header > *',
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8, stagger: 0.12 }
+            '.wwd-stage--vithara',
+            { clipPath: 'inset(8% 4% 8% 4% round 28px)', opacity: 0.8 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
+              opacity: 1,
+              duration: 1.05,
+            }
           )
           .fromTo(
-            '.home-wwd__card',
-            { y: 40, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.85, stagger: 0.16 },
+            '.wwd-stage--vithara .wwd-vithara-img',
+            { scale: 1.08 },
+            { scale: 1, duration: 1.15, ease: 'power2.out' },
+            0
+          )
+          .fromTo(
+            '.wwd-row--vithara .wwd-copy > *',
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.72, stagger: 0.09 },
             0.18
           )
           .fromTo(
-            '.home-wwd__card-title, .home-wwd__card-desc, .home-wwd__cta',
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 },
-            0.32
-          )
-          .fromTo(
-            '.home-wwd__media, .home-wwd__phone',
-            { clipPath: 'inset(100% 0% 0% 0%)' },
-            {
-              clipPath: 'inset(0% 0% 0% 0%)',
-              duration: 1.1,
-              stagger: 0.16,
-              ease: 'power3.out',
-            },
-            0.36
+            '.wwd-stage--vithara .wwd-float-chip',
+            { y: 18, opacity: 0, scale: 0.9 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.62, ease: 'back.out(1.6)' },
+            0.48
           );
 
-        gsap.to('.home-wwd__visual-wrap', {
-          y: -16,
-          ease: 'none',
+        gsap.fromTo(
+          '.wwd-vithara-img',
+          { yPercent: -3 },
+          {
+            yPercent: 3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.wwd-row--vithara',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
+
+        // Ecosystem connector hairline
+        gsap.fromTo(
+          '.wwd-connector__line',
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            duration: 0.85,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.wwd-connector',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        // KnotKnex reversed asymmetric showcase (story left, phone stage right)
+        const knotTl = gsap.timeline({
           scrollTrigger: {
-            trigger: '.home-what-we-do-wrap',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 1.2,
+            trigger: '.wwd-row--knotknex',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
           },
+          defaults: { ease: 'power3.out' },
         });
+        knotTl
+          .fromTo(
+            '.wwd-row--knotknex .wwd-copy > *',
+            { x: -28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.72, stagger: 0.09 }
+          )
+          .fromTo(
+            '.wwd-stage--knotknex',
+            { clipPath: 'inset(8% 4% 8% 4% round 28px)', opacity: 0.85 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
+              opacity: 1,
+              duration: 1.0,
+            },
+            0.08
+          )
+          .fromTo(
+            '.wwd-phone-frame',
+            { y: 46, opacity: 0, scale: 0.94 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
+            0.22
+          )
+          .fromTo(
+            '.wwd-stage--knotknex .wwd-float-chip',
+            { y: 18, opacity: 0, scale: 0.9 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.62,
+              stagger: 0.12,
+              ease: 'back.out(1.6)',
+            },
+            0.46
+          );
+
+        gsap.to('.wwd-stage--knotknex .wwd-float-chip--1', {
+          y: -6,
+          duration: 3.4,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+        });
+        gsap.to('.wwd-stage--knotknex .wwd-float-chip--2', {
+          y: 6,
+          duration: 3.8,
+          ease: 'sine.inOut',
+          yoyo: true,
+          repeat: -1,
+        });
+
+        gsap.fromTo(
+          '.wwd-phone-wrap',
+          { y: 14 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.wwd-row--knotknex',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
 
         // D. MISSION & VISION — Keep exact previous alignment (desktop > 900px)
         // Moved into dedicated (min-width: 901px) matchMedia below to match CSS @media (max-width: 900px)
@@ -393,33 +516,17 @@ export default function HomePage({ onNavigate }) {
         );
 
         gsap.fromTo(
-          '.home-wwd__header > *, .home-wwd__card',
+          '.home-wwd__header, .wwd-row--vithara, .wwd-row--knotknex',
           { y: 22, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.7,
-            stagger: 0.1,
+            duration: 0.68,
+            stagger: 0.14,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: '.home-what-we-do-wrap',
-              start: 'top 84%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-
-        gsap.fromTo(
-          '.home-wwd__media, .home-wwd__phone',
-          { clipPath: 'inset(100% 0% 0% 0%)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            duration: 0.9,
-            stagger: 0.12,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '.home-wwd__grid',
-              start: 'top 84%',
+              start: 'top 86%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -645,80 +752,147 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 5. What We Do */}
+      {/* 5. What We Do — Editorial Ecosystem Product Showcase */}
       <section className="section home-what-we-do-wrap">
         <div className="container home-wwd">
-          <ScrollReveal className="home-wwd__header" variant="up">
-            <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
-            <h2 className="home-wwd__title">
-              Inclusive innovation built
-              <br />
-              for everyday independence.
-            </h2>
-          </ScrollReveal>
+          <div className="home-wwd__header">
+            <div className="home-wwd__head-left">
+              <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
+              <h2 className="home-wwd__title">
+                Inclusive innovation built
+                <br />
+                for everyday independence.
+              </h2>
+            </div>
 
-          <div className="home-wwd__grid">
-            {WHAT_WE_DO_PRODUCTS.map((product) => (
-              <ScrollReveal
-                key={product.id}
-                className="home-wwd__card"
-                variant="up"
-              >
-                <div className="home-wwd__card-top">
-                  <h3 className="home-wwd__card-title">{product.name}</h3>
-                  <p className="home-wwd__card-desc">{product.desc}</p>
-                  <button
-                    type="button"
-                    className="home-wwd__cta"
-                    onClick={() => onNavigate(product.ctaRoute)}
-                  >
-                    <span>{product.ctaLabel}</span>
-                    <svg
-                      width="15"
-                      height="15"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      aria-hidden="true"
-                      className="home-wwd__cta-arrow"
-                    >
-                      <path
-                        d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
-                        stroke="currentColor"
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </button>
-                </div>
-
-                <div className="home-wwd__visual-wrap">
-                  {product.isPhoneMockup ? (
-                    <div className="home-wwd__phone" aria-label={product.imageLabel}>
-                      <span className="home-wwd__phone-island" aria-hidden="true" />
-                      <div className="home-wwd__phone-screen">
-                        <SmartImage
-                          src={product.image}
-                          alt={product.imageLabel}
-                          fallbackLabel={product.imageLabel}
-                          className="home-wwd__phone-img"
-                        />
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="home-wwd__media">
-                      <SmartImage
-                        src={product.image}
-                        alt={product.imageLabel}
-                        fallbackLabel={product.imageLabel}
-                        className="home-wwd__img"
-                      />
-                    </div>
-                  )}
-                </div>
-              </ScrollReveal>
-            ))}
+            <div className="home-wwd__head-right">
+              <p className="home-wwd__lead">
+                From tactile Braille learning tools to an inclusive digital
+                community, our two flagship innovations work together to turn
+                access into lasting independence.
+              </p>
+              <span className="home-wwd__meta">02 Flagship Innovations</span>
+            </div>
           </div>
+
+          <div className="home-wwd__rule" aria-hidden="true" />
+
+          {/* Showcase 01: Vithara — Large Asymmetric Emerald Stage Left + Story Right */}
+          <article className="wwd-row wwd-row--vithara">
+            <div className="wwd-stage wwd-stage--vithara">
+              <span className="wwd-stage__label">01 / Tactile + Audio</span>
+              <div className="wwd-vithara-media">
+                <SmartImage
+                  src={WHAT_WE_DO_PRODUCTS[0].image}
+                  alt={WHAT_WE_DO_PRODUCTS[0].imageLabel}
+                  fallbackLabel={WHAT_WE_DO_PRODUCTS[0].imageLabel}
+                  className="wwd-vithara-img"
+                />
+              </div>
+              <div className="wwd-float-chip wwd-float-chip--vithara">
+                <span className="wwd-chip-dot wwd-chip-dot--green" aria-hidden="true" />
+                <span>{WHAT_WE_DO_PRODUCTS[0].badgeTop}</span>
+              </div>
+            </div>
+
+            <div className="wwd-copy">
+              <span className="wwd-eyebrow wwd-eyebrow--green">
+                <span className="wwd-index">{WHAT_WE_DO_PRODUCTS[0].index}</span>
+                {WHAT_WE_DO_PRODUCTS[0].category}
+              </span>
+              <h3 className="wwd-name">{WHAT_WE_DO_PRODUCTS[0].name}</h3>
+              <p className="wwd-desc">{WHAT_WE_DO_PRODUCTS[0].desc}</p>
+              <div className="wwd-tags">
+                {WHAT_WE_DO_PRODUCTS[0].tags.map((tag) => (
+                  <span key={tag} className="wwd-tag">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="wwd-cta wwd-cta--green"
+                onClick={() => onNavigate(WHAT_WE_DO_PRODUCTS[0].ctaRoute)}
+              >
+                <span>{WHAT_WE_DO_PRODUCTS[0].ctaLabel}</span>
+                <span className="wwd-cta__icon" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
+            </div>
+          </article>
+
+          {/* Subtle Ecosystem Bridge */}
+          <div className="wwd-connector" aria-hidden="true">
+            <span className="wwd-connector__line" />
+            <span className="wwd-connector__pill">
+              Two Innovations · One Inclusive Ecosystem
+            </span>
+            <span className="wwd-connector__line" />
+          </div>
+
+          {/* Showcase 02: KnotKnex — Story Left + Prominent Overlapping Phone Stage Right */}
+          <article className="wwd-row wwd-row--knotknex">
+            <div className="wwd-copy">
+              <span className="wwd-eyebrow wwd-eyebrow--violet">
+                <span className="wwd-index">{WHAT_WE_DO_PRODUCTS[1].index}</span>
+                {WHAT_WE_DO_PRODUCTS[1].category}
+              </span>
+              <h3 className="wwd-name wwd-name--violet">
+                {WHAT_WE_DO_PRODUCTS[1].name}
+                <span className="wwd-name__dot" aria-hidden="true" />
+              </h3>
+              <p className="wwd-desc">{WHAT_WE_DO_PRODUCTS[1].desc}</p>
+              <div className="wwd-tags">
+                {WHAT_WE_DO_PRODUCTS[1].tags.map((tag) => (
+                  <span key={tag} className="wwd-tag wwd-tag--violet">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="wwd-cta wwd-cta--violet"
+                onClick={() => onNavigate(WHAT_WE_DO_PRODUCTS[1].ctaRoute)}
+              >
+                <span>{WHAT_WE_DO_PRODUCTS[1].ctaLabel}</span>
+                <span className="wwd-cta__icon" aria-hidden="true">
+                  ↗
+                </span>
+              </button>
+            </div>
+
+            <div className="wwd-stage wwd-stage--knotknex">
+              <span className="wwd-stage__label wwd-stage__label--dark">
+                02 / Community Platform
+              </span>
+              <div className="wwd-phone-wrap">
+                <div
+                  className="wwd-phone-frame"
+                  aria-label={WHAT_WE_DO_PRODUCTS[1].imageLabel}
+                >
+                  <span className="wwd-phone-island" aria-hidden="true" />
+                  <div className="wwd-phone-screen">
+                    <SmartImage
+                      src={WHAT_WE_DO_PRODUCTS[1].image}
+                      alt={WHAT_WE_DO_PRODUCTS[1].imageLabel}
+                      fallbackLabel={WHAT_WE_DO_PRODUCTS[1].imageLabel}
+                      className="wwd-phone-img"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="wwd-float-chip wwd-float-chip--1">
+                <span className="wwd-chip-dot wwd-chip-dot--violet" aria-hidden="true" />
+                <span>Stories &amp; Events</span>
+              </div>
+              <div className="wwd-float-chip wwd-float-chip--2">
+                <span className="wwd-chip-dot wwd-chip-dot--green" aria-hidden="true" />
+                <span>Careers &amp; Schemes</span>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 

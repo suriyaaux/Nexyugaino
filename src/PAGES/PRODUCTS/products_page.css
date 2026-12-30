@@ -1,3 +1,26 @@
+.vithara-page {
+  width: 100%;
+  overflow-x: clip;
+}
+
+.vh-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 3px;
+}
+
+.vh-line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
+.braille-book-float {
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+  will-change: transform;
+}
+
 .vithara-hero-frame {
   display: flex;
   flex-direction: column;
@@ -149,6 +172,13 @@
   border-radius: 14px;
   background: #f6f9f7;
   border: 1px solid var(--card-stroke);
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.vithara-pillar:hover {
+  transform: translateY(-4px);
+  border-color: rgba(46, 94, 59, 0.22);
+  box-shadow: 0 12px 26px rgba(15, 39, 24, 0.08);
 }
 
 .vithara-pillar__icon {
@@ -160,6 +190,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.28s var(--ease-out-expo), background-color 0.25s ease;
+}
+
+.vithara-pillar:hover .vithara-pillar__icon {
+  transform: scale(1.1) rotate(-4deg);
+  background: #dcfce7;
 }
 
 .vithara-pillar__title {
@@ -334,7 +370,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s var(--ease-out-expo), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.letter-switcher__btn:hover {
+  transform: translateY(-2px) scale(1.06);
+  background: #e9dfd2;
+  color: #6b4e33;
+  box-shadow: 0 6px 14px rgba(105, 80, 58, 0.14);
 }
 
 .letter-switcher__btn:first-child,
@@ -691,6 +734,11 @@
   transform: scale(1);
 }
 
+.adaptive-card__slide--active:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 32px rgba(45, 36, 28, 0.16);
+}
+
 .adaptive-card__icon-box {
   flex: 0 0 70px;
   height: 70px;
@@ -700,6 +748,11 @@
   align-items: center;
   justify-content: center;
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  transition: transform 0.25s var(--ease-out-expo);
+}
+
+.adaptive-card__slide:hover .adaptive-card__icon-box {
+  transform: scale(1.06);
 }
 
 .adaptive-card__icon-box svg {
