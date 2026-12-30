@@ -16,12 +16,12 @@ const QUICK_LINKS = [
 ];
 
 const GALLERY_IMAGES = [
-  { src: ASSETS.events.carnivalGallery[0], alt: 'Vyuga Ability Carnival moment' },
-  { src: ASSETS.events.carnivalGallery[1], alt: 'Students collaborating at Vyuga' },
-  { src: ASSETS.events.carnivalGallery[2], alt: 'Community innovation session' },
-  { src: ASSETS.events.glimpse[1], alt: 'Inclusive workshop highlight' },
-  { src: ASSETS.events.glimpse[2], alt: 'Learners exploring assistive tools' },
-  { src: ASSETS.events.glimpse[3], alt: 'Team celebration at Nexyuga event' },
+  { src: '/images/footer_gallery_1.jpg', alt: 'Vyuga Ability Carnival moment' },
+  { src: '/images/footer_gallery_2.jpg', alt: 'Students collaborating at Vyuga' },
+  { src: '/images/footer_gallery_3.jpg', alt: 'Community innovation session' },
+  { src: '/images/footer_gallery_4.jpg', alt: 'Inclusive workshop highlight' },
+  { src: '/images/footer_gallery_5.jpg', alt: 'Learners exploring assistive tools' },
+  { src: '/images/footer_gallery_6.jpg', alt: 'Team celebration at Nexyuga event' },
 ];
 
 const SOCIAL_LINKS = [
@@ -224,7 +224,7 @@ export default function Footer({ onNavigate }) {
                     aria-label={`View gallery: ${img.alt}`}
                     onClick={(e) => handlePageClick(e, 'events')}
                   >
-                    <img src={img.src} alt={img.alt} loading="eager" decoding="async" />
+                    <img src={img.src} alt={img.alt} width="80" height="80" loading="eager" decoding="async" />
                   </a>
                 ))}
               </div>

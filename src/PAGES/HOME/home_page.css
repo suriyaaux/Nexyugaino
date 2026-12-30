@@ -107,6 +107,17 @@
   color: #ffffff;
 }
 
+.home-hero__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 2px;
+}
+
+.home-hero__line-inner {
+  display: block;
+  will-change: transform, opacity;
+}
+
 @media (min-width: 1024px) {
   .home-hero__title {
     font-size: 48px;
