@@ -1108,8 +1108,11 @@
 }
 
 .impact-cards {
+  --impact-ease: cubic-bezier(0.25, 1, 0.5, 1);
+  --impact-dur: 0.46s;
   margin-top: clamp(20px, 3vh, 36px);
   width: 100%;
+  height: 276px;
   display: flex;
   align-items: stretch;
   gap: clamp(14px, 1.6vw, 20px);
@@ -1120,28 +1123,27 @@
   position: relative;
   flex: 1 1 0;
   min-width: 0;
-  min-height: clamp(240px, 29vh, 276px);
-  padding: clamp(20px, 2.2vw, 26px);
+  height: 100%;
+  padding: 24px;
   background: #ffffff;
   border-radius: 20px;
   border: 1px solid rgba(46, 94, 59, 0.08);
   box-shadow: 0 10px 30px rgba(15, 35, 22, 0.055);
   display: flex;
   align-items: stretch;
-  justify-content: space-between;
   overflow: hidden;
   cursor: pointer;
   outline: none;
   transition:
-    flex 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.32s ease,
-    border-color 0.32s ease;
-  will-change: flex;
+    flex-grow var(--impact-dur) var(--impact-ease),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: flex-grow;
 }
 
 .impact-card:hover {
   border-color: rgba(46, 94, 59, 0.16);
-  box-shadow: 0 14px 36px rgba(15, 35, 22, 0.09);
+  box-shadow: 0 14px 34px rgba(15, 35, 22, 0.085);
 }
 
 .impact-card:focus-visible {
@@ -1149,9 +1151,9 @@
 }
 
 .impact-card.is-active {
-  flex: 1.92 1 0;
+  flex-grow: 2.08;
   border-color: rgba(46, 94, 59, 0.14);
-  box-shadow: 0 14px 38px rgba(15, 35, 22, 0.08);
+  box-shadow: 0 14px 36px rgba(15, 35, 22, 0.08);
 }
 
 .impact-card__body {
@@ -1160,7 +1162,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
 }
 
 .impact-card__badge {
@@ -1176,6 +1178,8 @@
 }
 
 .impact-card__text {
+  width: 224px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -1189,16 +1193,16 @@
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.015em;
+  white-space: nowrap;
 }
 
 .impact-card__desc {
   margin: 0;
-  max-width: 265px;
   color: #4b5563;
   font-family: var(--font-sans);
   font-size: 13.5px;
   font-weight: var(--fw-light);
-  line-height: 1.58;
+  line-height: 1.56;
 }
 
 .impact-card__media {
@@ -1210,29 +1214,29 @@
   border-radius: 14px;
   overflow: hidden;
   background: #e9f2e6;
+  transform: translate3d(0, 0, 0);
   transition:
-    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-left 0.42s ease,
-    opacity 0.25s ease;
+    width var(--impact-dur) var(--impact-ease),
+    margin-left var(--impact-dur) var(--impact-ease),
+    opacity var(--impact-dur) var(--impact-ease);
+  will-change: width, opacity;
 }
 
 .impact-card.is-active .impact-card__media {
-  width: clamp(185px, 19vw, 248px);
-  margin-left: clamp(14px, 1.6vw, 20px);
+  width: 248px;
+  margin-left: 18px;
   opacity: 1;
-  transition:
-    width 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    margin-left 0.45s ease,
-    opacity 0.36s ease 0.08s;
 }
 
 .impact-card__img {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
   display: block;
-  width: 100%;
+  width: 248px;
   height: 100%;
   object-fit: cover;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (max-width: 960px) {
@@ -1307,12 +1311,22 @@
 
   .impact-cards {
     flex-direction: column;
+    height: auto;
   }
 
   .impact-card,
   .impact-card.is-active {
     flex: none;
+    height: auto;
     min-height: auto;
+  }
+
+  .impact-card__text {
+    width: auto;
+  }
+
+  .impact-card__title {
+    white-space: normal;
   }
 
   .impact-card__desc {
@@ -1322,6 +1336,10 @@
   .impact-card.is-active .impact-card__media {
     width: 160px;
     min-height: 150px;
+  }
+
+  .impact-card__img {
+    width: 100%;
   }
 
   .sponsors-card {

@@ -137,9 +137,24 @@ export default function EventsPage({ onNavigate }) {
     '/images/events_background.svg',
   ];
   const statsRef = useRef(null);
+  const impactHoverTimerRef = useRef(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [activeImpact, setActiveImpact] = useState('independent-education');
+
+  const scheduleImpact = (id) => {
+    window.clearTimeout(impactHoverTimerRef.current);
+    impactHoverTimerRef.current = window.setTimeout(() => {
+      setActiveImpact(id);
+    }, 55);
+  };
+
+  const selectImpactNow = (id) => {
+    window.clearTimeout(impactHoverTimerRef.current);
+    setActiveImpact(id);
+  };
+
+  useEffect(() => () => window.clearTimeout(impactHoverTimerRef.current), []);
 
   const currentTestimonial = TESTIMONIALS[activeTestimonial];
 
@@ -636,15 +651,16 @@ export default function EventsPage({ onNavigate }) {
                 <article
                   key={pillar.id}
                   className={`impact-card ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActiveImpact(pillar.id)}
-                  onClick={() => setActiveImpact(pillar.id)}
+                  onMouseEnter={() => scheduleImpact(pillar.id)}
+                  onMouseLeave={() => window.clearTimeout(impactHoverTimerRef.current)}
+                  onClick={() => selectImpactNow(pillar.id)}
                   role="button"
                   tabIndex={0}
                   aria-expanded={isActive}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setActiveImpact(pillar.id);
+                      selectImpactNow(pillar.id);
                     }
                   }}
                 >
