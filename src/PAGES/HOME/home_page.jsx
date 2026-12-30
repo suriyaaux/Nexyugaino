@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import {
   animateStatCounters,
@@ -8,7 +8,6 @@ import {
 } from '../../COMPONENTS/gsap_helpers';
 import { LightningBadgeIcon } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
-import PillBadge from '../../COMPONENTS/pill_badge';
 import ScrollReveal from '../../COMPONENTS/scroll_reveal';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
@@ -20,31 +19,30 @@ const IMPACT_STATS = [
   { value: '100%', label: 'INCLUSIVITY' },
 ];
 
+const WWD_AUTO_DELAY_MS = 5500;
+
 const WHAT_WE_DO_PRODUCTS = [
   {
     id: 'vithara',
     index: '01',
-    category: 'Tactile Learning System',
     name: 'Vithara',
-    desc: 'Tactile Braille and synchronized audio resources built to support independent education, confidence, and everyday growth.',
+    headline: 'Tactile learning built to make education more accessible.',
+    desc: 'Vithara combines tactile Braille books and synchronized audio resources to support independent education, confidence, and everyday growth for visually impaired learners.',
     ctaLabel: 'Explore Vithara',
     ctaRoute: 'products',
     image: '/images/home_wwd_vithara.jpg',
-    imageLabel: 'Vithara tactile Braille & audio learning illustration',
-    tags: ['Braille Literacy', 'Synchronized Audio', 'Independent Study'],
-    badgeTop: 'Touch · Listen · Learn',
+    imageLabel: 'Vithara tactile Braille and synchronized audio learning kit',
   },
   {
     id: 'knotknex',
     index: '02',
-    category: 'Inclusive Social Platform',
     name: 'KnotKnex',
-    desc: 'An accessible digital platform connecting specially-abled individuals, families, educators, and innovators for shared growth.',
+    headline: 'An inclusive community built for shared opportunity.',
+    desc: 'KnotKnex connects specially-abled individuals, families, educators, and innovators through stories, inclusive events, careers, and accessible schemes in one trusted platform.',
     ctaLabel: 'Explore KnotKnex',
     ctaRoute: 'product-2',
     image: '/images/home_wwd_knotknex_app.jpg',
-    imageLabel: 'KnotKnex mobile app preview inside iPhone',
-    tags: ['Community Feed', 'Inclusive Events', 'Careers & Schemes'],
+    imageLabel: 'KnotKnex inclusive community mobile app preview',
     isPhoneMockup: true,
   },
 ];
@@ -72,29 +70,82 @@ function PlayBadge() {
   );
 }
 
-const ECOSYSTEM_PARTNERS = [
-  { name: 'IIMA Ventures', sub: 'IIM Ahmedabad', image: '/images/IIMA.png' },
-  { name: 'Jubilant Bhartia', sub: 'Foundation', image: '/images/Jubilian.png' },
-  { name: 'AIM', sub: 'Atal Innovation Mission', image: '/images/AIM.png' },
-  { name: 'AssisTech', sub: 'Foundation', image: '/images/assis.png' },
-  { name: 'UNDP', sub: 'India', image: '/images/UNDP.png' },
-  { name: 'Citi Foundation', sub: 'Citi', image: '/images/CITI.png' },
-  { name: 'NITI Aayog', sub: 'Govt. of India' },
-  { name: 'Bharat Rising', sub: 'Impact Network', image: '/images/bharat rising.png' },
-  { name: 'CII', sub: 'Confederation of Indian Industry', image: '/images/CII.png' },
-  { name: 'Yi', sub: 'Young Indians', image: '/images/young indians.png' },
-  { name: 'StartupTN', sub: 'Tamil Nadu', image: '/images/startupTN.png' },
-  { name: 'DST NIDHI', sub: 'Dept. of Science & Tech', image: '/images/DST nindhi.png' },
-  { name: 'TBI-KEC', sub: 'Incubating Success', image: '/images/TBI-KEC.png' },
-  { name: 'IIT Madras', sub: 'Research Park', image: '/images/TM park.png' },
-  { name: 'Tech4', sub: 'Innovation Partner', image: '/images/tech4.png' },
+// 7-column staggered floating constellation — all 14 real logos, zero empty boxes
+const SUPPORTER_COLUMNS = [
+  {
+    id: 'c1',
+    offset: '32px',
+    tiles: [
+      { name: 'IITM Research Park', src: '/images/home_supporters_10.png', size: 'md' },
+      { name: 'Young Indians (Yi)', src: '/images/home_supporters_15.png', size: 'md' },
+    ],
+  },
+  {
+    id: 'c2',
+    offset: '6px',
+    tiles: [
+      { name: 'IIT Madras', src: '/images/home_supporters_9.png', size: 'md' },
+      { name: 'Confederation of Indian Industry', src: '/images/home_supporters_3.png', size: 'wide' },
+    ],
+  },
+  {
+    id: 'c3',
+    offset: '26px',
+    tiles: [
+      { name: 'IIMA Ventures', src: '/images/home_supporters_7.png', size: 'boost' },
+      { name: 'TBI-KEC', src: '/images/home_supporters_12.png', size: 'wide' },
+    ],
+  },
+  {
+    id: 'c4',
+    offset: '-10px',
+    tiles: [
+      { name: 'StartupTN', src: '/images/home_supporters_14.png', size: 'wide' },
+      { name: 'Bharat Rising', src: '/images/home_supporters_4.png', size: 'wide' },
+    ],
+  },
+  {
+    id: 'c5',
+    offset: '22px',
+    tiles: [
+      { name: 'UNDP India', src: '/images/home_supporters_13.png', size: 'tall' },
+      { name: 'AssisTech Foundation', src: '/images/home_supporters_5.png', size: 'boost' },
+    ],
+  },
+  {
+    id: 'c6',
+    offset: '4px',
+    tiles: [
+      { name: 'Citi Foundation', src: '/images/home_supporters_2.png', size: 'md' },
+      { name: 'Atal Innovation Mission', src: '/images/home_supporters_16.png', size: 'md' },
+    ],
+  },
+  {
+    id: 'c7',
+    offset: '30px',
+    tiles: [
+      { name: 'Jubilant Bhartia Foundation', src: '/images/home_supporters_11.png', size: 'md' },
+      { name: 'DST NIDHI', src: '/images/home_supporterrs_1.png', size: 'wide' },
+    ],
+  },
 ];
+
+const SUPPORTERS_FLAT = SUPPORTER_COLUMNS.flatMap((col) => col.tiles);
 
 export default function HomePage({ onNavigate }) {
   const pageRef = useRef(null);
   const heroRef = useRef(null);
   const statsRef = useRef(null);
-  const supporterLoop = [...ECOSYSTEM_PARTNERS, ...ECOSYSTEM_PARTNERS];
+  const [activeProductIdx, setActiveProductIdx] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
+  useEffect(() => {
+    if (isCarouselPaused || prefersReducedMotion()) return undefined;
+    const timer = window.setTimeout(() => {
+      setActiveProductIdx((prev) => (prev + 1) % WHAT_WE_DO_PRODUCTS.length);
+    }, WWD_AUTO_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeProductIdx, isCarouselPaused]);
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
@@ -229,171 +280,33 @@ export default function HomePage({ onNavigate }) {
             0.18
           );
 
-        // C. WHAT WE DO — Editorial Dual Showcase Choreography
+        // C. WHAT WE DO — Overlapping Editorial Product Carousel Reveal
         const wwdIntroTl = gsap.timeline({
           scrollTrigger: {
-            trigger: '.home-wwd__header',
-            start: 'top 82%',
+            trigger: '.home-what-we-do-wrap',
+            start: 'top 78%',
             toggleActions: 'play none none reverse',
           },
           defaults: { ease: 'power3.out' },
         });
         wwdIntroTl
           .fromTo(
-            '.home-wwd__head-left > *, .home-wwd__head-right > *',
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.78, stagger: 0.1 }
-          )
-          .fromTo(
-            '.home-wwd__rule',
-            { scaleX: 0, transformOrigin: 'left center' },
-            { scaleX: 1, duration: 0.9, ease: 'power2.out' },
-            0.22
-          );
-
-        // Vithara asymmetric showcase (visual clip-path left, story right)
-        const vitharaTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.wwd-row--vithara',
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
-          },
-          defaults: { ease: 'power3.out' },
-        });
-        vitharaTl
-          .fromTo(
-            '.wwd-stage--vithara',
-            { clipPath: 'inset(8% 4% 8% 4% round 28px)', opacity: 0.8 },
-            {
-              clipPath: 'inset(0% 0% 0% 0% round 28px)',
-              opacity: 1,
-              duration: 1.05,
-            }
-          )
-          .fromTo(
-            '.wwd-stage--vithara .wwd-vithara-img',
-            { scale: 1.08 },
-            { scale: 1, duration: 1.15, ease: 'power2.out' },
-            0
-          )
-          .fromTo(
-            '.wwd-row--vithara .wwd-copy > *',
+            '.wwd-carousel__media',
             { x: 28, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.72, stagger: 0.09 },
-            0.18
+            { x: 0, opacity: 1, duration: 0.85 }
           )
           .fromTo(
-            '.wwd-stage--vithara .wwd-float-chip',
-            { y: 18, opacity: 0, scale: 0.9 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.62, ease: 'back.out(1.6)' },
-            0.48
+            '.wwd-carousel__card',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.78 },
+            0.14
+          )
+          .fromTo(
+            '.wwd-carousel__dots',
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55 },
+            0.3
           );
-
-        gsap.fromTo(
-          '.wwd-vithara-img',
-          { yPercent: -3 },
-          {
-            yPercent: 3,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.wwd-row--vithara',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.2,
-            },
-          }
-        );
-
-        // Ecosystem connector hairline
-        gsap.fromTo(
-          '.wwd-connector__line',
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            duration: 0.85,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: '.wwd-connector',
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-
-        // KnotKnex reversed asymmetric showcase (story left, phone stage right)
-        const knotTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.wwd-row--knotknex',
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
-          },
-          defaults: { ease: 'power3.out' },
-        });
-        knotTl
-          .fromTo(
-            '.wwd-row--knotknex .wwd-copy > *',
-            { x: -28, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.72, stagger: 0.09 }
-          )
-          .fromTo(
-            '.wwd-stage--knotknex',
-            { clipPath: 'inset(8% 4% 8% 4% round 28px)', opacity: 0.85 },
-            {
-              clipPath: 'inset(0% 0% 0% 0% round 28px)',
-              opacity: 1,
-              duration: 1.0,
-            },
-            0.08
-          )
-          .fromTo(
-            '.wwd-phone-frame',
-            { y: 46, opacity: 0, scale: 0.94 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' },
-            0.22
-          )
-          .fromTo(
-            '.wwd-stage--knotknex .wwd-float-chip',
-            { y: 18, opacity: 0, scale: 0.9 },
-            {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.62,
-              stagger: 0.12,
-              ease: 'back.out(1.6)',
-            },
-            0.46
-          );
-
-        gsap.to('.wwd-stage--knotknex .wwd-float-chip--1', {
-          y: -6,
-          duration: 3.4,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-        });
-        gsap.to('.wwd-stage--knotknex .wwd-float-chip--2', {
-          y: 6,
-          duration: 3.8,
-          ease: 'sine.inOut',
-          yoyo: true,
-          repeat: -1,
-        });
-
-        gsap.fromTo(
-          '.wwd-phone-wrap',
-          { y: 14 },
-          {
-            y: -18,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: '.wwd-row--knotknex',
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 1.2,
-            },
-          }
-        );
 
         // D. MISSION & VISION — Editorial Dark-Green Storytelling Choreography
         const mvTl = gsap.timeline({
@@ -505,14 +418,14 @@ export default function HomePage({ onNavigate }) {
         supTl
           .fromTo(
             '.home-supporters__header > *',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.75, stagger: 0.1 }
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.08 }
           )
           .fromTo(
-            '.home-supporters__logo-box',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.6, stagger: 0.04 },
-            0.22
+            '.supporter-tile--logo',
+            { y: 18, opacity: 0, scale: 0.96 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.55, stagger: { amount: 0.45, from: 'center' } },
+            0.2
           );
       });
 
@@ -571,13 +484,13 @@ export default function HomePage({ onNavigate }) {
         );
 
         gsap.fromTo(
-          '.home-wwd__header, .wwd-row--vithara, .wwd-row--knotknex',
-          { y: 22, opacity: 0 },
+          '.wwd-carousel__media, .wwd-carousel__card, .wwd-carousel__dots',
+          { y: 20, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.68,
-            stagger: 0.14,
+            duration: 0.65,
+            stagger: 0.12,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: '.home-what-we-do-wrap',
@@ -588,7 +501,7 @@ export default function HomePage({ onNavigate }) {
         );
 
         gsap.fromTo(
-          '.home-supporters__header > *, .home-supporters__marquee',
+          '.home-supporters__header > *, .home-supporters__mobile-grid',
           { y: 16, opacity: 0 },
           {
             y: 0,
@@ -817,7 +730,7 @@ export default function HomePage({ onNavigate }) {
               <div className="mv-photo-frame">
                 <SmartImage
                   src="/images/home_mission_portrait.jpg"
-                  alt="Joyful young man smiling warmly in a wheelchair against a turquoise wooden door"
+                  alt="Smiling young South Indian man in a wheelchair holding a notebook on a sunlit veranda"
                   fallbackLabel="Nexyuga Purpose"
                   className="mv-photo"
                 />
@@ -891,183 +804,233 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 3. What We Do — Editorial Ecosystem Product Showcase */}
+      {/* 3. What We Do — Overlapping Editorial Product Carousel */}
       <section className="section home-what-we-do-wrap">
         <div className="container home-wwd">
-          <div className="home-wwd__header">
-            <div className="home-wwd__head-left">
-              <PillBadge label="What we do" icon={<LightningBadgeIcon />} />
-              <h2 className="home-wwd__title">
-                Inclusive innovation built
-                <br />
-                for everyday independence.
-              </h2>
-            </div>
+          <div
+            className="wwd-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Nexyuga products showcase"
+            onMouseEnter={() => setIsCarouselPaused(true)}
+            onMouseLeave={() => setIsCarouselPaused(false)}
+            onFocus={() => setIsCarouselPaused(true)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setIsCarouselPaused(false);
+              }
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'ArrowRight') {
+                setActiveProductIdx((prev) => (prev + 1) % WHAT_WE_DO_PRODUCTS.length);
+              } else if (e.key === 'ArrowLeft') {
+                setActiveProductIdx(
+                  (prev) => (prev - 1 + WHAT_WE_DO_PRODUCTS.length) % WHAT_WE_DO_PRODUCTS.length
+                );
+              }
+            }}
+          >
+            {/* Left Floating White Card + Centered Progress Dots */}
+            <div className="wwd-carousel__left">
+              <div className="wwd-carousel__card">
+                <div className="wwd-carousel__copy-stage">
+                  {WHAT_WE_DO_PRODUCTS.map((product, idx) => {
+                    const isActive = idx === activeProductIdx;
+                    const isViolet = product.id === 'knotknex';
+                    return (
+                      <article
+                        key={product.id}
+                        className={`wwd-carousel__copy ${isActive ? 'is-active' : ''}`}
+                        aria-hidden={!isActive}
+                        role="tabpanel"
+                        id={`wwd-slide-${product.id}`}
+                        aria-labelledby={`wwd-tab-${product.id}`}
+                      >
+                        <div className="wwd-carousel__meta">
+                          <span
+                            className={`wwd-carousel__badge ${
+                              isViolet ? 'is-violet' : 'is-green'
+                            }`}
+                          >
+                            <LightningBadgeIcon
+                              size={14}
+                              color={isViolet ? '#5b35d5' : '#173a25'}
+                            />
+                            <span>What we do</span>
+                          </span>
+                          <span className="wwd-carousel__index">
+                            {product.index} / 0{WHAT_WE_DO_PRODUCTS.length} · {product.name}
+                          </span>
+                        </div>
 
-            <div className="home-wwd__head-right">
-              <p className="home-wwd__lead">
-                From tactile Braille learning tools to an inclusive digital
-                community, our two flagship innovations work together to turn
-                access into lasting independence.
-              </p>
-              <span className="home-wwd__meta">02 Flagship Innovations</span>
-            </div>
-          </div>
+                        <h2 className="wwd-carousel__title">{product.headline}</h2>
+                        <p className="wwd-carousel__desc">{product.desc}</p>
 
-          <div className="home-wwd__rule" aria-hidden="true" />
-
-          {/* Showcase 01: Vithara — Large Asymmetric Emerald Stage Left + Story Right */}
-          <article className="wwd-row wwd-row--vithara">
-            <div className="wwd-stage wwd-stage--vithara">
-              <span className="wwd-stage__label">01 / Tactile + Audio</span>
-              <div className="wwd-vithara-media">
-                <SmartImage
-                  src={WHAT_WE_DO_PRODUCTS[0].image}
-                  alt={WHAT_WE_DO_PRODUCTS[0].imageLabel}
-                  fallbackLabel={WHAT_WE_DO_PRODUCTS[0].imageLabel}
-                  className="wwd-vithara-img"
-                />
-              </div>
-              <div className="wwd-float-chip wwd-float-chip--vithara">
-                <span className="wwd-chip-dot wwd-chip-dot--green" aria-hidden="true" />
-                <span>{WHAT_WE_DO_PRODUCTS[0].badgeTop}</span>
-              </div>
-            </div>
-
-            <div className="wwd-copy">
-              <span className="wwd-eyebrow wwd-eyebrow--green">
-                <span className="wwd-index">{WHAT_WE_DO_PRODUCTS[0].index}</span>
-                {WHAT_WE_DO_PRODUCTS[0].category}
-              </span>
-              <h3 className="wwd-name">{WHAT_WE_DO_PRODUCTS[0].name}</h3>
-              <p className="wwd-desc">{WHAT_WE_DO_PRODUCTS[0].desc}</p>
-              <div className="wwd-tags">
-                {WHAT_WE_DO_PRODUCTS[0].tags.map((tag) => (
-                  <span key={tag} className="wwd-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="wwd-cta wwd-cta--green"
-                onClick={() => onNavigate(WHAT_WE_DO_PRODUCTS[0].ctaRoute)}
-              >
-                <span>{WHAT_WE_DO_PRODUCTS[0].ctaLabel}</span>
-                <span className="wwd-cta__icon" aria-hidden="true">
-                  ↗
-                </span>
-              </button>
-            </div>
-          </article>
-
-          {/* Subtle Ecosystem Bridge */}
-          <div className="wwd-connector" aria-hidden="true">
-            <span className="wwd-connector__line" />
-            <span className="wwd-connector__pill">
-              Two Innovations · One Inclusive Ecosystem
-            </span>
-            <span className="wwd-connector__line" />
-          </div>
-
-          {/* Showcase 02: KnotKnex — Story Left + Prominent Overlapping Phone Stage Right */}
-          <article className="wwd-row wwd-row--knotknex">
-            <div className="wwd-copy">
-              <span className="wwd-eyebrow wwd-eyebrow--violet">
-                <span className="wwd-index">{WHAT_WE_DO_PRODUCTS[1].index}</span>
-                {WHAT_WE_DO_PRODUCTS[1].category}
-              </span>
-              <h3 className="wwd-name wwd-name--violet">
-                {WHAT_WE_DO_PRODUCTS[1].name}
-                <span className="wwd-name__dot" aria-hidden="true" />
-              </h3>
-              <p className="wwd-desc">{WHAT_WE_DO_PRODUCTS[1].desc}</p>
-              <div className="wwd-tags">
-                {WHAT_WE_DO_PRODUCTS[1].tags.map((tag) => (
-                  <span key={tag} className="wwd-tag wwd-tag--violet">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <button
-                type="button"
-                className="wwd-cta wwd-cta--violet"
-                onClick={() => onNavigate(WHAT_WE_DO_PRODUCTS[1].ctaRoute)}
-              >
-                <span>{WHAT_WE_DO_PRODUCTS[1].ctaLabel}</span>
-                <span className="wwd-cta__icon" aria-hidden="true">
-                  ↗
-                </span>
-              </button>
-            </div>
-
-            <div className="wwd-stage wwd-stage--knotknex">
-              <span className="wwd-stage__label wwd-stage__label--dark">
-                02 / Community Platform
-              </span>
-              <div className="wwd-phone-wrap">
-                <div
-                  className="wwd-phone-frame"
-                  aria-label={WHAT_WE_DO_PRODUCTS[1].imageLabel}
-                >
-                  <span className="wwd-phone-island" aria-hidden="true" />
-                  <div className="wwd-phone-screen">
-                    <SmartImage
-                      src={WHAT_WE_DO_PRODUCTS[1].image}
-                      alt={WHAT_WE_DO_PRODUCTS[1].imageLabel}
-                      fallbackLabel={WHAT_WE_DO_PRODUCTS[1].imageLabel}
-                      className="wwd-phone-img"
-                    />
-                  </div>
+                        <div className="wwd-carousel__actions">
+                          <ActionButton
+                            label={product.ctaLabel}
+                            variant="green"
+                            className={isViolet ? 'wwd-btn-violet' : ''}
+                            onClick={() => onNavigate(product.ctaRoute)}
+                            tabIndex={isActive ? 0 : -1}
+                          />
+                          <button
+                            type="button"
+                            className="wwd-carousel__secondary"
+                            onClick={() => onNavigate('careers')}
+                            tabIndex={isActive ? 0 : -1}
+                          >
+                            Partner With Us
+                          </button>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="wwd-float-chip wwd-float-chip--1">
-                <span className="wwd-chip-dot wwd-chip-dot--violet" aria-hidden="true" />
-                <span>Stories &amp; Events</span>
-              </div>
-              <div className="wwd-float-chip wwd-float-chip--2">
-                <span className="wwd-chip-dot wwd-chip-dot--green" aria-hidden="true" />
-                <span>Careers &amp; Schemes</span>
+              {/* Minimal Auto-Delay Carousel Indicators */}
+              <div
+                className="wwd-carousel__dots"
+                role="tablist"
+                aria-label="Choose product slide"
+              >
+                {WHAT_WE_DO_PRODUCTS.map((product, idx) => {
+                  const isActive = idx === activeProductIdx;
+                  const isViolet = product.id === 'knotknex';
+                  return (
+                    <button
+                      key={product.id}
+                      id={`wwd-tab-${product.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`wwd-slide-${product.id}`}
+                      aria-label={`Show ${product.name}`}
+                      className={`wwd-carousel__dot ${isActive ? 'is-active' : ''} ${
+                        isViolet ? 'is-violet' : 'is-green'
+                      }`}
+                      onClick={() => setActiveProductIdx(idx)}
+                    >
+                      {isActive && (
+                        <span
+                          key={`${product.id}-${activeProductIdx}`}
+                          className={`wwd-carousel__dot-fill ${
+                            isCarouselPaused ? 'is-paused' : ''
+                          }`}
+                          style={{ animationDuration: `${WWD_AUTO_DELAY_MS}ms` }}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
-          </article>
+
+            {/* Right Tall Visual Panel */}
+            <div className="wwd-carousel__media">
+              {WHAT_WE_DO_PRODUCTS.map((product, idx) => {
+                const isActive = idx === activeProductIdx;
+                const isViolet = product.id === 'knotknex';
+                return (
+                  <div
+                    key={product.id}
+                    className={`wwd-carousel__media-slide ${
+                      isViolet
+                        ? 'wwd-carousel__media-slide--violet'
+                        : 'wwd-carousel__media-slide--green'
+                    } ${isActive ? 'is-active' : ''}`}
+                    aria-hidden={!isActive}
+                  >
+                    <div className="wwd-carousel__media-content">
+                      {product.isPhoneMockup ? (
+                        <div className="wwd-carousel__phone">
+                          <span className="wwd-carousel__phone-island" aria-hidden="true" />
+                          <SmartImage
+                            src={product.image}
+                            alt={product.imageLabel}
+                            fallbackLabel={product.name}
+                            className="wwd-carousel__phone-img"
+                          />
+                        </div>
+                      ) : (
+                        <div className="wwd-carousel__artwork-wrap">
+                          <SmartImage
+                            src={product.image}
+                            alt={product.imageLabel}
+                            fallbackLabel={product.name}
+                            className="wwd-carousel__artwork"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 5. Our Supporters / Ecosystem */}
+      {/* 5. Our Supporters / Ecosystem — Minimal Staggered Logo Constellation */}
       <section className="home-supporters">
         <div className="container home-supporters__header">
-          <PillBadge label="Our Ecosystem" icon={<LightningBadgeIcon />} />
+          <span className="home-supporters__eyebrow">
+            <span className="home-supporters__eyebrow-line" aria-hidden="true" />
+            <span>Our Ecosystem</span>
+          </span>
           <h2 className="home-supporters__title">Our Supporters</h2>
           <p className="home-supporters__desc">
-            Creating meaningful partnerships with leading institutions to
-            empower abilities, inspire innovation, and build inclusive
-            opportunities for everyone.
+            Creating meaningful partnerships with leading institutions to empower
+            abilities, inspire innovation, and build inclusive opportunities.
           </p>
         </div>
 
-        <div className="home-supporters__marquee">
-          <div className="home-supporters__track">
-            {[...ASSETS.home.supporters, ...ASSETS.home.supporters].map((src, idx) => (
-              <div
-                key={`supporter-${idx}`}
-                className="home-supporters__logo-box"
-              >
-                <img
-                  src={src}
-                  alt={`Nexyuga ecosystem supporter ${(idx % ASSETS.home.supporters.length) + 1}`}
-                  style={{
-                    maxHeight: '56px',
-                    maxWidth: '150px',
-                    width: 'auto',
-                    height: 'auto',
-                    objectFit: 'contain',
-                  }}
-                />
-              </div>
-            ))}
-          </div>
+        {/* Desktop Staggered Floating-Tile Mosaic */}
+        <div
+          className="home-supporters__mosaic"
+          aria-label="Institutional supporters and partners"
+        >
+          {SUPPORTER_COLUMNS.map((col) => (
+            <div
+              key={col.id}
+              className="supporter-col"
+              style={{ '--col-offset': col.offset }}
+            >
+              {col.tiles.map((tile) => (
+                <div
+                  key={tile.name}
+                  className={`supporter-tile supporter-tile--logo is-${tile.size}`}
+                  title={tile.name}
+                >
+                  <img
+                    src={tile.src}
+                    alt={tile.name}
+                    loading="lazy"
+                    className="supporter-tile__img"
+                  />
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {/* Compact Responsive Grid (Tablet & Mobile) */}
+        <div className="container home-supporters__mobile-grid">
+          {SUPPORTERS_FLAT.map((tile) => (
+            <div
+              key={`mob-${tile.name}`}
+              className={`supporter-tile supporter-tile--logo is-${tile.size}`}
+              title={tile.name}
+            >
+              <img
+                src={tile.src}
+                alt={tile.name}
+                loading="lazy"
+                className="supporter-tile__img"
+              />
+            </div>
+          ))}
         </div>
       </section>
 

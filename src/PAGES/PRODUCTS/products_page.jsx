@@ -73,6 +73,83 @@ const ENV_LOOP_BASE = ENV_SLIDES.length; // 3 (middle copy: indices 3, 4, 5)
 const ENV_STEP_MS = 5600;
 const ENV_TRANSITION_MS = 1850;
 
+const VITHARA_TESTIMONIALS = [
+  {
+    id: 'akshay-saxena',
+    name: 'Akshay Saxena',
+    role: 'Co-Founder, Avanti Fellows',
+    org: 'Avanti Fellows',
+    avatar: '/images/testimonial_akshay.jpg',
+    quote:
+      'I see how this can bridge gaps in access and empower every child to learn with confidence.',
+  },
+  {
+    id: 'librarian-chetna',
+    name: 'Librarian',
+    role: 'Chetna Trust',
+    org: 'Chetna Trust',
+    avatar: '/images/testimonial_librarian.jpg',
+    quote:
+      'As a librarian, I’m amazed — these tactile books make reading more inclusive and joyful for all learners. It will help our children a lot.',
+  },
+  {
+    id: 'dr-tk-bansal',
+    name: 'Dr. T K Bansal',
+    role: 'Trustee & Founder, Blind to Visionaries Trust',
+    org: 'Blind to Visionaries',
+    avatar: '/images/testimonial_bansal.jpg',
+    quote:
+      'Out of a scale of 10, I’ll give it an 11 — it’s that impactful! I truly love this product.',
+  },
+  {
+    id: 'dr-suman-jinger',
+    name: 'Dr. Suman Jinger',
+    role: 'Founder & Director, Nurturing Tatvas Agrocare',
+    org: 'Nurturing Tatvas',
+    avatar: '/images/testimonial_suman.jpg',
+    quote:
+      'A brilliant idea that makes inclusive education a reality for learners who need it most.',
+  },
+  {
+    id: 'menaga',
+    name: 'Menaga',
+    role: 'Psychologist, Agam Wellness Center',
+    org: 'Agam Wellness',
+    avatar: '/images/testimonial_menaga.jpg',
+    quote:
+      'This is what true inclusive education really means — thoughtful, practical, and empowering.',
+  },
+  {
+    id: 'kaviraj-prithvi',
+    name: 'Kaviraj Prithvi',
+    role: 'Founder, Udot',
+    org: 'Udot',
+    avatar: '/images/testimonial_kaviraj.jpg',
+    quote:
+      'This will help children learn easily and independently — such a meaningful product.',
+  },
+  {
+    id: 'phalgun-nagendran',
+    name: 'Phalgun Nagendran',
+    role: 'HR Leader, Renault Nissan Tech & Business Center',
+    org: 'Renault Nissan Tech',
+    avatar: '/images/testimonial_phalgun.jpg',
+    quote:
+      'Wow, this is such a cool and thoughtfully engineered assistive product.',
+  },
+];
+
+function QuoteMarkIcon({ size = 24, color = '#173a25' }) {
+  return (
+    <svg width={size} height={size * 0.78} viewBox="0 0 28 22" fill="none" aria-hidden="true">
+      <path
+        d="M0 22V12.4C0 5.3 4.1 1.2 10.6 0L12.1 3.2C8.1 4.2 6.2 6.7 6 10.4H11.2V22H0ZM16.8 22V12.4C16.8 5.3 20.9 1.2 27.4 0L28.9 3.2C24.9 4.2 23 6.7 22.8 10.4H28V22H16.8Z"
+        fill={color}
+      />
+    </svg>
+  );
+}
+
 // Standard 6-dot Braille grid order: left column (1,2,3), right column (4,5,6)
 const BRAILLE_GRID_DOTS = [1, 4, 2, 5, 3, 6];
 
@@ -82,6 +159,7 @@ export default function ProductsPage({ onNavigate }) {
   const [isInstant, setIsInstant] = useState(false);
   const [spotlightBook, setSpotlightBook] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [activeStoryIdx, setActiveStoryIdx] = useState(0);
   const pageRef = useRef(null);
   const scrollRafRef = useRef(0);
   const spotlightTimerRef = useRef(0);
@@ -409,6 +487,28 @@ export default function ProductsPage({ onNavigate }) {
           }
         );
 
+        // Testimonials bento reveal
+        const storyTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#vithara-testimonials',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        storyTl
+          .fromTo(
+            '.vt-header > *',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.08 }
+          )
+          .fromTo(
+            '.vt-feature, .vt-card',
+            { y: 22, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.68, stagger: 0.07 },
+            0.16
+          );
+
         // Contact Form — opposite left/right reveal
         const contactTl = gsap.timeline({
           scrollTrigger: {
@@ -465,6 +565,23 @@ export default function ProductsPage({ onNavigate }) {
             scrollTrigger: {
               trigger: '#vithara-env',
               start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.vt-header, .vt-feature, .vt-card',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.62,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#vithara-testimonials',
+              start: 'top 88%',
               toggleActions: 'play none none reverse',
             },
           }
@@ -956,6 +1073,170 @@ export default function ProductsPage({ onNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* User Stories / Testimonials Bento */}
+      {(() => {
+        const total = VITHARA_TESTIMONIALS.length;
+        const featured = VITHARA_TESTIMONIALS[activeStoryIdx];
+        const surrounding = [1, 2, 3, 4].map((offset) => {
+          const idx = (activeStoryIdx + offset) % total;
+          return { ...VITHARA_TESTIMONIALS[idx], index: idx };
+        });
+        const leftCards = surrounding.slice(0, 2);
+        const rightCards = surrounding.slice(2, 4);
+        const progressPct = ((activeStoryIdx + 1) / total) * 100;
+
+        const goStory = (nextIdx) => {
+          setActiveStoryIdx(((nextIdx % total) + total) % total);
+        };
+
+        return (
+          <section className="vithara-section vt-section" id="vithara-testimonials">
+            <div className="container vt-shell">
+              <div className="vt-header">
+                <div className="vt-header__left">
+                  <span className="vt-pill">User Stories</span>
+                  <h2 className="vt-title">
+                    Trusted by Educators
+                    <br />
+                    &amp; Inclusive Leaders
+                  </h2>
+                </div>
+                <p className="vt-lead">
+                  Hear how educators, librarians, founders, and accessibility
+                  advocates experience Vithara in real learning spaces.
+                </p>
+              </div>
+
+              <div className="vt-bento">
+                {/* Left Column — 2 White Quote Cards */}
+                <div className="vt-side-col">
+                  {leftCards.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="vt-card"
+                      onClick={() => goStory(item.index)}
+                      aria-label={`Highlight testimonial from ${item.name}`}
+                    >
+                      <span className="vt-card__quote-mark">
+                        <QuoteMarkIcon size={22} color="#173a25" />
+                      </span>
+                      <p className="vt-card__quote">“{item.quote}”</p>
+                      <div className="vt-card__author">
+                        <img
+                          src={item.avatar}
+                          alt={item.name}
+                          className="vt-card__avatar"
+                          loading="lazy"
+                        />
+                        <div className="vt-card__author-text">
+                          <span className="vt-card__name">{item.name}</span>
+                          <span className="vt-card__role">{item.role}</span>
+                        </div>
+                        <span className="vt-card__org" title={item.org}>
+                          ↗
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Center Column — Tall Dark-Green Spotlight + Controls */}
+                <div className="vt-center-col">
+                  <article className="vt-feature" aria-live="polite">
+                    <div className="vt-feature__rings" aria-hidden="true" />
+                    <div className="vt-feature__top">
+                      <div className="vt-feature__portrait-wrap">
+                        <img
+                          src={featured.avatar}
+                          alt={featured.name}
+                          className="vt-feature__portrait"
+                        />
+                      </div>
+                      <span className="vt-feature__counter">
+                        0{activeStoryIdx + 1} / 0{total}
+                      </span>
+                    </div>
+
+                    <div className="vt-feature__body" key={featured.id}>
+                      <span className="vt-feature__quote-mark">
+                        <QuoteMarkIcon size={20} color="#9fe870" />
+                      </span>
+                      <p className="vt-feature__quote">“{featured.quote}”</p>
+                      <div className="vt-feature__author">
+                        <div className="vt-feature__author-text">
+                          <span className="vt-feature__name">{featured.name}</span>
+                          <span className="vt-feature__role">{featured.role}</span>
+                        </div>
+                        <span className="vt-feature__org">{featured.org}</span>
+                      </div>
+                    </div>
+                  </article>
+
+                  <div className="vt-controls" aria-label="Browse user stories">
+                    <button
+                      type="button"
+                      className="vt-controls__btn"
+                      onClick={() => goStory(activeStoryIdx - 1)}
+                      aria-label="Previous testimonial"
+                    >
+                      ‹
+                    </button>
+                    <div className="vt-controls__track" aria-hidden="true">
+                      <span
+                        className="vt-controls__fill"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                    </div>
+                    <button
+                      type="button"
+                      className="vt-controls__btn vt-controls__btn--primary"
+                      onClick={() => goStory(activeStoryIdx + 1)}
+                      aria-label="Next testimonial"
+                    >
+                      ›
+                    </button>
+                  </div>
+                </div>
+
+                {/* Right Column — 2 White Quote Cards */}
+                <div className="vt-side-col">
+                  {rightCards.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="vt-card"
+                      onClick={() => goStory(item.index)}
+                      aria-label={`Highlight testimonial from ${item.name}`}
+                    >
+                      <span className="vt-card__quote-mark">
+                        <QuoteMarkIcon size={22} color="#173a25" />
+                      </span>
+                      <p className="vt-card__quote">“{item.quote}”</p>
+                      <div className="vt-card__author">
+                        <img
+                          src={item.avatar}
+                          alt={item.name}
+                          className="vt-card__avatar"
+                          loading="lazy"
+                        />
+                        <div className="vt-card__author-text">
+                          <span className="vt-card__name">{item.name}</span>
+                          <span className="vt-card__role">{item.role}</span>
+                        </div>
+                        <span className="vt-card__org" title={item.org}>
+                          ↗
+                        </span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      })()}
 
       <ProductContactForm defaultProduct="vithara" />
     </div>

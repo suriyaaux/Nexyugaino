@@ -8,6 +8,7 @@ export default function ActionButton({
   icon,
   showIcon = variant !== 'soft',
   className = '',
+  tabIndex,
 }) {
   const classes = `btn-pill btn-pill--${variant} ${className}`.trim();
 
@@ -29,14 +30,14 @@ export default function ActionButton({
 
   if (href) {
     return (
-      <a href={href} className={classes} onClick={onClick}>
+      <a href={href} className={classes} onClick={onClick} tabIndex={tabIndex}>
         {content}
       </a>
     );
   }
 
   return (
-    <button type="button" className={classes} onClick={onClick}>
+    <button type="button" className={classes} onClick={onClick} tabIndex={tabIndex}>
       {content}
     </button>
   );
