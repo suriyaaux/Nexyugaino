@@ -75,7 +75,11 @@ export default function App() {
   };
 
   return (
-    <div className="app-shell">
+    <div
+      className={`app-shell ${
+        activePage === 'product-2' ? 'app-shell--knotknex' : ''
+      }`.trim()}
+    >
       <Navbar activePage={activePage} onNavigate={handleNavigate} />
       <main>{renderPage()}</main>
       <Footer onNavigate={handleNavigate} />

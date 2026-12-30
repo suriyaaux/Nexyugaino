@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import ActionButton from '../../COMPONENTS/action_button';
 import AwardsShowcase from '../../COMPONENTS/awards_showcase';
-import { gsap, prefersReducedMotion } from '../../COMPONENTS/gsap_helpers';
+import {
+  animateStatCounters,
+  gsap,
+  prefersReducedMotion,
+  ScrollTrigger,
+} from '../../COMPONENTS/gsap_helpers';
 import Marquee from '../../COMPONENTS/marquee';
 import PillBadge from '../../COMPONENTS/pill_badge';
-import ScrollReveal from '../../COMPONENTS/scroll_reveal';
 import SectionHeader from '../../COMPONENTS/section_header';
 import SmartImage from '../../COMPONENTS/smart_image';
 import { ASSETS } from '../../DATA/assets';
@@ -139,9 +143,367 @@ function TimelineIllustration({ step }) {
 }
 
 export default function OurJourneyPage({ onNavigate }) {
+  const pageRef = useRef(null);
   const timelineRef = useRef(null);
+  const heroStatsRef = useRef(null);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
+
+    let refreshTimer;
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+
+      // -------------------------------------------------------------------
+      // 1. OUR STORY HERO — Coordinated Entrance Timeline
+      // -------------------------------------------------------------------
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      heroTl
+        .fromTo(
+          '.story-hero-header-frame',
+          { opacity: 0, y: 20 },
+          { opacity: 1, y: 0, duration: 0.75 }
+        )
+        .fromTo(
+          '.oj-hero-line-inner',
+          { yPercent: 110, opacity: 0 },
+          { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.14 },
+          0.12
+        )
+        .fromTo(
+          '.story-hero-head__desc',
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.72, ease: 'power2.out' },
+          0.38
+        )
+        .fromTo(
+          '.story-hero-head__right > a, .story-hero-head__right > button',
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65 },
+          0.52
+        )
+        .fromTo(
+          '.story-hero-banner',
+          {
+            clipPath: 'inset(8% 3% 8% 3% round 26px)',
+            opacity: 0.85,
+          },
+          {
+            clipPath: 'inset(0% 0% 0% 0% round 24px)',
+            opacity: 1,
+            duration: 1.1,
+            ease: 'power3.out',
+          },
+          0.26
+        )
+        .fromTo(
+          '.story-glass-card',
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, ease: 'power2.out' },
+          0.72
+        )
+        .fromTo(
+          '.story-glass-card__fill',
+          { scaleX: 0, transformOrigin: 'left center' },
+          { scaleX: 1, duration: 0.9, ease: 'power2.out' },
+          0.86
+        );
+
+      let cleanupStats;
+      if (heroStatsRef.current) {
+        cleanupStats = animateStatCounters(heroStatsRef.current, '.story-glass-card__val');
+      }
+
+      // -------------------------------------------------------------------
+      // 2. DESKTOP (>= 768px) — Scroll-Linked Depth, Clip-Path & Staggers
+      // -------------------------------------------------------------------
+      mm.add('(min-width: 768px)', () => {
+        // Subtle parallax on hero banner photo (overscaled to prevent edge gaps)
+        gsap.fromTo(
+          '.story-hero-banner__img',
+          { yPercent: -3, scale: 1.09 },
+          {
+            yPercent: 3,
+            scale: 1.09,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.journey-hero',
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
+
+        // Our Beginning — Split header + 3-column clip-path tile reveals
+        const begTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#our-beginning',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        begTl
+          .fromTo(
+            '.beginning-head__title',
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 }
+          )
+          .fromTo(
+            '.beginning-head__right > *',
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.72, stagger: 0.14 },
+            0.16
+          )
+          .fromTo(
+            '.beginning-tile--photo',
+            { clipPath: 'inset(100% 0% 0% 0% round 22px)', opacity: 0.9 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 22px)',
+              opacity: 1,
+              duration: 1.05,
+              stagger: 0.16,
+            },
+            0.28
+          )
+          .fromTo(
+            '.beginning-tile--dark',
+            { y: 34, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85 },
+            0.46
+          );
+
+        // Timeline Band — subtle background curve drift + heading/carousel entrance
+        gsap.fromTo(
+          '.timeline-band__curve',
+          { y: -22 },
+          {
+            y: 22,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#journey-timeline',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.3,
+            },
+          }
+        );
+
+        const tlBandTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '#journey-timeline',
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        tlBandTl
+          .fromTo(
+            '.tl-carousel-head__title',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 }
+          )
+          .fromTo(
+            '.tl-carousel',
+            { y: 28, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85 },
+            0.16
+          );
+
+        // Recognised for Our Innovation heading
+        gsap.fromTo(
+          '.journey-recognised-head .container > *',
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.journey-recognised-head',
+              start: 'top 84%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        // Beyond the Recognition — opposite text & clip-path photo + subtle parallax
+        const beyondTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.beyond-grid',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        beyondTl
+          .fromTo(
+            '.beyond-grid__content > *',
+            { x: -32, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.8, stagger: 0.14 }
+          )
+          .fromTo(
+            '.beyond-grid__card',
+            { clipPath: 'inset(0% 100% 0% 0% round 20px)', scale: 1.04 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 20px)',
+              scale: 1,
+              duration: 1.1,
+              ease: 'power3.out',
+            },
+            0.18
+          );
+
+        gsap.fromTo(
+          '.beyond-grid__img',
+          { yPercent: -4, scale: 1.12 },
+          {
+            yPercent: 4,
+            scale: 1.12,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.beyond-grid',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
+
+        // The Journey Continues CTA — smooth rise, wave reveal & sequential text
+        const ctaTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.journey-cta-wrap',
+            start: 'top 84%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        ctaTl
+          .fromTo(
+            '.journey-cta',
+            { y: 36, scale: 0.96, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.85 }
+          )
+          .fromTo(
+            '.journey-cta__cloud',
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.9, ease: 'power2.out' },
+            0.18
+          )
+          .fromTo(
+            '.journey-cta__title, .journey-cta__sub, .journey-cta__action',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.12 },
+            0.24
+          );
+      });
+
+      // -------------------------------------------------------------------
+      // 3. MOBILE (< 768px) — Lightweight Reveals, Zero Parallax Scrub
+      // -------------------------------------------------------------------
+      mm.add('(max-width: 767px)', () => {
+        gsap.fromTo(
+          '.beginning-head__title, .beginning-head__right > *, .beginning-tile',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#our-beginning',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.tl-carousel-head__title, .tl-carousel',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '#journey-timeline',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.journey-recognised-head .container > *',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.journey-recognised-head',
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.beyond-grid__content > *, .beyond-grid__card',
+          { y: 18, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.beyond-grid',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.journey-cta',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.journey-cta-wrap',
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      });
+
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+
+      return () => {
+        window.clearTimeout(refreshTimer);
+        cleanupStats?.();
+        mm.revert();
+      };
+    }, pageRef);
+
+    return () => {
+      window.clearTimeout(refreshTimer);
+      ctx.revert();
+    };
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion() || isCarouselPaused) return undefined;
@@ -178,7 +540,7 @@ export default function OurJourneyPage({ onNavigate }) {
   const handleExploreJourney = (e) => scrollToSection(e, 'journey-timeline');
 
   return (
-    <div className="reveal our-journey-page">
+    <div className="reveal our-journey-page" ref={pageRef}>
       {/* Slide 1: Our Story Hero (Exact Reference Structure + Nexyuga Content) */}
       <section className="journey-hero journey-slide">
         <div className="journey-hero__shell">
@@ -187,9 +549,16 @@ export default function OurJourneyPage({ onNavigate }) {
             <div className="story-hero-header-frame">
               <div className="story-hero-head">
                 <h1 className="story-hero-head__title">
-                  It Started With a Need,
-                  <br />
-                  It Grew Into a Purpose.
+                  <span className="oj-hero-line">
+                    <span className="oj-hero-line-inner">
+                      It Started With a Need,
+                    </span>
+                  </span>
+                  <span className="oj-hero-line">
+                    <span className="oj-hero-line-inner">
+                      It Grew Into a Purpose.
+                    </span>
+                  </span>
                 </h1>
 
                 <div className="story-hero-head__right">
@@ -218,7 +587,7 @@ export default function OurJourneyPage({ onNavigate }) {
               />
               <div className="story-hero-banner__scrim" aria-hidden="true" />
 
-              <div className="story-glass-card">
+              <div className="story-glass-card" ref={heroStatsRef}>
                 <div className="story-glass-card__top">
                   <span className="story-glass-card__label">Community united at Vyuga</span>
                   <span className="story-glass-card__val">500+</span>
@@ -245,7 +614,7 @@ export default function OurJourneyPage({ onNavigate }) {
       <section className="journey-slide journey-beginning" id="our-beginning">
         <div className="container beginning-wrap">
           {/* Top Split Header Row */}
-          <ScrollReveal className="beginning-head" variant="up">
+          <div className="beginning-head">
             <h2 className="beginning-head__title">
               Every Great Change
               <br />
@@ -267,10 +636,10 @@ export default function OurJourneyPage({ onNavigate }) {
                 onClick={(e) => scrollToSection(e, 'journey-timeline')}
               />
             </div>
-          </ScrollReveal>
+          </div>
 
           {/* Bottom 3-Column Feature Cards Row */}
-          <ScrollReveal className="beginning-cards" variant="up" delay={80}>
+          <div className="beginning-cards">
             <div className="beginning-tile beginning-tile--photo">
               <SmartImage
                 src="/images/beginning_inclusive_learning.jpg"
@@ -306,7 +675,7 @@ export default function OurJourneyPage({ onNavigate }) {
                 onClick={(e) => scrollToSection(e, 'journey-timeline')}
               />
             </div>
-          </ScrollReveal>
+          </div>
         </div>
       </section>
 
@@ -416,14 +785,12 @@ export default function OurJourneyPage({ onNavigate }) {
 
         <div className="journey-recognised-head">
           <div className="container">
-            <ScrollReveal variant="up">
-              <SectionHeader
-                align="split"
-                eyebrow="Recognised for Our Innovation"
-                title="Achievements That Inspire Inclusive Change Everywhere"
-                description="Every milestone celebrates our commitment to inclusive innovation, accessibility, and empowering diverse abilities through technology."
-              />
-            </ScrollReveal>
+            <SectionHeader
+              align="split"
+              eyebrow="Recognised for Our Innovation"
+              title="Achievements That Inspire Inclusive Change Everywhere"
+              description="Every milestone celebrates our commitment to inclusive innovation, accessibility, and empowering diverse abilities through technology."
+            />
           </div>
         </div>
       </section>
@@ -436,7 +803,7 @@ export default function OurJourneyPage({ onNavigate }) {
       {/* Slide 4: Beyond the Recognition + The Journey Continues */}
       <section className="journey-slide journey-slide--beyond">
         <div className="container beyond-grid">
-          <ScrollReveal className="beyond-grid__content" variant="left">
+          <div className="beyond-grid__content">
             <PillBadge label="Beyond the Recognition" />
             <h2 className="beyond-grid__title">
               Creating Impact Beyond Possibilities
@@ -445,11 +812,9 @@ export default function OurJourneyPage({ onNavigate }) {
               Bringing inclusive innovation to life through accessible products,
               meaningful experiences, and community-driven initiatives.
             </p>
-          </ScrollReveal>
-          <ScrollReveal
+          </div>
+          <div
             className="beyond-grid__card"
-            variant="right"
-            delay={100}
             aria-label="Community impact visual"
           >
             <SmartImage
@@ -458,12 +823,12 @@ export default function OurJourneyPage({ onNavigate }) {
               className="beyond-grid__img"
               fallbackLabel="Add /images/beyond_recognition.jpg"
             />
-          </ScrollReveal>
+          </div>
         </div>
 
         <div className="journey-cta-wrap">
           <div className="container">
-            <ScrollReveal className="journey-cta" variant="scale">
+            <div className="journey-cta">
               <div className="journey-cta__text">
                 <h2 className="journey-cta__title">The Journey Continues...</h2>
                 <p className="journey-cta__sub">
@@ -489,7 +854,7 @@ export default function OurJourneyPage({ onNavigate }) {
                   fill="var(--bg-page, #fdfdfd)"
                 />
               </svg>
-            </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>

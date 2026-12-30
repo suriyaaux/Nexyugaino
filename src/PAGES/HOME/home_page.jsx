@@ -4,6 +4,7 @@ import {
   animateStatCounters,
   gsap,
   prefersReducedMotion,
+  ScrollTrigger,
 } from '../../COMPONENTS/gsap_helpers';
 import { LightningBadgeIcon } from '../../COMPONENTS/icons';
 import Marquee from '../../COMPONENTS/marquee';
@@ -91,163 +92,270 @@ export default function HomePage({ onNavigate }) {
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
 
+    let refreshTimer;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // 1. Hero Entrance Choreography (all viewports — smooth first-visit sequence)
+      // -------------------------------------------------------------------
+      // 1. HERO SECTION — Coordinated First-Visit Entrance Timeline
+      // -------------------------------------------------------------------
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
       heroTl
-        .from('.home-hero__ring', {
-          scale: 0.9,
-          opacity: 0,
-          duration: 1.1,
-          stagger: 0.1,
-          clearProps: 'opacity',
-        })
-        .from(
-          '.home-hero__title',
+        .fromTo(
+          '.home-hero__ring',
+          { scale: 0.84, opacity: 0 },
           {
-            y: 26,
-            opacity: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 1.0,
+            stagger: 0.12,
+            ease: 'power2.out',
+          }
+        )
+        .fromTo(
+          '.home-hero__line-inner',
+          { yPercent: 110, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
             duration: 0.85,
-            clearProps: 'transform,opacity',
+            stagger: 0.15,
+            ease: 'power3.out',
           },
-          0.08
+          0.12
         )
-        .from(
+        .fromTo(
           '.home-hero__desc',
-          {
-            y: 18,
-            opacity: 0,
-            duration: 0.78,
-            clearProps: 'transform,opacity',
-          },
-          0.26
-        )
-        .from(
-          '.home-hero__cta',
-          {
-            y: 16,
-            opacity: 0,
-            duration: 0.65,
-            clearProps: 'transform,opacity',
-          },
+          { y: 22, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.75, ease: 'power2.out' },
           0.42
         )
-        .from(
-          '.home-hero__visual',
-          {
-            y: 28,
-            scale: 0.96,
-            opacity: 0,
-            duration: 1.0,
-            ease: 'power2.out',
-            clearProps: 'transform,opacity',
-          },
-          0.28
+        .fromTo(
+          '.home-hero__img',
+          { scale: 1.08, opacity: 0, y: 24 },
+          { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' },
+          0.32
+        )
+        .fromTo(
+          '.home-hero__cta',
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+          0.62
         );
 
-      // 2. Desktop-only gentle scroll-linked depth & opposite-direction entrances
+      // Subtle continuous breathing float on decorative hero rings container
+      gsap.to('.home-hero__rings', {
+        scale: 1.03,
+        duration: 5.5,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+      });
+
+      // -------------------------------------------------------------------
+      // 2. DESKTOP (>= 768px) — Full Scroll-Linked & Staggered Choreography
+      // -------------------------------------------------------------------
       mm.add('(min-width: 768px)', () => {
+        // Subtle parallax on hero layers (separate wrapper from entrance targets)
         if (heroRef.current) {
           gsap.to('.home-hero__ring--sm', {
-            scale: 1.12,
-            y: -24,
+            y: -26,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
               end: 'bottom top',
-              scrub: 1.4,
+              scrub: 1.1,
             },
           });
           gsap.to('.home-hero__ring--md', {
-            scale: 1.08,
-            y: -36,
+            y: -40,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
               end: 'bottom top',
-              scrub: 1.4,
+              scrub: 1.1,
             },
           });
           gsap.to('.home-hero__ring--lg', {
-            scale: 1.04,
-            y: -48,
+            y: -54,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
               end: 'bottom top',
-              scrub: 1.4,
+              scrub: 1.1,
             },
           });
           gsap.to('.home-hero__visual', {
-            y: -32,
+            y: -30,
             ease: 'none',
             scrollTrigger: {
               trigger: heroRef.current,
               start: 'top top',
               end: 'bottom top',
-              scrub: 1.4,
+              scrub: 1.1,
             },
           });
         }
 
-        // About Us — subtle horizontal line draw & staggered editorial split
-        gsap.from('.home-about__tagline', {
-          y: 12,
-          opacity: 0,
-          duration: 0.65,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
+        // B. ABOUT US — Badge, Heading, Left/Stagger Images, Description, Cards
+        const aboutTl = gsap.timeline({
           scrollTrigger: {
             trigger: '.home-about-section',
-            start: 'top 82%',
-            once: true,
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
           },
+          defaults: { ease: 'power3.out' },
         });
-        gsap.from('.home-about__tagline-line', {
-          scaleX: 0,
-          transformOrigin: 'left center',
-          duration: 0.9,
-          ease: 'power2.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: '.home-about-section',
-            start: 'top 82%',
-            once: true,
-          },
-        });
-        gsap.from('.home-about__eyebrow-col, .home-about__statement, .home-about__statement-desc, .home-about__learn-btn', {
-          y: 22,
-          opacity: 0,
-          duration: 0.78,
-          stagger: 0.12,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-about__split',
-            start: 'top 84%',
-            once: true,
-          },
-        });
-        gsap.from('.home-about__bento > *', {
-          y: 28,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.13,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
+        aboutTl
+          .fromTo(
+            '.home-about__tagline',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65 }
+          )
+          .fromTo(
+            '.home-about__tagline-line',
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              transformOrigin: 'left center',
+              duration: 0.85,
+              ease: 'power2.out',
+            },
+            0.05
+          )
+          .fromTo(
+            '.home-about__eyebrow-col',
+            { x: -24, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.7 },
+            0.12
+          )
+          .fromTo(
+            '.home-about__statement',
+            { y: 26, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 },
+            0.18
+          )
+          .fromTo(
+            '.home-about__statement-desc, .home-about__learn-btn',
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.7, stagger: 0.14 },
+            0.3
+          );
+
+        const aboutBentoTl = gsap.timeline({
           scrollTrigger: {
             trigger: '.home-about__bento',
-            start: 'top 86%',
-            once: true,
+            start: 'top 84%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        aboutBentoTl
+          .fromTo(
+            '.home-about__bento > :nth-child(1)',
+            { x: -48, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.95 }
+          )
+          .fromTo(
+            '.home-about__bento > :nth-child(2)',
+            { y: 32, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8 },
+            0.14
+          )
+          .fromTo(
+            '.home-about__bento > :nth-child(3)',
+            { y: 38, opacity: 0, scale: 0.96 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.95 },
+            0.26
+          )
+          .fromTo(
+            '.home-about__bento > :nth-child(4)',
+            { x: 38, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.8 },
+            0.38
+          );
+
+        // C. WHAT WE DO — Heading Reveal, Clip-Path Media Reveal, Stagger Cards & Parallax
+        const wwdTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.home-what-we-do-wrap',
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        wwdTl
+          .fromTo(
+            '.home-wwd__header > *',
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.8, stagger: 0.12 }
+          )
+          .fromTo(
+            '.home-wwd__card',
+            { y: 40, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.85, stagger: 0.16 },
+            0.18
+          )
+          .fromTo(
+            '.home-wwd__card-title, .home-wwd__card-desc, .home-wwd__cta',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, stagger: 0.08 },
+            0.32
+          )
+          .fromTo(
+            '.home-wwd__media, .home-wwd__phone',
+            { clipPath: 'inset(100% 0% 0% 0%)' },
+            {
+              clipPath: 'inset(0% 0% 0% 0%)',
+              duration: 1.1,
+              stagger: 0.16,
+              ease: 'power3.out',
+            },
+            0.36
+          );
+
+        gsap.to('.home-wwd__visual-wrap', {
+          y: -16,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.home-what-we-do-wrap',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1.2,
           },
         });
 
-        // Mission & Vision — starburst smooth scale + opposite-direction cards
+        // D. MISSION & VISION — Keep exact previous alignment (desktop > 900px)
+        // Moved into dedicated (min-width: 901px) matchMedia below to match CSS @media (max-width: 900px)
+
+        // E. SUPPORTERS / PARTNERS — Heading + Staggered Logo Reveal
+        const supTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.home-supporters',
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power2.out' },
+        });
+        supTl
+          .fromTo(
+            '.home-supporters__header > *',
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.75, stagger: 0.1 }
+          )
+          .fromTo(
+            '.home-supporters__logo-box',
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, stagger: 0.04 },
+            0.22
+          );
+      });
+
+      // D. MISSION & VISION — Match CSS breakpoint (900px) & exact previous alignment
+      mm.add('(min-width: 901px)', () => {
         gsap.from('.home-mv__starburst', {
           scale: 0.88,
           opacity: 0,
@@ -284,51 +392,9 @@ export default function HomePage({ onNavigate }) {
             once: true,
           },
         });
-
-        // Supporters header smooth reveal
-        gsap.from('.home-supporters__header > *', {
-          y: 18,
-          opacity: 0,
-          duration: 0.72,
-          stagger: 0.1,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-supporters',
-            start: 'top 84%',
-            once: true,
-          },
-        });
       });
 
-      // 3. Mobile-only lightweight entrance choreography (no parallax scrub)
-      mm.add('(max-width: 767px)', () => {
-        gsap.from('.home-about__statement, .home-about__statement-desc, .home-about__learn-btn', {
-          y: 14,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-about-section',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-        gsap.from('.home-about__bento > *', {
-          y: 16,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-about__bento',
-            start: 'top 88%',
-            once: true,
-          },
-        });
+      mm.add('(max-width: 900px)', () => {
         gsap.from('.home-mv__note--left, .home-mv__note--right', {
           y: 16,
           opacity: 0,
@@ -344,15 +410,112 @@ export default function HomePage({ onNavigate }) {
         });
       });
 
-      // 4. Stat counters (run once on viewport entry across all sizes)
+      // -------------------------------------------------------------------
+      // 3. MOBILE (< 768px) — Smooth Shorter-Distance Entrances, No Scrub
+      // -------------------------------------------------------------------
+      mm.add('(max-width: 767px)', () => {
+        gsap.fromTo(
+          '.home-about__tagline, .home-about__statement, .home-about__statement-desc, .home-about__learn-btn',
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.home-about-section',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.home-about__bento > *',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.home-about__bento',
+              start: 'top 88%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.home-wwd__header > *, .home-wwd__card',
+          { y: 22, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.7,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.home-what-we-do-wrap',
+              start: 'top 84%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.home-wwd__media, .home-wwd__phone',
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 0.9,
+            stagger: 0.12,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.home-wwd__grid',
+              start: 'top 84%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.home-supporters__header > *, .home-supporters__marquee',
+          { y: 16, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.home-supporters',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      });
+
+      // 4. Stat counters (run once on viewport entry across all viewports)
       if (statsRef.current) {
         animateStatCounters(statsRef.current, '.home-about__bento-val');
       }
 
-      return () => mm.revert();
+      refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
+
+      return () => {
+        window.clearTimeout(refreshTimer);
+        mm.revert();
+      };
     }, pageRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(refreshTimer);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -369,9 +532,16 @@ export default function HomePage({ onNavigate }) {
           <div className="container home-hero__inner">
             <div className="home-hero__content">
               <h1 className="home-hero__title">
-                Inclusive Innovation Creates
-                <br />
-                New Possibilities
+                <span className="home-hero__line">
+                  <span className="home-hero__line-inner">
+                    Inclusive Innovation Creates
+                  </span>
+                </span>
+                <span className="home-hero__line">
+                  <span className="home-hero__line-inner">
+                    New Possibilities
+                  </span>
+                </span>
               </h1>
               <p className="home-hero__desc">
                 Nexyuga builds inclusive products through meaningful innovation,

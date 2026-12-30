@@ -457,7 +457,6 @@ export default function EventsPage({ onNavigate }) {
                   <span className="testimonial-card__quote-mark" aria-hidden="true">
                     “
                   </span>
-                  <span className="testimonial-card__verified">Verified Review</span>
                 </div>
                 <p className="testimonial-card__quote">
                   {currentTestimonial.quote}
