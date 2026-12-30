@@ -49,19 +49,19 @@ const IMPACT_ICONS = {
 
 const IMPACT_IMAGES = {
   inclusion: {
-    src: '/images/our_story_photo.jpg',
-    alt: 'Smiling children of diverse abilities celebrating inclusion together',
-    pos: 'center 22%',
+    src: '/images/impact_inclusion.jpg',
+    alt: 'Diverse performers joyfully dancing and celebrating together on stage at the Vyuga Ability Carnival',
+    pos: 'center center',
   },
   innovation: {
-    src: '/images/beginning_assistive_innovation.jpg',
-    alt: 'Student innovators presenting an assistive technology prototype at Vyuga',
-    pos: 'center 20%',
+    src: '/images/impact_innovation.jpg',
+    alt: 'Student innovation team presenting an assistive technology solution with laptop and projector at Vyuga',
+    pos: 'center 25%',
   },
   'independent-education': {
-    src: '/images/beginning_inclusive_learning.jpg',
-    alt: 'Learner exploring tactile Braille learning hands-on with guidance at Vyuga',
-    pos: 'center 35%',
+    src: '/images/impact_independent_education.jpg',
+    alt: 'Visually impaired learner exploring an open spiral-bound Braille book independently at Vyuga',
+    pos: 'center center',
   },
 };
 
