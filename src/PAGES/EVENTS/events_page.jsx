@@ -49,19 +49,19 @@ const IMPACT_ICONS = {
 
 const IMPACT_IMAGES = {
   inclusion: {
-    src: '/images/our_story_photo.jpg',
-    alt: 'Smiling children of diverse abilities celebrating inclusion together',
-    pos: 'center 22%',
+    src: '/images/impact_inclusion.jpg',
+    alt: 'Diverse performers joyfully dancing and celebrating together on stage at the Vyuga Ability Carnival',
+    pos: 'center center',
   },
   innovation: {
-    src: '/images/beginning_assistive_innovation.jpg',
-    alt: 'Student innovators presenting an assistive technology prototype at Vyuga',
-    pos: 'center 20%',
+    src: '/images/impact_innovation.jpg',
+    alt: 'Student innovation team presenting an assistive technology solution with laptop and projector at Vyuga',
+    pos: 'center 25%',
   },
   'independent-education': {
-    src: '/images/beginning_inclusive_learning.jpg',
-    alt: 'Learner exploring tactile Braille learning hands-on with guidance at Vyuga',
-    pos: 'center 35%',
+    src: '/images/impact_independent_education.jpg',
+    alt: 'Visually impaired learner exploring an open spiral-bound Braille book independently at Vyuga',
+    pos: 'center center',
   },
 };
 
@@ -137,9 +137,24 @@ export default function EventsPage({ onNavigate }) {
     '/images/events_background.svg',
   ];
   const statsRef = useRef(null);
+  const impactHoverTimerRef = useRef(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
   const [activeImpact, setActiveImpact] = useState('independent-education');
+
+  const scheduleImpact = (id) => {
+    window.clearTimeout(impactHoverTimerRef.current);
+    impactHoverTimerRef.current = window.setTimeout(() => {
+      setActiveImpact(id);
+    }, 55);
+  };
+
+  const selectImpactNow = (id) => {
+    window.clearTimeout(impactHoverTimerRef.current);
+    setActiveImpact(id);
+  };
+
+  useEffect(() => () => window.clearTimeout(impactHoverTimerRef.current), []);
 
   const currentTestimonial = TESTIMONIALS[activeTestimonial];
 
@@ -635,15 +650,16 @@ export default function EventsPage({ onNavigate }) {
                 <article
                   key={pillar.id}
                   className={`impact-card ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => setActiveImpact(pillar.id)}
-                  onClick={() => setActiveImpact(pillar.id)}
+                  onMouseEnter={() => scheduleImpact(pillar.id)}
+                  onMouseLeave={() => window.clearTimeout(impactHoverTimerRef.current)}
+                  onClick={() => selectImpactNow(pillar.id)}
                   role="button"
                   tabIndex={0}
                   aria-expanded={isActive}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
-                      setActiveImpact(pillar.id);
+                      selectImpactNow(pillar.id);
                     }
                   }}
                 >

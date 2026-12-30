@@ -1,36 +1,34 @@
 /* ==========================================================================
-   Product Contact Form — Modern Asymmetric Forest-Green & White Bento
-   Matches Nexyuga's hero, What We Do cards, and lime accent language
+   Product Contact Form — Aligned with Home Section UI Tokens & Typography
    ========================================================================== */
 
 .product-contact-section {
-  padding-block: clamp(48px, 6.5vh, 84px);
+  padding-block: clamp(64px, 7vw, 96px);
   background-color: var(--bg-page);
 }
 
 .pc-bento {
   position: relative;
-  max-width: min(1140px, 92vw);
+  max-width: min(1160px, 100%);
   margin-inline: auto;
-  padding: clamp(16px, 2.5vw, 28px) 0;
-  border-radius: 0;
+  padding: 0;
   background: transparent;
   border: none;
   box-shadow: none;
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  align-items: stretch;
-  gap: clamp(28px, 4.5vw, 56px);
+  grid-template-columns: 0.94fr 1.06fr;
+  align-items: center;
+  gap: clamp(32px, 5vw, 64px);
 }
 
 /* Left Column */
 .pc-bento__left {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(28px, 4vw, 44px);
-  padding: clamp(6px, 1vw, 12px) 0;
-  color: #173a25;
+  justify-content: center;
+  gap: clamp(24px, 3vw, 34px);
+  padding: 0;
+  color: var(--text-primary);
 }
 
 .pc-bento__head {
@@ -40,47 +38,23 @@
   gap: 14px;
 }
 
-.pc-bento__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 9999px;
-  background: #eef6ea;
-  border: 1px solid rgba(46, 94, 59, 0.18);
-  color: #173a25;
-  font-family: var(--font-inter);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.pc-bento__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #2e5e3b;
-  box-shadow: 0 0 8px rgba(46, 94, 59, 0.45);
-}
-
 .pc-bento__title {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(28px, 3vw, 42px);
-  font-weight: var(--fw-semibold);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-medium);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
   color: #173a25;
 }
 
 .pc-bento__title span {
-  color: #2e5e3b;
+  color: var(--green-primary);
 }
 
 .pc-bento__sub {
   margin: 0;
-  max-width: 390px;
+  max-width: 440px;
   font-family: var(--font-sans);
   font-size: var(--fs-base);
   font-weight: var(--fw-light);
@@ -91,41 +65,41 @@
 
 .pc-bento__sub strong {
   color: #173a25;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
 }
 
 /* Interactive Contact Channels */
 .pc-bento__channels {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .pc-channel {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: #f5f8f3;
-  border: 1px solid rgba(23, 58, 37, 0.1);
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-soft-green);
+  border: 1px solid rgba(46, 94, 59, 0.1);
   color: #173a25;
   text-decoration: none;
-  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+  transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out-expo);
 }
 
 a.pc-channel:hover {
-  background: #ebf3e7;
-  border-color: rgba(46, 94, 59, 0.28);
+  background: #eaf3e6;
+  border-color: rgba(46, 94, 59, 0.26);
   transform: translateX(3px);
 }
 
 .pc-channel__icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #e3f0dc;
-  color: #173a25;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-badge);
+  color: var(--green-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -139,26 +113,28 @@ a.pc-channel:hover {
 }
 
 .pc-channel__lbl {
-  font-family: var(--font-inter);
-  font-size: 11px;
-  font-weight: 500;
-  color: #64748b;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: var(--fw-regular);
+  line-height: 1.3;
+  color: var(--text-secondary);
 }
 
 .pc-channel__val {
   font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
   color: #173a25;
 }
 
-/* Right Column: Crisp Elevated White Form Card */
+/* Right Column: Elevated White Form Card (matches Home surface cards) */
 .pc-form-card {
-  background: #ffffff;
-  border: 1px solid rgba(23, 58, 37, 0.1);
-  border-radius: 22px;
-  padding: clamp(24px, 3vw, 34px);
-  box-shadow: 0 12px 32px rgba(23, 58, 37, 0.08);
+  background: var(--bg-white);
+  border: 1px solid var(--card-stroke);
+  border-radius: 20px;
+  padding: clamp(24px, 3vw, 36px);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -167,22 +143,23 @@ a.pc-channel:hover {
 .pc-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .pc-form__top {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-bottom: 6px;
+  gap: 10px;
+  padding-bottom: 4px;
 }
 
 .pc-form__label {
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  line-height: 1.35;
   color: #173a25;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 
 .pc-pills {
@@ -192,28 +169,29 @@ a.pc-channel:hover {
 }
 
 .pc-pill {
-  padding: 7px 15px;
-  border-radius: 9999px;
-  border: 1px solid rgba(23, 58, 37, 0.14);
-  background: #f4f7f2;
-  color: #173a25;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(46, 94, 59, 0.16);
+  background: var(--bg-soft-green);
+  color: var(--green-primary);
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
+  line-height: 1.2;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pc-pill:hover {
-  border-color: rgba(46, 94, 59, 0.4);
-  background: #e8f1e4;
+  border-color: rgba(46, 94, 59, 0.36);
+  background: #eaf3e6;
 }
 
 .pc-pill--active {
-  background: #173a25;
-  border-color: #173a25;
-  color: #9fe870;
-  box-shadow: 0 6px 14px rgba(23, 58, 37, 0.18);
+  background: var(--green-primary);
+  border-color: var(--green-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(46, 94, 59, 0.2);
 }
 
 .pc-row {
@@ -231,79 +209,83 @@ a.pc-channel:hover {
 .pc-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 12px 14px;
-  background: #f5f8f3;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
+  padding: 12px 15px;
+  background: var(--bg-soft-green);
+  border: 1px solid rgba(46, 94, 59, 0.12);
+  border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-light);
+  line-height: 1.5;
   color: #173a25;
   outline: none;
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pc-input::placeholder {
-  color: #94a3b8;
+  color: var(--text-secondary);
+  opacity: 0.72;
 }
 
 .pc-input:hover {
-  background: #eff4ec;
+  background: #eef5ea;
 }
 
 .pc-input:focus {
-  background: #ffffff;
-  border-color: #2e5e3b;
-  box-shadow: 0 0 0 4px rgba(159, 232, 112, 0.28);
+  background: var(--bg-white);
+  border-color: var(--green-primary);
+  box-shadow: 0 0 0 3px rgba(46, 94, 59, 0.14);
 }
 
 .pc-textarea {
-  min-height: 92px;
+  min-height: 98px;
   resize: none;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .pc-error {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: var(--fw-medium);
   color: #b91c1c;
 }
 
 .pc-submit {
   width: 100%;
-  margin-top: 2px;
+  margin-top: 4px;
   min-height: 48px;
   padding: 0 24px;
   border: none;
-  border-radius: 9999px;
-  background: #9fe870;
-  color: #092616;
+  border-radius: var(--radius-pill);
+  background: var(--green-primary);
+  color: #ffffff;
   font-family: var(--font-sans);
-  font-size: 14.5px;
-  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(159, 232, 112, 0.28);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 18px rgba(46, 94, 59, 0.18);
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out-expo), box-shadow 0.2s ease;
 }
 
 .pc-submit:hover {
-  background: #b2f089;
+  background: var(--green-deep);
   transform: translateY(-2px);
-  box-shadow: 0 14px 26px rgba(159, 232, 112, 0.36);
+  box-shadow: 0 10px 22px rgba(46, 94, 59, 0.26);
 }
 
 .pc-submit:focus-visible {
-  outline: 2px solid #173a25;
+  outline: 2px solid var(--green-primary);
   outline-offset: 2px;
 }
 
 .pc-submit__arrow {
-  transition: transform 0.22s ease;
+  transition: transform 0.22s var(--ease-out-expo);
 }
 
 .pc-submit:hover .pc-submit__arrow {
@@ -313,9 +295,10 @@ a.pc-channel:hover {
 .pc-note {
   margin: 0;
   text-align: center;
-  font-family: var(--font-inter);
-  font-size: 11.5px;
-  color: #64748b;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: var(--fw-light);
+  color: var(--text-secondary);
 }
 
 /* Success State */
@@ -332,19 +315,20 @@ a.pc-channel:hover {
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: #9fe870;
-  color: #092616;
+  background: var(--green-primary);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(159, 232, 112, 0.38);
+  box-shadow: 0 10px 22px rgba(46, 94, 59, 0.24);
 }
 
 .pc-success__title {
   margin: 0;
   font-family: var(--font-sans);
   font-size: clamp(20px, 2vw, 26px);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-medium);
+  line-height: 1.3;
   color: #173a25;
 }
 
@@ -362,8 +346,7 @@ a.pc-channel:hover {
 @media (max-width: 880px) {
   .pc-bento {
     grid-template-columns: 1fr;
-    padding: 24px 20px;
-    border-radius: 24px;
+    gap: 32px;
   }
 
   .pc-bento__left {
@@ -377,7 +360,7 @@ a.pc-channel:hover {
   }
 
   .pc-form-card {
-    padding: 20px 16px;
+    padding: 22px 18px;
     border-radius: 18px;
   }
 }

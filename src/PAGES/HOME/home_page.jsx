@@ -200,7 +200,7 @@ export default function HomePage({ onNavigate }) {
           });
         }
 
-        // B. ABOUT US — Badge, Heading, Left/Stagger Images, Description, Cards
+        // B. ABOUT US — Centered Pill, Headline, Subtitle & 3 Alternating Cards
         const aboutTl = gsap.timeline({
           scrollTrigger: {
             trigger: '.home-about-section',
@@ -211,71 +211,15 @@ export default function HomePage({ onNavigate }) {
         });
         aboutTl
           .fromTo(
-            '.home-about__tagline',
-            { y: 18, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.65 }
+            '.home-about__header > *',
+            { y: 22, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.72, stagger: 0.1 }
           )
           .fromTo(
-            '.home-about__tagline-line',
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              transformOrigin: 'left center',
-              duration: 0.85,
-              ease: 'power2.out',
-            },
-            0.05
-          )
-          .fromTo(
-            '.home-about__eyebrow-col',
-            { x: -24, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.7 },
-            0.12
-          )
-          .fromTo(
-            '.home-about__statement',
-            { y: 26, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8 },
+            '.home-about__cards > *',
+            { y: 34, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.78, stagger: 0.12 },
             0.18
-          )
-          .fromTo(
-            '.home-about__statement-desc, .home-about__learn-btn',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.7, stagger: 0.14 },
-            0.3
-          );
-
-        const aboutBentoTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '.home-about__bento',
-            start: 'top 84%',
-            toggleActions: 'play none none reverse',
-          },
-          defaults: { ease: 'power3.out' },
-        });
-        aboutBentoTl
-          .fromTo(
-            '.home-about__bento > :nth-child(1)',
-            { x: -48, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.95 }
-          )
-          .fromTo(
-            '.home-about__bento > :nth-child(2)',
-            { y: 32, opacity: 0 },
-            { y: 0, opacity: 1, duration: 0.8 },
-            0.14
-          )
-          .fromTo(
-            '.home-about__bento > :nth-child(3)',
-            { y: 38, opacity: 0, scale: 0.96 },
-            { y: 0, opacity: 1, scale: 1, duration: 0.95 },
-            0.26
-          )
-          .fromTo(
-            '.home-about__bento > :nth-child(4)',
-            { x: 38, opacity: 0 },
-            { x: 0, opacity: 1, duration: 0.8 },
-            0.38
           );
 
         // C. WHAT WE DO — Heading Reveal, Clip-Path Media Reveal, Stagger Cards & Parallax
@@ -499,11 +443,7 @@ export default function HomePage({ onNavigate }) {
         );
       });
 
-      // 4. Stat counters (run once on viewport entry across all viewports)
-      if (statsRef.current) {
-        animateStatCounters(statsRef.current, '.home-about__bento-val');
-      }
-
+      // 4. Refresh ScrollTrigger layout measurements after mount
       refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 250);
 
       return () => {
@@ -575,122 +515,132 @@ export default function HomePage({ onNavigate }) {
         <Marquee />
       </div>
 
-      {/* 3. About Nexyuga Innovations */}
+      {/* 3. About Nexyuga Innovations (Centered Header + 3 Alternating Cards) */}
       <section className="section home-about-section">
         <div className="container home-about">
-          {/* Top Row: Embossed Section Tagline */}
-          <div className="home-about__tagline-row">
-            <span className="home-about__tagline">
-              <span className="home-about__tagline-dot" aria-hidden="true" />
-              <span className="home-about__tagline-label">About Us</span>
-            </span>
-            <span className="home-about__tagline-line" aria-hidden="true" />
+          <div className="home-about__header">
+            <span className="home-about__pill">About Us</span>
+            <h2 className="home-about__title">
+              Empowering People. Inspiring
+              <br />
+              Real Change.
+            </h2>
+            <p className="home-about__subtitle">
+              Every initiative is designed with communities, not just for them.
+            </p>
           </div>
 
-          {/* Middle Row: Left Eyebrow + Right Editorial Statement */}
-          <div className="home-about__split">
-            <div className="home-about__eyebrow-col">
-              <span className="home-about__eyebrow-dot" aria-hidden="true" />
-              <span className="home-about__eyebrow-text">Who We Are at Nexyuga</span>
-            </div>
-
-            <div className="home-about__statement-col">
-              <h2 className="home-about__statement">
-                Empowering Inclusive Futures with Accessible Innovation
-              </h2>
-              <p className="home-about__statement-desc">
-                Nexyuga builds human-centred assistive solutions so
-                specially-abled individuals can navigate daily life, participate
-                fully, and live independently—turning everyday barriers into
-                meaningful possibilities.
-              </p>
-              <button
-                type="button"
-                className="home-about__learn-btn"
-                onClick={() => onNavigate('our-journey')}
-              >
-                Learn More
-              </button>
-            </div>
-          </div>
-
-          {/* Bottom Row: 4-Column Alternating Photo & Stat Bento Grid */}
-          <div className="home-about__bento" ref={statsRef}>
-            <div className="home-about__bento-photo">
-              <SmartImage
-                src={ASSETS.home.aboutCards[0]}
-                alt="Accessible learning workshop"
-                fallbackLabel="About Photo 1"
-                className="home-about__bento-img"
-              />
-            </div>
-
-            <div className="home-about__bento-card home-about__bento-card--light">
-              <div className="home-about__bento-head">
-                <span className="home-about__bento-val">1.39Cr+</span>
-                <button
-                  type="button"
-                  className="home-about__bento-arrow"
-                  aria-label="Explore products"
-                  onClick={() => onNavigate('products')}
-                >
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
-              </div>
-              <div className="home-about__bento-body">
-                <h3 className="home-about__bento-title">Lives in Focus</h3>
-                <p className="home-about__bento-desc">
-                  Creating accessible tools that support specially-abled
-                  individuals across daily living, work, and community life.
+          <div className="home-about__cards" ref={statsRef}>
+            {/* Card 1: Light Card — Text Top, Photo Bottom */}
+            <article className="home-about-card home-about-card--light">
+              <div className="home-about-card__content">
+                <div className="home-about-card__head">
+                  <h3 className="home-about-card__title">Inclusive Learning</h3>
+                  <button
+                    type="button"
+                    className="home-about-card__btn"
+                    aria-label="Explore Vithara"
+                    onClick={() => onNavigate('products')}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p className="home-about-card__desc">
+                  Building brighter futures through tactile Braille and
+                  audio-guided learning.
                 </p>
               </div>
-            </div>
-
-            <div className="home-about__bento-photo">
-              <SmartImage
-                src={ASSETS.home.aboutCards[1]}
-                alt="Inclusive innovation showcase"
-                fallbackLabel="About Photo 2"
-                className="home-about__bento-img"
-              />
-            </div>
-
-            <div className="home-about__bento-card home-about__bento-card--lime">
-              <div className="home-about__bento-head">
-                <span className="home-about__bento-val">100%</span>
-                <button
-                  type="button"
-                  className="home-about__bento-arrow"
-                  aria-label="Explore our journey"
-                  onClick={() => onNavigate('our-journey')}
-                >
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path
-                      d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </button>
+              <div className="home-about-card__media">
+                <SmartImage
+                  src={ASSETS.home.aboutCards[1]}
+                  alt="Teacher and student exploring tactile Braille learning together"
+                  fallbackLabel="Inclusive Learning"
+                  className="home-about-card__img"
+                />
               </div>
-              <div className="home-about__bento-body">
-                <h3 className="home-about__bento-title">Human-Centred Design</h3>
-                <p className="home-about__bento-desc">
-                  Co-created with specially-abled individuals, families, and
-                  partners for real everyday dignity and independence.
+            </article>
+
+            {/* Card 2: Featured Center Lime Card — Photo Top, Text Bottom */}
+            <article className="home-about-card home-about-card--accent">
+              <div className="home-about-card__media">
+                <SmartImage
+                  src="/images/our_story_photo.jpg"
+                  alt="Smiling children of diverse abilities together"
+                  fallbackLabel="Accessible Innovation"
+                  className="home-about-card__img home-about-card__img--center"
+                />
+              </div>
+              <div className="home-about-card__content">
+                <div className="home-about-card__head">
+                  <h3 className="home-about-card__title">Accessible Innovation</h3>
+                  <button
+                    type="button"
+                    className="home-about-card__btn"
+                    aria-label="Explore our journey"
+                    onClick={() => onNavigate('our-journey')}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p className="home-about-card__desc">
+                  Human-centred assistive tools co-created for everyday dignity
+                  and independence.
                 </p>
               </div>
-            </div>
+            </article>
+
+            {/* Card 3: Light Card — Text Top, Photo Bottom */}
+            <article className="home-about-card home-about-card--light">
+              <div className="home-about-card__content">
+                <div className="home-about-card__head">
+                  <h3 className="home-about-card__title">Community Empowerment</h3>
+                  <button
+                    type="button"
+                    className="home-about-card__btn"
+                    aria-label="Explore events"
+                    onClick={() => onNavigate('events')}
+                  >
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path
+                        d="M4.5 11.5L11.5 4.5M11.5 4.5H5.5M11.5 4.5V10.5"
+                        stroke="currentColor"
+                        strokeWidth="1.9"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p className="home-about-card__desc">
+                  Connecting learners, families, and innovators for lasting
+                  equal opportunities.
+                </p>
+              </div>
+              <div className="home-about-card__media">
+                <SmartImage
+                  src={ASSETS.home.aboutCards[0]}
+                  alt="Accessible learning workshop and community empowerment"
+                  fallbackLabel="Community Empowerment"
+                  className="home-about-card__img"
+                />
+              </div>
+            </article>
           </div>
         </div>
       </section>
