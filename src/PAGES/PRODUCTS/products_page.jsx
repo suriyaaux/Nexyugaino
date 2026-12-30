@@ -15,9 +15,9 @@ import { ASSETS } from '../../DATA/assets';
 import './products_page.css';
 
 const BRAILLE_LETTERS = [
-  { letter: 'A', dots: [1], label: 'A is Dots 1' },
-  { letter: 'B', dots: [1, 2], label: 'B is Dots 1, 2' },
-  { letter: 'C', dots: [1, 4], label: 'C is Dots 1, 4' },
+  { letter: 'A', dots: [1], label: 'A is Dots 1', speech: 'A. A is dot 1.' },
+  { letter: 'B', dots: [1, 2], label: 'B is Dots 1, 2', speech: 'B. B is dots 1 and 2.' },
+  { letter: 'C', dots: [1, 4], label: 'C is Dots 1, 4', speech: 'C. C is dots 1 and 4.' },
 ];
 
 const ENV_SLIDES = [
@@ -78,11 +78,113 @@ export default function ProductsPage({ onNavigate }) {
   const [trackIdx, setTrackIdx] = useState(ENV_LOOP_BASE);
   const [isInstant, setIsInstant] = useState(false);
   const [spotlightBook, setSpotlightBook] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const scrollRafRef = useRef(0);
   const spotlightTimerRef = useRef(0);
+  const bookRef = useRef(null);
+  const speakTimerRef = useRef(0);
+  const autoSpokeRef = useRef(false);
 
   const currentLetter = BRAILLE_LETTERS[letterIdx];
   const slideIdx = ((trackIdx % ENV_LOOP_BASE) + ENV_LOOP_BASE) % ENV_LOOP_BASE;
+
+  const stopSpeaking = () => {
+    if (speakTimerRef.current) {
+      window.clearTimeout(speakTimerRef.current);
+      speakTimerRef.current = 0;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore browser cancel errors
+      }
+    }
+    setIsSpeaking(false);
+  };
+
+  const speakLetter = (item) => {
+    if (!item || typeof window === 'undefined') return;
+    stopSpeaking();
+
+    if ('speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function') {
+      try {
+        const synth = window.speechSynthesis;
+        const utterance = new window.SpeechSynthesisUtterance(item.speech || item.label);
+        const voices = synth.getVoices?.() || [];
+        const preferred =
+          voices.find((v) => v.lang === 'en-IN') ||
+          voices.find((v) => v.lang === 'en-GB') ||
+          voices.find((v) => v.lang === 'en-US') ||
+          voices.find((v) => v.lang?.toLowerCase().startsWith('en'));
+        if (preferred) utterance.voice = preferred;
+        utterance.lang = preferred?.lang || 'en-US';
+        utterance.rate = 0.88;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
+
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => {
+          if (speakTimerRef.current) {
+            window.clearTimeout(speakTimerRef.current);
+            speakTimerRef.current = 0;
+          }
+          setIsSpeaking(false);
+        };
+        utterance.onerror = () => {
+          if (speakTimerRef.current) {
+            window.clearTimeout(speakTimerRef.current);
+            speakTimerRef.current = 0;
+          }
+          setIsSpeaking(false);
+        };
+
+        setIsSpeaking(true);
+        // Safari/Chrome safety: resume in case synth is paused
+        if (synth.paused) synth.resume();
+        synth.speak(utterance);
+
+        // Safety fallback so indicator never stays stuck
+        speakTimerRef.current = window.setTimeout(() => {
+          setIsSpeaking(false);
+          speakTimerRef.current = 0;
+        }, 3200);
+        return;
+      } catch {
+        setIsSpeaking(false);
+      }
+    }
+
+    // Minimal Web Audio chime fallback if SpeechSynthesis is unavailable
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 523.25;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      setIsSpeaking(true);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.36);
+      speakTimerRef.current = window.setTimeout(() => {
+        setIsSpeaking(false);
+        ctx.close?.();
+      }, 400);
+    } catch {
+      setIsSpeaking(false);
+    }
+  };
+
+  const selectLetter = (nextIdx) => {
+    const normalized = ((nextIdx % BRAILLE_LETTERS.length) + BRAILLE_LETTERS.length) % BRAILLE_LETTERS.length;
+    setLetterIdx(normalized);
+    speakLetter(BRAILLE_LETTERS[normalized]);
+  };
 
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
@@ -117,7 +219,31 @@ export default function ProductsPage({ onNavigate }) {
   }, [isInstant]);
 
   useEffect(() => {
+    const node = bookRef.current;
+    if (!node || typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !autoSpokeRef.current) {
+            autoSpokeRef.current = true;
+            // Attempt automatic pronunciation when the letter first appears (browsers may require prior interaction)
+            speakLetter(BRAILLE_LETTERS[0]);
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.45 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     return () => {
+      stopSpeaking();
       if (scrollRafRef.current) window.cancelAnimationFrame(scrollRafRef.current);
       if (spotlightTimerRef.current) window.clearTimeout(spotlightTimerRef.current);
     };
@@ -179,6 +305,9 @@ export default function ProductsPage({ onNavigate }) {
       setSpotlightBook(false);
       window.requestAnimationFrame(() => {
         setSpotlightBook(true);
+        // Trigger audible pronunciation when arriving via user click
+        autoSpokeRef.current = true;
+        speakLetter(currentLetter);
         spotlightTimerRef.current = window.setTimeout(() => {
           setSpotlightBook(false);
         }, 950);
@@ -293,7 +422,7 @@ export default function ProductsPage({ onNavigate }) {
       {/* Interactive Braille Book Demo */}
       <section className="vithara-section" id="vithara-book-demo">
         <div className="container">
-          <div className="vithara-demo-book-wrap">
+          <div className="vithara-demo-book-wrap" ref={bookRef}>
             <ScrollReveal
               className={`braille-book${spotlightBook ? ' braille-book--spotlight' : ''}`}
               variant="scale"
@@ -327,8 +456,25 @@ export default function ProductsPage({ onNavigate }) {
                   ))}
                 </div>
 
-                <div className="braille-audio-pill" aria-live="polite">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <button
+                  type="button"
+                  className={`braille-audio-pill${
+                    isSpeaking ? ' braille-audio-pill--playing' : ''
+                  }`}
+                  aria-live="polite"
+                  aria-pressed={isSpeaking}
+                  aria-label={`Play pronunciation: ${currentLetter.label}`}
+                  title="Click to hear pronunciation"
+                  onClick={() => speakLetter(currentLetter)}
+                >
+                  <svg
+                    className="braille-audio-pill__icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
                     <path
                       d="M11 5L6 9H2v6h4l5 4V5z"
                       stroke="currentColor"
@@ -337,14 +483,22 @@ export default function ProductsPage({ onNavigate }) {
                       strokeLinejoin="round"
                     />
                     <path
-                      d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"
+                      className="braille-wave-1"
+                      d="M15.54 8.46a5 5 0 0 1 0 7.07"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      className="braille-wave-2"
+                      d="M19.07 4.93a10 10 0 0 1 0 14.14"
                       stroke="currentColor"
                       strokeWidth="2"
                       strokeLinecap="round"
                     />
                   </svg>
                   <span>{currentLetter.label}</span>
-                </div>
+                </button>
               </div>
             </ScrollReveal>
 
@@ -353,11 +507,7 @@ export default function ProductsPage({ onNavigate }) {
                 type="button"
                 className="letter-switcher__btn"
                 aria-label="Previous letter"
-                onClick={() =>
-                  setLetterIdx(
-                    (i) => (i - 1 + BRAILLE_LETTERS.length) % BRAILLE_LETTERS.length
-                  )
-                }
+                onClick={() => selectLetter(letterIdx - 1)}
               >
                 ‹
               </button>
@@ -368,7 +518,7 @@ export default function ProductsPage({ onNavigate }) {
                   className={`letter-switcher__btn ${
                     idx === letterIdx ? 'letter-switcher__btn--active' : ''
                   }`}
-                  onClick={() => setLetterIdx(idx)}
+                  onClick={() => selectLetter(idx)}
                 >
                   {item.letter}
                 </button>
@@ -377,9 +527,7 @@ export default function ProductsPage({ onNavigate }) {
                 type="button"
                 className="letter-switcher__btn"
                 aria-label="Next letter"
-                onClick={() =>
-                  setLetterIdx((i) => (i + 1) % BRAILLE_LETTERS.length)
-                }
+                onClick={() => selectLetter(letterIdx + 1)}
               >
                 ›
               </button>
