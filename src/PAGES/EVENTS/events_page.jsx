@@ -47,6 +47,24 @@ const IMPACT_ICONS = {
   'independent-education': BookOpenIcon,
 };
 
+const IMPACT_IMAGES = {
+  inclusion: {
+    src: '/images/our_story_photo.jpg',
+    alt: 'Smiling children of diverse abilities celebrating inclusion together',
+    pos: 'center 22%',
+  },
+  innovation: {
+    src: '/images/beginning_assistive_innovation.jpg',
+    alt: 'Student innovators presenting an assistive technology prototype at Vyuga',
+    pos: 'center 20%',
+  },
+  'independent-education': {
+    src: '/images/beginning_inclusive_learning.jpg',
+    alt: 'Learner exploring tactile Braille learning hands-on with guidance at Vyuga',
+    pos: 'center 35%',
+  },
+};
+
 const TESTIMONIALS = [
   {
     id: 'librarian-chetna',
@@ -121,6 +139,7 @@ export default function EventsPage({ onNavigate }) {
   const statsRef = useRef(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [isTestimonialPaused, setIsTestimonialPaused] = useState(false);
+  const [activeImpact, setActiveImpact] = useState('independent-education');
 
   const currentTestimonial = TESTIMONIALS[activeTestimonial];
 
@@ -611,13 +630,44 @@ export default function EventsPage({ onNavigate }) {
           <div className="impact-cards">
             {IMPACT_PILLARS.map((pillar) => {
               const IconComp = IMPACT_ICONS[pillar.id] || TrophyIcon;
+              const imgData = IMPACT_IMAGES[pillar.id];
+              const isActive = activeImpact === pillar.id;
               return (
-                <article className="impact-card" key={pillar.id}>
-                  <div className="impact-card__head">
-                    <IconComp size={24} color="#164021" strokeWidth={1.6} />
-                    <h3>{pillar.title}</h3>
+                <article
+                  key={pillar.id}
+                  className={`impact-card ${isActive ? 'is-active' : ''}`}
+                  onMouseEnter={() => setActiveImpact(pillar.id)}
+                  onClick={() => setActiveImpact(pillar.id)}
+                  role="button"
+                  tabIndex={0}
+                  aria-expanded={isActive}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setActiveImpact(pillar.id);
+                    }
+                  }}
+                >
+                  <div className="impact-card__body">
+                    <span className="impact-card__badge" aria-hidden="true">
+                      <IconComp size={18} color="#ffffff" strokeWidth={1.9} />
+                    </span>
+                    <div className="impact-card__text">
+                      <h3 className="impact-card__title">{pillar.title}</h3>
+                      <p className="impact-card__desc">{pillar.description}</p>
+                    </div>
                   </div>
-                  <p className="impact-card__desc">{pillar.description}</p>
+                  {imgData && (
+                    <div className="impact-card__media" aria-hidden={!isActive}>
+                      <SmartImage
+                        src={imgData.src}
+                        alt={imgData.alt}
+                        className="impact-card__img"
+                        style={{ objectPosition: imgData.pos }}
+                        fallbackLabel={pillar.title}
+                      />
+                    </div>
+                  )}
                 </article>
               );
             })}

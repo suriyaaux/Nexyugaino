@@ -151,22 +151,8 @@ export default function OurJourneyPage({ onNavigate }) {
     return () => window.clearInterval(timer);
   }, [isCarouselPaused]);
 
-  const handlePrevStep = () => {
-    setActiveStepIdx(
-      (prev) => (prev - 1 + TIMELINE_STEPS.length) % TIMELINE_STEPS.length
-    );
-  };
-
   const handleNextStep = () => {
     setActiveStepIdx((prev) => (prev + 1) % TIMELINE_STEPS.length);
-  };
-
-  const getRelativeOffset = (idx) => {
-    const total = TIMELINE_STEPS.length;
-    let diff = idx - activeStepIdx;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    return diff;
   };
 
   const scrollToSection = (e, targetId) => {
@@ -287,9 +273,9 @@ export default function OurJourneyPage({ onNavigate }) {
           <ScrollReveal className="beginning-cards" variant="up" delay={80}>
             <div className="beginning-tile beginning-tile--photo">
               <SmartImage
-                src={ASSETS.home.aboutCards[1]}
-                alt="Teacher and student exploring inclusive Braille learning together"
-                className="beginning-tile__img"
+                src="/images/beginning_inclusive_learning.jpg"
+                alt="Participant exploring a Braille book guided by a Nexyuga team member at Vyuga"
+                className="beginning-tile__img beginning-tile__img--center"
                 fallbackLabel="Inclusive Learning"
               />
               <div className="beginning-tile__scrim" aria-hidden="true" />
@@ -298,139 +284,129 @@ export default function OurJourneyPage({ onNavigate }) {
 
             <div className="beginning-tile beginning-tile--photo">
               <SmartImage
-                src={ASSETS.home.aboutCards[0]}
-                alt="Accessible learning workshop empowering diverse learners"
-                className="beginning-tile__img beginning-tile__img--center"
+                src="/images/beginning_assistive_innovation.jpg"
+                alt="Student innovation team presenting an assistive technology prototype at Vyuga"
+                className="beginning-tile__img"
                 fallbackLabel="Assistive Innovation"
               />
               <div className="beginning-tile__scrim" aria-hidden="true" />
               <span className="beginning-tile__label">Assistive Innovation</span>
             </div>
 
-            <a
-              href="#journey-timeline"
-              className="beginning-tile beginning-tile--dark"
-              onClick={(e) => scrollToSection(e, 'journey-timeline')}
-            >
+            <div className="beginning-tile beginning-tile--dark">
               <p className="beginning-tile__statement">
                 A Need for Inclusion.
                 <br />
                 A Purpose for Innovation.
               </p>
-              <span className="beginning-tile__link">
-                <span>Learn More</span>
-                <span className="beginning-tile__arrow" aria-hidden="true">
-                  →
-                </span>
-              </span>
-            </a>
+              <ActionButton
+                label="Learn More"
+                variant="white"
+                href="#journey-timeline"
+                onClick={(e) => scrollToSection(e, 'journey-timeline')}
+              />
+            </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* Slide 2: 4-Column Timeline + Marquee + Recognised for Our Innovation Title */}
+      {/* Slide 2: Expanding Milestone Accordion + Marquee + Recognised for Our Innovation Title */}
       <section className="journey-slide journey-slide--timeline">
         <div className="timeline-band-group">
           <div className="timeline-band" id="journey-timeline" ref={timelineRef}>
-            <svg
-              className="timeline-band__curve"
-              viewBox="0 0 1080 357"
-              preserveAspectRatio="xMidYMid slice"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M-30,115 C70,45 145,-10 185,20 C235,58 175,380 235,385 C295,390 285,35 355,28 C425,22 415,380 495,385 C565,390 555,25 620,25 C685,25 690,380 785,385 C875,390 895,20 970,15 C1025,12 1065,110 1110,220"
-                stroke="rgba(0, 15, 4, 0.38)"
-                strokeWidth="94"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
+            {/* Shared SVG clipPath for the signature double-lobe notched visual frame */}
+            <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+              <defs>
+                <clipPath id="tlNotchClip" clipPathUnits="objectBoundingBox">
+                  <path d="M0.16,0 H0.84 C0.93,0 1,0.065 1,0.145 V0.355 C1,0.415 0.96,0.465 0.91,0.488 C0.89,0.496 0.89,0.504 0.91,0.512 C0.96,0.535 1,0.585 1,0.645 V0.855 C1,0.935 0.93,1 0.84,1 H0.16 C0.07,1 0,0.935 0,0.855 V0.645 C0,0.585 0.04,0.535 0.09,0.512 C0.11,0.504 0.11,0.496 0.09,0.488 C0.04,0.465 0,0.415 0,0.355 V0.145 C0,0.065 0.07,0 0.16,0 Z" />
+                </clipPath>
+              </defs>
             </svg>
+
             <div className="container timeline-band__inner">
-              <div className="tl-carousel-head">
-                <h2 className="tl-carousel-head__title">
-                  From a Spark.
-                  <br />
-                  To Lasting Impact.
-                </h2>
+              <div className="tl-acc-head">
+                <div className="tl-acc-head__left">
+                  <span className="tl-acc-head__eyebrow">Our Journey</span>
+                  <h2 className="tl-acc-head__title">
+                    From a Spark.
+                    <br />
+                    <span className="tl-acc-head__accent">To Lasting Impact.</span>
+                  </h2>
+                </div>
+
+                <ActionButton
+                  label="Explore Milestones"
+                  variant="white"
+                  href="#journey-milestones"
+                  onClick={(e) => scrollToSection(e, 'journey-milestones')}
+                />
               </div>
 
               <div
-                className="tl-carousel"
+                className="tl-acc"
                 onMouseEnter={() => setIsCarouselPaused(true)}
                 onMouseLeave={() => setIsCarouselPaused(false)}
                 onFocus={() => setIsCarouselPaused(true)}
                 onBlur={() => setIsCarouselPaused(false)}
               >
-                <div className="tl-carousel__stage">
-                  {TIMELINE_STEPS.map((step, idx) => {
-                    const offset = getRelativeOffset(idx);
-                    const positionClass =
-                      offset === 0
-                        ? 'is-center'
-                        : offset === -1
-                        ? 'is-prev'
-                        : offset === 1
-                        ? 'is-next'
-                        : 'is-hidden';
+                {TIMELINE_STEPS.map((step, idx) => {
+                  const isActive = idx === activeStepIdx;
 
-                    return (
-                      <article
-                        key={step.number}
-                        className={`tl-carousel__card ${positionClass}`}
-                        aria-hidden={offset !== 0}
-                        onClick={() => {
-                          if (offset !== 0) setActiveStepIdx(idx);
-                        }}
-                      >
-                        <div className="tl-carousel__meta">
-                          <span className="tl-carousel__num">{step.number}</span>
-                          <span className="tl-carousel__tag">{step.tag}</span>
+                  return (
+                    <article
+                      key={step.number}
+                      className={`tl-acc-card ${isActive ? 'is-active' : ''}`}
+                      onMouseEnter={() => setActiveStepIdx(idx)}
+                      onClick={() => setActiveStepIdx(idx)}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isActive}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveStepIdx(idx);
+                        }
+                      }}
+                    >
+                      <div className="tl-acc-card__body">
+                        <div className="tl-acc-card__top">
+                          <span className="tl-acc-card__num">{step.number}</span>
+                          <h3 className="tl-acc-card__title">{step.title}</h3>
+                          <p className="tl-acc-card__desc">{step.description}</p>
                         </div>
-                        <div className="tl-carousel__media" aria-hidden="true">
+
+                        <div className="tl-acc-card__foot">
+                          <span className="tl-acc-card__tag">{step.tag}</span>
+                          <button
+                            type="button"
+                            className="tl-acc-card__btn"
+                            aria-label={
+                              isActive
+                                ? `Next milestone after ${step.title}`
+                                : `Expand ${step.title}`
+                            }
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (isActive) {
+                                handleNextStep();
+                              } else {
+                                setActiveStepIdx(idx);
+                              }
+                            }}
+                          >
+                            <span aria-hidden="true">{isActive ? '→' : '↗'}</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="tl-acc-card__visual" aria-hidden="true">
+                        <div className="tl-acc-card__notch">
                           <TimelineIllustration step={step.number} />
                         </div>
-                        <h3 className="tl-carousel__title">{step.title}</h3>
-                        <p className="tl-carousel__desc">{step.description}</p>
-                      </article>
-                    );
-                  })}
-                </div>
-
-                <div className="tl-carousel__controls">
-                  <button
-                    type="button"
-                    className="tl-carousel__arrow"
-                    onClick={handlePrevStep}
-                    aria-label="Previous milestone"
-                  >
-                    ←
-                  </button>
-                  <div className="tl-carousel__dots" role="tablist" aria-label="Journey stages">
-                    {TIMELINE_STEPS.map((step, idx) => (
-                      <button
-                        key={`dot-${step.number}`}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === activeStepIdx}
-                        aria-label={`Show ${step.title}`}
-                        className={`tl-carousel__dot ${
-                          idx === activeStepIdx ? 'tl-carousel__dot--active' : ''
-                        }`}
-                        onClick={() => setActiveStepIdx(idx)}
-                      />
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    className="tl-carousel__arrow"
-                    onClick={handleNextStep}
-                    aria-label="Next milestone"
-                  >
-                    →
-                  </button>
-                </div>
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
           </div>
