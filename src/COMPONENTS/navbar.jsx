@@ -29,30 +29,40 @@ const NAV_ITEMS = [
   { id: 'careers', label: 'Careers', target: 'careers' },
 ];
 
+const HERO_NAV_CONFIG = {
+  home: { selector: '.home-hero', fallbackY: 700 },
+  events: { selector: '.events-hero', fallbackY: 560 },
+  'our-journey': { selector: '.journey-hero', fallbackY: 640 },
+};
+
 export default function Navbar({ activePage, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const heroNav = HERO_NAV_CONFIG[activePage];
+
   useEffect(() => {
-    if (activePage !== 'home') {
+    if (!heroNav) {
       setScrolled(false);
       return;
     }
 
     const onScroll = () => {
-      const hero = document.querySelector('.home-hero');
+      const hero = document.querySelector(heroNav.selector);
       const next = hero
         ? hero.getBoundingClientRect().bottom <= 96
-        : window.scrollY > 700;
+        : window.scrollY > heroNav.fallbackY;
       setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [activePage]);
+  }, [activePage, heroNav]);
 
-  const isHomeTop = activePage === 'home' && !scrolled;
+  const isHeroTop = Boolean(heroNav) && !scrolled;
+  const isLightHero = isHeroTop && activePage === 'events';
+  const isDarkHero = isHeroTop && !isLightHero;
 
   const ctaLabel =
     activePage === 'events' || activePage === 'careers'
@@ -69,8 +79,8 @@ export default function Navbar({ activePage, onNavigate }) {
     <header className="navbar-wrap">
       <nav
         className={`navbar ${activePage === 'careers' ? 'navbar--dark' : ''} ${
-          isHomeTop ? 'navbar--home-top' : ''
-        }`}
+          isHeroTop ? 'navbar--home-top' : ''
+        } ${isLightHero ? 'navbar--events-top' : ''}`}
         aria-label="Main navigation"
       >
         <a
@@ -89,7 +99,7 @@ export default function Navbar({ activePage, onNavigate }) {
                 className="navbar__logo-img"
                 onError={() => setLogoError(true)}
               />
-              {isHomeTop && (
+              {isDarkHero && (
                 <img
                   src={ASSETS.brand.nexyugaLogo}
                   alt=""

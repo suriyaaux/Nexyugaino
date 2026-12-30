@@ -395,8 +395,103 @@ export default function HomePage({ onNavigate }) {
           }
         );
 
-        // D. MISSION & VISION — Keep exact previous alignment (desktop > 900px)
-        // Moved into dedicated (min-width: 901px) matchMedia below to match CSS @media (max-width: 900px)
+        // D. MISSION & VISION — Editorial Dark-Green Storytelling Choreography
+        const mvTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.home-mv',
+            start: 'top 76%',
+            toggleActions: 'play none none reverse',
+          },
+          defaults: { ease: 'power3.out' },
+        });
+        mvTl
+          .fromTo(
+            '.mv-eyebrow',
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65 }
+          )
+          .fromTo(
+            '.mv-title-line-inner',
+            { yPercent: 108, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.85, stagger: 0.12 },
+            0.08
+          )
+          .fromTo(
+            '.mv-lead',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.72, ease: 'power2.out' },
+            0.26
+          )
+          .fromTo(
+            '.mv-photo-frame',
+            {
+              clipPath: 'inset(10% 0% 10% 0% round 28px)',
+              opacity: 0.85,
+            },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
+              opacity: 1,
+              duration: 1.1,
+            },
+            0.12
+          )
+          .fromTo(
+            '.mv-photo',
+            { scale: 1.09 },
+            { scale: 1.05, duration: 1.2, ease: 'power2.out' },
+            0.12
+          )
+          .fromTo(
+            '.mv-photo-caption',
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6 },
+            0.62
+          )
+          .fromTo(
+            '.mv-rule',
+            { scaleX: 0, transformOrigin: 'left center' },
+            { scaleX: 1, duration: 0.85, stagger: 0.18, ease: 'power2.out' },
+            0.32
+          )
+          .fromTo(
+            '.mv-block--mission',
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78 },
+            0.36
+          )
+          .fromTo(
+            '.mv-block--vision',
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.78 },
+            0.54
+          )
+          .fromTo(
+            '.mv-block__bar',
+            { scaleY: 0, transformOrigin: 'top center' },
+            { scaleY: 1, duration: 0.75, stagger: 0.18 },
+            0.42
+          )
+          .fromTo(
+            '.home-mv__cta-wrap',
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65 },
+            0.72
+          );
+
+        gsap.fromTo(
+          '.mv-photo',
+          { yPercent: -3 },
+          {
+            yPercent: 3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '.home-mv',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 1.2,
+            },
+          }
+        );
 
         // E. SUPPORTERS / PARTNERS — Heading + Staggered Logo Reveal
         const supTl = gsap.timeline({
@@ -421,66 +516,26 @@ export default function HomePage({ onNavigate }) {
           );
       });
 
-      // D. MISSION & VISION — Match CSS breakpoint (900px) & exact previous alignment
-      mm.add('(min-width: 901px)', () => {
-        gsap.from('.home-mv__starburst', {
-          scale: 0.88,
-          opacity: 0,
-          duration: 0.95,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-mv__stage',
-            start: 'top 82%',
-            once: true,
-          },
-        });
-        gsap.from('.home-mv__note--left', {
-          x: -44,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-mv__stage',
-            start: 'top 78%',
-            once: true,
-          },
-        });
-        gsap.from('.home-mv__note--right', {
-          x: 44,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-mv__stage',
-            start: 'top 78%',
-            once: true,
-          },
-        });
-      });
-
-      mm.add('(max-width: 900px)', () => {
-        gsap.from('.home-mv__note--left, .home-mv__note--right', {
-          y: 16,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: '.home-mv__stage',
-            start: 'top 86%',
-            once: true,
-          },
-        });
-      });
-
       // -------------------------------------------------------------------
       // 3. MOBILE (< 768px) — Smooth Shorter-Distance Entrances, No Scrub
       // -------------------------------------------------------------------
       mm.add('(max-width: 767px)', () => {
+        gsap.fromTo(
+          '.mv-eyebrow, .mv-title-line-inner, .mv-lead, .mv-photo-frame, .mv-block, .home-mv__cta-wrap',
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.65,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.home-mv',
+              start: 'top 86%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
         gsap.fromTo(
           '.home-about__tagline, .home-about__statement, .home-about__statement-desc, .home-about__learn-btn',
           { y: 16, opacity: 0 },
@@ -622,7 +677,7 @@ export default function HomePage({ onNavigate }) {
         <Marquee />
       </div>
 
-      {/* 3. About Nexyuga Innovations (Centered Header + 3 Alternating Cards) */}
+      {/* 2. About Nexyuga Innovations (Centered Header + 3 Alternating Cards) */}
       <section className="section home-about-section">
         <div className="container home-about">
           <div className="home-about__header">
@@ -675,7 +730,7 @@ export default function HomePage({ onNavigate }) {
               </div>
             </article>
 
-            {/* Card 2: Featured Center Lime Card — Photo Top, Text Bottom */}
+            {/* Card 2: Featured Center Green Card — Photo Top, Text Bottom */}
             <article className="home-about-card home-about-card--accent">
               <div className="home-about-card__media">
                 <SmartImage
@@ -752,7 +807,91 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 5. What We Do — Editorial Ecosystem Product Showcase */}
+      {/* 3. Our Mission & Vision — Editorial Purpose Storytelling */}
+      <section className="home-mv" id="our-mission-vision">
+        <div className="home-mv__glow" aria-hidden="true" />
+        <div className="container home-mv__inner">
+          <div className="home-mv__grid">
+            {/* Left: Large Authentic Portrait */}
+            <div className="mv-visual-col">
+              <div className="mv-photo-frame">
+                <SmartImage
+                  src="/images/home_mission_portrait.jpg"
+                  alt="Joyful young man smiling warmly in a wheelchair against a turquoise wooden door"
+                  fallbackLabel="Nexyuga Purpose"
+                  className="mv-photo"
+                />
+                <div className="mv-photo-scrim" aria-hidden="true" />
+                <div className="mv-photo-caption">
+                  <span className="mv-photo-dot" aria-hidden="true" />
+                  <span>People First · Every Ability</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Editorial Storytelling & Balanced Mission/Vision Blocks */}
+            <div className="mv-content-col">
+              <div className="mv-head">
+                <span className="mv-eyebrow">
+                  <span className="mv-eyebrow__line" aria-hidden="true" />
+                  Our Purpose
+                </span>
+                <h2 className="mv-title">
+                  <span className="mv-title-line">
+                    <span className="mv-title-line-inner">
+                      Our Mission &amp; Vision
+                    </span>
+                  </span>
+                </h2>
+                <p className="mv-lead">
+                  Empowering every ability{' '}
+                  <span className="mv-lead__accent">with purpose</span> and
+                  meaningful innovation.
+                </p>
+              </div>
+
+              <div className="mv-rule" aria-hidden="true" />
+
+              <article className="mv-block mv-block--mission">
+                <span className="mv-block__bar" aria-hidden="true" />
+                <div className="mv-block__head">
+                  <span className="mv-block__num">01</span>
+                  <h3 className="mv-block__label">Our Mission</h3>
+                </div>
+                <p className="mv-block__text">
+                  Better opportunities begin with better solutions. We design
+                  human-centred, affordable assistive products for daily
+                  independence.
+                </p>
+              </article>
+
+              <div className="mv-rule" aria-hidden="true" />
+
+              <article className="mv-block mv-block--vision">
+                <span className="mv-block__bar mv-block__bar--soft" aria-hidden="true" />
+                <div className="mv-block__head">
+                  <span className="mv-block__num">02</span>
+                  <h3 className="mv-block__label">Our Vision</h3>
+                </div>
+                <p className="mv-block__text">
+                  We envision an inclusive society where accessible technology
+                  empowers every ability without limitations.
+                </p>
+              </article>
+
+              <div className="home-mv__cta-wrap">
+                <ActionButton
+                  label="Join the Mission, Partner With Us"
+                  variant="white"
+                  onClick={() => onNavigate('careers')}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. What We Do — Editorial Ecosystem Product Showcase */}
       <section className="section home-what-we-do-wrap">
         <div className="container home-wwd">
           <div className="home-wwd__header">
@@ -896,139 +1035,7 @@ export default function HomePage({ onNavigate }) {
         </div>
       </section>
 
-      {/* 7. Unified Our Mission & Vision */}
-      <section className="home-mv">
-        <div className="container home-mv__inner">
-          <ScrollReveal className="home-mv__head" variant="up">
-            <p className="home-mv__eyebrow">
-              Empowering every ability{' '}
-              <span className="home-mv__underline">with purpose</span> and innovation.
-            </p>
-            <h2 className="home-mv__title">Our Mission &amp; Vision</h2>
-          </ScrollReveal>
-
-          <ScrollReveal className="home-mv__stage" variant="scale" delay={80}>
-            {/* Ribbon + End-Anchored Mission & Vision Cards */}
-            <div className="home-mv__ribbon-wrap">
-              <svg
-                className="home-mv__ribbon"
-                viewBox="0 0 1200 320"
-                fill="none"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-              >
-                <defs>
-                  <path
-                    id="mvRibbonCurve"
-                    d="M120,255 C235,305 315,175 445,188 C550,198 585,152 655,126 C755,88 835,148 935,96 C995,65 1038,52 1080,65"
-                  />
-                </defs>
-                <path
-                  className="home-mv__ribbon-path"
-                  d="M120,255 C235,305 315,175 445,188 C550,198 585,152 655,126 C755,88 835,148 935,96 C995,65 1038,52 1080,65"
-                  stroke="#9FE870"
-                  strokeWidth="56"
-                  strokeLinecap="butt"
-                />
-                <text className="home-mv__ribbon-text" dy="7">
-                  <textPath href="#mvRibbonCurve" startOffset="50%" textAnchor="middle">
-                    Let&apos;s Make Change Together. &nbsp;•&nbsp; Inclusive Innovation For Every Ability. &nbsp;•&nbsp; Let&apos;s Make Change Together.
-                    <animate
-                      attributeName="startOffset"
-                      values="42%;58%;42%"
-                      dur="16s"
-                      repeatCount="indefinite"
-                      calcMode="spline"
-                      keySplines="0.45 0 0.55 1; 0.45 0 0.55 1"
-                    />
-                  </textPath>
-                </text>
-              </svg>
-
-              {/* Left White Vision Card — anchored at left end of ribbon */}
-              <div className="home-mv__note home-mv__note--left">
-                <span className="home-mv__note-icon" aria-hidden="true">
-                  <StarburstBadge size={24} />
-                </span>
-                <span className="home-mv__note-label">Our Vision</span>
-                <p className="home-mv__note-text">
-                  We envision an inclusive society where accessible technology
-                  empowers every ability without limitations.
-                </p>
-              </div>
-
-              {/* Right White Mission Card — anchored at right end of ribbon */}
-              <div className="home-mv__note home-mv__note--right">
-                <span className="home-mv__note-icon" aria-hidden="true">
-                  <StarburstBadge size={24} />
-                </span>
-                <span className="home-mv__note-label">Our Mission</span>
-                <p className="home-mv__note-text">
-                  Better opportunities begin with better solutions — we design
-                  human-centred, affordable assistive products for daily independence.
-                </p>
-              </div>
-            </div>
-
-            {/* Center 6-Arm Starburst Photo Mask */}
-            <div className="home-mv__starburst">
-              <svg
-                viewBox="0 0 280 280"
-                className="home-mv__starburst-svg"
-                role="img"
-                aria-label="Inclusive education at Nexyuga"
-              >
-                <defs>
-                  <clipPath id="mvStarburstClip">
-                    <rect x="108" y="8" width="64" height="264" rx="6" />
-                    <rect
-                      x="108"
-                      y="8"
-                      width="64"
-                      height="264"
-                      rx="6"
-                      transform="rotate(60 140 140)"
-                    />
-                    <rect
-                      x="108"
-                      y="8"
-                      width="64"
-                      height="264"
-                      rx="6"
-                      transform="rotate(120 140 140)"
-                    />
-                  </clipPath>
-                </defs>
-                <rect
-                  width="280"
-                  height="280"
-                  fill="#173826"
-                  clipPath="url(#mvStarburstClip)"
-                />
-                <image
-                  href={ASSETS.journey.heroStory}
-                  x="0"
-                  y="0"
-                  width="280"
-                  height="280"
-                  preserveAspectRatio="xMidYMid slice"
-                  clipPath="url(#mvStarburstClip)"
-                />
-              </svg>
-            </div>
-          </ScrollReveal>
-
-          <div className="home-mv__cta-wrap">
-            <ActionButton
-              label="Join the Mission, Partner With Us"
-              variant="white"
-              onClick={() => onNavigate('careers')}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 8. Our Supporters / Ecosystem */}
+      {/* 5. Our Supporters / Ecosystem */}
       <section className="home-supporters">
         <div className="container home-supporters__header">
           <PillBadge label="Our Ecosystem" icon={<LightningBadgeIcon />} />

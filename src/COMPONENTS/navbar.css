@@ -91,6 +91,33 @@
   background: rgba(255, 255, 255, 0.14);
 }
 
+/* Events hero has a light white top overlay — keep logo dark & pop white pills */
+.navbar--events-top .navbar__logo {
+  color: var(--green-primary);
+}
+
+.navbar--events-top .navbar__logo-img {
+  filter: none;
+}
+
+.navbar--events-top .navbar__logo-mark {
+  background: var(--green-primary);
+  color: #ffffff;
+}
+
+.navbar--events-top .navbar__cta {
+  background: #ffffff;
+  color: var(--green-primary);
+  border-color: rgba(46, 94, 59, 0.14);
+  box-shadow: var(--shadow-nav);
+}
+
+.navbar--events-top .navbar__cta:hover {
+  background: var(--green-primary);
+  color: #ffffff;
+  border-color: var(--green-primary);
+}
+
 .navbar--scrolled {
   width: 100%;
   max-width: var(--container-max);
