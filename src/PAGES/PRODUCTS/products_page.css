@@ -491,16 +491,67 @@
   height: 23.72%;
   background: #000000;
   color: #ffffff;
+  border: 2px solid transparent;
   border-radius: clamp(8px, 1.8vw, 14px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(3px, 0.8vw, 6px);
-  padding-inline: 6px;
-  font-size: clamp(8px, 1.8vw, 14px);
+  gap: clamp(4px, 0.9vw, 8px);
+  padding-inline: 8px;
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 1.8vw, 14px);
   font-weight: 500;
   white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.braille-audio-pill:hover {
+  background: #173a25;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.braille-audio-pill:active {
+  transform: scale(0.98);
+}
+
+.braille-audio-pill:focus-visible {
+  outline: 3px solid #9fe870;
+  outline-offset: 3px;
+}
+
+.braille-audio-pill--playing {
+  background: #173a25;
+  border-color: #9fe870;
+  box-shadow: 0 0 0 6px rgba(159, 232, 112, 0.28), 0 14px 28px rgba(0, 0, 0, 0.26);
+}
+
+.braille-audio-pill--playing .braille-wave-1 {
+  animation: brailleWavePulse 0.9s ease-in-out infinite;
+}
+
+.braille-audio-pill--playing .braille-wave-2 {
+  animation: brailleWavePulse 0.9s ease-in-out 0.22s infinite;
+}
+
+@keyframes brailleWavePulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .braille-audio-pill--playing .braille-wave-1,
+  .braille-audio-pill--playing .braille-wave-2 {
+    animation: none;
+  }
 }
 
 /* Adaptive Learning Showcase */
