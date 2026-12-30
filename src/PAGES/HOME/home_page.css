@@ -221,10 +221,8 @@
 }
 
 .home-hero__img {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
+  flex: 0 0 auto;
   height: 185%;
   width: auto;
   max-width: 100%;

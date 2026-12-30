@@ -132,7 +132,7 @@ export default function HomePage({ onNavigate }) {
         )
         .fromTo(
           '.home-hero__img',
-          { scale: 1.08, opacity: 0, y: 24 },
+          { scale: 1.08, opacity: 0, y: 24, transformOrigin: 'center bottom' },
           { scale: 1, opacity: 1, y: 0, duration: 1.1, ease: 'power2.out' },
           0.32
         )
