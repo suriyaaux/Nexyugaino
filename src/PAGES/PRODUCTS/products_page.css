@@ -1025,7 +1025,19 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  animation: vtCardIn 0.42s var(--ease-out-expo);
   transition: transform 0.25s var(--ease-out-expo), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@keyframes vtCardIn {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .vt-card:hover {
@@ -1179,6 +1191,21 @@
   object-position: center top;
 }
 
+.vt-anim-portrait {
+  animation: vtPortraitIn 0.5s var(--ease-out-expo);
+}
+
+@keyframes vtPortraitIn {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .vt-feature__counter {
   padding: 5px 11px;
   border-radius: var(--radius-pill);
@@ -1318,12 +1345,51 @@
   overflow: hidden;
 }
 
-.vt-controls__fill {
-  display: block;
-  height: 100%;
+.vt-controls__fill-done {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   border-radius: inherit;
   background: #173a25;
-  transition: width 0.4s var(--ease-out-expo);
+  transition: width 0.45s var(--ease-out-expo);
+}
+
+.vt-controls__fill-active {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--green-primary);
+  transform-origin: left center;
+  animation-name: vtSegmentProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.vt-controls__fill-active.is-paused {
+  animation-play-state: paused;
+}
+
+@keyframes vtSegmentProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vt-controls__fill-active {
+    animation: none;
+    transform: scaleX(1);
+  }
+
+  .vt-anim-portrait,
+  .vt-feature__body {
+    animation: none;
+  }
 }
 
 @media (max-width: 1023px) {
