@@ -428,19 +428,21 @@ export default function EventsPage({ onNavigate }) {
       <section className="events-section events-slide events-slide--voices">
         <div className="container voices-grid">
           <div className="voices-grid__content">
-            <PillBadge
-              label="Voices of Experience"
-              icon={<PeopleGroupIcon size={16} color="#2F3715" />}
-            />
-            <h2 className="voices-grid__title">
-              Not Just Introduced.
-              <br />
-              Experienced. Explored. Reviewed.
-            </h2>
-            <p className="voices-grid__desc">
-              Vithara reached specially-abled learners, helping Nexyuga shape
-              more inclusive learning through real experiences and feedback.
-            </p>
+            <div className="voices-grid__intro">
+              <PillBadge
+                label="Voices of Experience"
+                icon={<PeopleGroupIcon size={16} color="#2F3715" />}
+              />
+              <h2 className="voices-grid__title">
+                Not Just Introduced.
+                <br />
+                Experienced. Explored. Reviewed.
+              </h2>
+              <p className="voices-grid__desc">
+                Vithara reached specially-abled learners, helping Nexyuga shape
+                more inclusive learning through real experiences and feedback.
+              </p>
+            </div>
 
             <div
               className="testimonial-carousel"

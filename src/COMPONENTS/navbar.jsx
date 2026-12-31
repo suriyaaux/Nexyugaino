@@ -33,6 +33,7 @@ const HERO_NAV_CONFIG = {
   home: { selector: '.home-hero', fallbackY: 700 },
   events: { selector: '.events-hero', fallbackY: 560 },
   'our-journey': { selector: '.journey-hero', fallbackY: 640 },
+  careers: { selector: '.careers-hero', fallbackY: 640 },
 };
 
 export default function Navbar({ activePage, onNavigate }) {

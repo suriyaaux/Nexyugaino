@@ -230,54 +230,53 @@ export default function ProductTwoPage() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      // 1. Asymmetric Hero Entrance
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      heroTl
-        .fromTo(
-          '.kx-hero__eyebrow',
-          { y: 14, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55 }
-        )
-        .fromTo(
-          '.kx-hero__line-inner',
-          { yPercent: 108, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: 0.82, stagger: 0.1 },
-          0.08
-        )
-        .fromTo(
-          '.kx-hero__desc, .kx-hero__actions',
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.65, stagger: 0.1 },
-          0.26
-        )
-        .fromTo(
-          '.kx-hero__photo-card',
-          { clipPath: 'inset(12% 0% 0% 0% round 28px)', opacity: 0, scale: 1.05 },
-          {
-            clipPath: 'inset(0% 0% 0% 0% round 28px)',
-            opacity: 1,
-            scale: 1,
-            duration: 1.0,
-            stagger: 0.14,
-            ease: 'power2.out',
-          },
-          0.18
-        )
-        .fromTo(
-          '.kx-hero__phone',
-          { y: 40, opacity: 0, scale: 0.94 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.95 },
-          0.34
-        )
-        .fromTo(
-          '.kx-float-chip',
-          { y: 14, opacity: 0, scale: 0.9 },
-          { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.1 },
-          0.58
-        );
-
-      // 2. Desktop Parallax & Staggered Reveals
+      // 1. Desktop Hero Entrance & Scroll Choreography
       mm.add('(min-width: 768px)', () => {
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .fromTo(
+            '.kx-hero__eyebrow',
+            { y: 14, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55 }
+          )
+          .fromTo(
+            '.kx-hero__line-inner',
+            { yPercent: 108, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.82, stagger: 0.1 },
+            0.08
+          )
+          .fromTo(
+            '.kx-hero__desc, .kx-hero__actions',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.65, stagger: 0.1 },
+            0.26
+          )
+          .fromTo(
+            '.kx-hero__photo-card',
+            { clipPath: 'inset(12% 0% 0% 0% round 28px)', opacity: 0, scale: 1.05 },
+            {
+              clipPath: 'inset(0% 0% 0% 0% round 28px)',
+              opacity: 1,
+              scale: 1,
+              duration: 1.0,
+              stagger: 0.14,
+              ease: 'power2.out',
+            },
+            0.18
+          )
+          .fromTo(
+            '.kx-hero__phone',
+            { y: 40, opacity: 0, scale: 0.94 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.95 },
+            0.34
+          )
+          .fromTo(
+            '.kx-float-chip',
+            { y: 14, opacity: 0, scale: 0.9 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.6, stagger: 0.1 },
+            0.58
+          );
+
         gsap.to('.kx-hero__phone', {
           y: -26,
           ease: 'none',
@@ -451,8 +450,46 @@ export default function ProductTwoPage() {
         );
       });
 
-      // 3. Mobile lightweight reveals
+      // 3. Mobile lightweight Hero entrance & section reveals
       mm.add('(max-width: 767px)', () => {
+        const mobileHeroTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+        mobileHeroTl
+          .fromTo(
+            '.kx-hero__eyebrow',
+            { y: 10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.45 }
+          )
+          .fromTo(
+            '.kx-hero__line-inner',
+            { yPercent: 100, opacity: 0 },
+            { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.07 },
+            0.06
+          )
+          .fromTo(
+            '.kx-hero__desc, .kx-hero__actions',
+            { y: 12, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 },
+            0.2
+          )
+          .fromTo(
+            '.kx-hero__photo-card',
+            { opacity: 0, scale: 0.97 },
+            { opacity: 1, scale: 1, duration: 0.65, stagger: 0.1 },
+            0.16
+          )
+          .fromTo(
+            '.kx-hero__phone',
+            { y: 20, opacity: 0, scale: 0.96 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.68 },
+            0.26
+          )
+          .fromTo(
+            '.kx-float-chip',
+            { opacity: 0, scale: 0.92 },
+            { opacity: 1, scale: 1, duration: 0.45, stagger: 0.08 },
+            0.42
+          );
+
         [
           { trigger: '#kk-community', targets: '.kx-story-tile' },
           { trigger: '#kk-discover', targets: '.kx-cat-card' },

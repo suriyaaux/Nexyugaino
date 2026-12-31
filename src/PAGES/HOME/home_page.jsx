@@ -450,7 +450,7 @@ export default function HomePage({ onNavigate }) {
           }
         );
         gsap.fromTo(
-          '.home-about__tagline, .home-about__statement, .home-about__statement-desc, .home-about__learn-btn',
+          '.home-about__header > *',
           { y: 16, opacity: 0 },
           {
             y: 0,
@@ -467,7 +467,7 @@ export default function HomePage({ onNavigate }) {
         );
 
         gsap.fromTo(
-          '.home-about__bento > *',
+          '.home-about__cards > *',
           { y: 20, opacity: 0 },
           {
             y: 0,
@@ -476,7 +476,7 @@ export default function HomePage({ onNavigate }) {
             stagger: 0.1,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: '.home-about__bento',
+              trigger: '.home-about__cards',
               start: 'top 88%',
               toggleActions: 'play none none reverse',
             },

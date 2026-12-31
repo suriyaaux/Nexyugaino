@@ -92,10 +92,12 @@ function DeptIcon({ id }) {
   }
 }
 
+const DEPT_ORDER = ['design', 'development', 'project-management', 'operations', 'hardware'];
+
 export default function CareersPage() {
   const [search, setSearch] = useState('');
   const [selectedDept, setSelectedDept] = useState('all');
-  const [openDept, setOpenDept] = useState('development');
+  const [openDept, setOpenDept] = useState('');
   const [formPulse, setFormPulse] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -122,28 +124,38 @@ export default function CareersPage() {
     []
   );
 
+  const orderedDepartments = useMemo(
+    () =>
+      [...CAREERS_DEPARTMENTS].sort(
+        (a, b) => DEPT_ORDER.indexOf(a.id) - DEPT_ORDER.indexOf(b.id)
+      ),
+    []
+  );
+
   const filteredDepartments = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return CAREERS_DEPARTMENTS.map((dept) => {
-      if (selectedDept !== 'all' && dept.id !== selectedDept) return null;
-      if (!query) return dept;
-      const matchesDeptName = dept.name.toLowerCase().includes(query);
-      const matchingRoles = dept.roles.filter(
-        (role) =>
-          role.title.toLowerCase().includes(query) ||
-          role.summary.toLowerCase().includes(query) ||
-          role.location.toLowerCase().includes(query) ||
-          role.skills.some((s) => s.toLowerCase().includes(query))
-      );
-      if (matchesDeptName) return dept;
-      if (matchingRoles.length === 0) return null;
-      return {
-        ...dept,
-        roles: matchingRoles,
-        roleLabel: `${matchingRoles.length} ${matchingRoles.length === 1 ? 'Role' : 'Roles'}`,
-      };
-    }).filter(Boolean);
-  }, [search, selectedDept]);
+    return orderedDepartments
+      .map((dept) => {
+        if (selectedDept !== 'all' && dept.id !== selectedDept) return null;
+        if (!query) return dept;
+        const matchesDeptName = dept.name.toLowerCase().includes(query);
+        const matchingRoles = dept.roles.filter(
+          (role) =>
+            role.title.toLowerCase().includes(query) ||
+            role.summary.toLowerCase().includes(query) ||
+            role.location.toLowerCase().includes(query) ||
+            role.skills.some((s) => s.toLowerCase().includes(query))
+        );
+        if (matchesDeptName) return dept;
+        if (matchingRoles.length === 0) return null;
+        return {
+          ...dept,
+          roles: matchingRoles,
+          roleLabel: `${matchingRoles.length} ${matchingRoles.length === 1 ? 'Role' : 'Roles'}`,
+        };
+      })
+      .filter(Boolean);
+  }, [orderedDepartments, search, selectedDept]);
 
   const visibleRoleCount = useMemo(
     () => filteredDepartments.reduce((sum, dept) => sum + dept.roles.length, 0),
@@ -390,27 +402,24 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 4. Open Positions — Search + Department Pills + Expandable Role Cards */}
-      <section className="careers-section" id="open-positions">
-        <div className="container positions-wrap">
-          <ScrollReveal className="positions-header" variant="up">
-            <h2 className="positions-header__title">
+      {/* 4. Open Positions — Reference Design: Find Your Place at Nexyuga. */}
+      <section className="careers-section careers-ref-positions" id="open-positions">
+        <div className="container careers-ref-wrap">
+          <ScrollReveal className="careers-ref-header" variant="up">
+            <h2 className="careers-ref-header__title">
               Find Your Place at Nexyuga.
             </h2>
-            <p className="positions-header__sub">
-              Showing <strong>{visibleRoleCount}</strong>{' '}
-              {visibleRoleCount === 1 ? 'open role' : 'open roles'} across{' '}
-              <strong>{filteredDepartments.length}</strong>{' '}
-              {filteredDepartments.length === 1 ? 'department' : 'departments'}.
+            <p className="careers-ref-header__sub">
+              Discover opportunities to contribute your talents and grow with our mission.
             </p>
           </ScrollReveal>
 
-          <div className="positions-toolbar">
-            <div className="positions-search-wrap">
+          <div className="careers-ref-controls">
+            <div className="careers-ref-search-wrap">
               <svg
-                className="positions-search-icon"
-                width="18"
-                height="18"
+                className="careers-ref-search-icon"
+                width="17"
+                height="17"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
@@ -420,9 +429,9 @@ export default function CareersPage() {
               </svg>
               <input
                 type="search"
-                className="positions-search"
-                placeholder="Search by role, skill, or location..."
-                aria-label="Search open positions"
+                className="careers-ref-search"
+                placeholder="Search Positions"
+                aria-label="Search Positions"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -438,47 +447,34 @@ export default function CareersPage() {
               )}
             </div>
 
-            <div className="positions-pills" role="tablist" aria-label="Filter by department">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedDept === 'all'}
-                className={`dept-pill ${selectedDept === 'all' ? 'is-active' : ''}`}
-                onClick={() => setSelectedDept('all')}
+            <div className="careers-ref-select-wrap">
+              <select
+                className="careers-ref-select"
+                aria-label="Filter by department"
+                value={selectedDept}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSelectedDept(val);
+                  if (val !== 'all') setOpenDept(val);
+                }}
               >
-                All ({CAREERS_TOTAL_ROLES})
-              </button>
-              {CAREERS_DEPARTMENTS.map((dept) => (
-                <button
-                  key={dept.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedDept === dept.id}
-                  className={`dept-pill ${selectedDept === dept.id ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setSelectedDept(dept.id);
-                    setOpenDept(dept.id);
-                  }}
-                >
-                  {dept.name} ({dept.roles.length})
-                </button>
-              ))}
+                <option value="all">Departments</option>
+                {orderedDepartments.map((dept) => (
+                  <option key={dept.id} value={dept.id}>
+                    {dept.name} ({dept.roles.length})
+                  </option>
+                ))}
+              </select>
+              <span className="careers-ref-select-caret" aria-hidden="true">▾</span>
             </div>
           </div>
 
-          <div className="positions-list">
+          <div className="careers-ref-list">
             {filteredDepartments.length === 0 ? (
               <div className="positions-empty">
-                <span className="positions-empty__icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                    <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="1.8" />
-                    <path d="M20 20l-3.8-3.8M8.5 11h5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                </span>
                 <h3 className="positions-empty__title">No matching roles found</h3>
                 <p className="positions-empty__desc">
-                  Try clearing your search or send a general application—we&apos;re
-                  always glad to meet passionate builders.
+                  Try clearing your search or send a message below.
                 </p>
                 <div className="positions-empty__actions">
                   <button
@@ -506,41 +502,27 @@ export default function CareersPage() {
                 return (
                   <div
                     key={dept.id}
-                    className={`dept-accordion ${isOpen ? 'dept-accordion--open' : ''}`}
+                    className={`careers-ref-item ${isOpen ? 'is-open' : ''}`}
                   >
                     <button
                       type="button"
-                      className="dept-accordion__trigger"
+                      className="careers-ref-trigger"
                       aria-expanded={isOpen}
                       onClick={() => setOpenDept(openDept === dept.id ? '' : dept.id)}
                     >
-                      <div className="dept-accordion__left">
-                        <span className="dept-accordion__icon">
-                          <DeptIcon id={dept.id} />
+                      <span className="careers-ref-trigger__title">
+                        {dept.name}{' '}
+                        <span className="careers-ref-trigger__count">
+                          ( {dept.roleLabel} )
                         </span>
-                        <div className="dept-accordion__meta">
-                          <span className="dept-accordion__name">{dept.name}</span>
-                          <span className="dept-accordion__summary">{dept.summary}</span>
-                        </div>
-                      </div>
-                      <div className="dept-accordion__right">
-                        <span className="dept-accordion__badge">{dept.roleLabel}</span>
-                        <span className="dept-accordion__chevron" aria-hidden="true">
-                          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                            <path
-                              d="M4 6l4 4 4-4"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                      </div>
+                      </span>
+                      <span className="careers-ref-trigger__caret" aria-hidden="true">
+                        ▾
+                      </span>
                     </button>
 
                     {isOpen && (
-                      <div className="dept-accordion__panel">
+                      <div className="careers-ref-panel">
                         {dept.roles.map((role) => (
                           <article className="role-card" key={role.id}>
                             <div className="role-card__main">
@@ -584,74 +566,33 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* 5. Application & Contact — Real Trust Visual Card + Working Form */}
-      <section className="careers-section careers-section--apply" id="careers-apply">
-        <ScrollReveal className="container careers-contact-grid" variant="up">
-          {/* Left Trust Column (replaces empty black placeholder boxes) */}
-          <aside className="careers-trust-card">
-            <div className="careers-trust-card__media">
+      {/* 5. Contact & Idea Form — Reference 2-Column Stacked Visuals + Clean Form */}
+      <section className="careers-section careers-ref-contact" id="careers-apply">
+        <ScrollReveal className="container careers-ref-contact-grid" variant="up">
+          {/* Left Column: Stacked Rounded Image Frames matching reference layout */}
+          <aside className="careers-ref-visuals" aria-label="Nexyuga community highlights">
+            <div className="careers-ref-visual careers-ref-visual--tall">
               <SmartImage
                 src="/images/impact_inclusion.jpg"
-                alt="Diverse performers celebrating inclusion together at Vyuga Ability Carnival"
-                className="careers-trust-card__img"
+                alt="Community celebration at Vyuga Ability Carnival"
+                className="careers-ref-visual__img"
                 fallbackLabel="Vyuga Community"
               />
-              <div className="careers-trust-card__scrim" aria-hidden="true" />
-              <span className="careers-trust-card__tag">Vyuga Community</span>
             </div>
-
-            <div className="careers-trust-card__body">
-              <h3 className="careers-trust-card__title">
-                Build with a team people trust.
-              </h3>
-              <p className="careers-trust-card__desc">
-                We review every application personally and usually reply within
-                3 business days.
-              </p>
-
-              <div className="careers-trust-card__contacts">
-                <a href="mailto:info@nexyuga.in" className="careers-contact-link">
-                  <span className="careers-contact-link__icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" strokeWidth="1.8" />
-                      <path d="M4 7l8 6 8-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <span>info@nexyuga.in</span>
-                </a>
-
-                <a href="tel:+917094094815" className="careers-contact-link">
-                  <span className="careers-contact-link__icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  <span>+91 70940 94815</span>
-                </a>
-
-                <div className="careers-contact-link">
-                  <span className="careers-contact-link__icon" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path d="M12 21s7-6 7-11.2a7 7 0 1 0-14 0C5 15 12 21 12 21Z" stroke="currentColor" strokeWidth="1.8" />
-                      <circle cx="12" cy="9.5" r="2.2" stroke="currentColor" strokeWidth="1.8" />
-                    </svg>
-                  </span>
-                  <span>KSR, Kalvi Nagar, Tiruchengode</span>
-                </div>
-              </div>
+            <div className="careers-ref-visual careers-ref-visual--short">
+              <SmartImage
+                src="/images/our_story_photo.jpg"
+                alt="Smiling students walking together outdoors"
+                className="careers-ref-visual__img"
+                fallbackLabel="Inclusive Impact"
+              />
             </div>
           </aside>
 
-          {/* Right Functional Application Form Card */}
+          {/* Right Column: Clean Minimal Form matching reference wordings */}
           <div
             ref={formCardRef}
-            className={`careers-form-card ${formPulse ? 'is-highlighted' : ''}`}
+            className={`careers-ref-form-wrap ${formPulse ? 'is-highlighted' : ''}`}
           >
             {submittedData ? (
               <div className="careers-success" role="status">
@@ -667,120 +608,92 @@ export default function CareersPage() {
                   </svg>
                 </span>
                 <h3 className="careers-success__title">
-                  Application received, {submittedData.name}!
+                  Message received, {submittedData.name}!
                 </h3>
                 <p className="careers-success__desc">
-                  Thank you for applying for <strong>{submittedData.role}</strong>.
-                  Our team will reach out to <strong>{submittedData.email}</strong>{' '}
-                  within 3 business days.
+                  Thank you for reaching out about <strong>{submittedData.role}</strong>.
+                  Our team will reply to <strong>{submittedData.email}</strong> shortly.
                 </p>
                 <button
                   type="button"
-                  className="careers-form__submit"
+                  className="careers-ref-submit"
                   onClick={handleResetForm}
                 >
-                  Send Another Application
+                  Send Another Message
                 </button>
               </div>
             ) : (
-              <form className="careers-form" onSubmit={handleSubmit} noValidate>
-                <div className="careers-form__head">
-                  <h2 className="careers-form__title">
-                    Have a Question or Ready to Apply?
+              <form className="careers-ref-form" onSubmit={handleSubmit} noValidate>
+                <div className="careers-ref-form__head">
+                  <h2 className="careers-ref-form__title">
+                    &ldquo;Have a Question or an Idea?
+                    <br />
+                    Let&apos;s Make It Happen Together.&rdquo;
                   </h2>
-                  <p className="careers-form__sub">
-                    Choose a role below or send a general note—we&apos;d love to
-                    hear from you.
+                  <p className="careers-ref-form__sub">
+                    Share your career interests and explore opportunities
+                    <br className="careers-ref-sub-break" />{' '}
+                    with our team.
                   </p>
                 </div>
 
-                <label className="careers-field">
-                  <span className="careers-field__label">Role / Interest</span>
-                  <select
-                    className="careers-field__input careers-field__select"
-                    value={formData.role}
-                    onChange={handleFieldChange('role')}
-                  >
-                    {allRoleOptions.map((opt) => (
-                      <option key={opt.title} value={opt.title}>
-                        {opt.title} — {opt.dept}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <div className="careers-form__row">
-                  <label className="careers-field">
-                    <span className="careers-field__label">First name *</span>
+                <div className="careers-ref-form__row">
+                  <label className="careers-ref-field">
+                    <span className="careers-ref-field__label">First name</span>
                     <input
                       id="careers-first-name"
                       type="text"
                       required
-                      placeholder="Aarav"
-                      className="careers-field__input"
+                      placeholder="First name"
+                      className="careers-ref-field__input"
                       value={formData.firstName}
                       onChange={handleFieldChange('firstName')}
                     />
                   </label>
 
-                  <label className="careers-field">
-                    <span className="careers-field__label">Last name</span>
+                  <label className="careers-ref-field">
+                    <span className="careers-ref-field__label">Last name</span>
                     <input
                       type="text"
-                      placeholder="Kumar"
-                      className="careers-field__input"
+                      placeholder="Last name"
+                      className="careers-ref-field__input"
                       value={formData.lastName}
                       onChange={handleFieldChange('lastName')}
                     />
                   </label>
                 </div>
 
-                <div className="careers-form__row">
-                  <label className="careers-field">
-                    <span className="careers-field__label">Email Address *</span>
+                <div className="careers-ref-form__row">
+                  <label className="careers-ref-field">
+                    <span className="careers-ref-field__label">Email Address</span>
                     <input
                       type="email"
                       required
                       placeholder="you@example.com"
-                      className="careers-field__input"
+                      className="careers-ref-field__input"
                       value={formData.email}
                       onChange={handleFieldChange('email')}
                     />
                   </label>
 
-                  <label className="careers-field">
-                    <span className="careers-field__label">Phone Number</span>
+                  <label className="careers-ref-field">
+                    <span className="careers-ref-field__label">Phone Number</span>
                     <input
                       type="tel"
                       placeholder="+91 98765 43210"
-                      className="careers-field__input"
+                      className="careers-ref-field__input"
                       value={formData.phone}
                       onChange={handleFieldChange('phone')}
                     />
                   </label>
                 </div>
 
-                <label className="careers-field">
-                  <span className="careers-field__label">
-                    Portfolio / LinkedIn / GitHub URL (optional)
-                  </span>
-                  <input
-                    type="url"
-                    placeholder="https://linkedin.com/in/yourname"
-                    className="careers-field__input"
-                    value={formData.portfolio}
-                    onChange={handleFieldChange('portfolio')}
-                  />
-                </label>
-
-                <label className="careers-field">
-                  <span className="careers-field__label">
-                    Why Nexyuga? / Short Bio *
-                  </span>
+                <label className="careers-ref-field">
+                  <span className="careers-ref-field__label">Message</span>
                   <textarea
                     required
-                    placeholder="Share a quick note about your work, projects, or what excites you about inclusive innovation..."
-                    className="careers-field__textarea"
+                    placeholder="Share your career interests or message..."
+                    className="careers-ref-field__textarea"
                     value={formData.message}
                     onChange={handleFieldChange('message')}
                   />
@@ -792,9 +705,8 @@ export default function CareersPage() {
                   </p>
                 )}
 
-                <button type="submit" className="careers-form__submit">
-                  <span>Submit Application</span>
-                  <span aria-hidden="true">→</span>
+                <button type="submit" className="careers-ref-submit">
+                  Send Message
                 </button>
               </form>
             )}

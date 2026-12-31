@@ -1350,17 +1350,99 @@
 }
 
 @media (max-width: 640px) {
-  .vt-shell {
-    padding: 28px 18px;
-    border-radius: 22px;
+  .vithara-section {
+    padding-block: 36px;
   }
 
-  .vt-side-col {
-    grid-template-columns: 1fr;
+  .vt-section {
+    padding-block: 36px;
+  }
+
+  .vt-shell {
+    max-width: 100%;
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+
+  .vt-header {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .vt-title {
+    font-size: clamp(23px, 6.4vw, 28px);
+    line-height: 1.2;
+  }
+
+  .vt-lead {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .vt-feature {
+    min-height: 0;
+    padding: 20px 18px;
+    border-radius: 18px;
+    gap: 16px;
+  }
+
+  .vt-feature__portrait-wrap {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+  }
+
+  .vt-feature__body {
+    gap: 10px;
+  }
+
+  .vt-feature__quote {
+    font-size: 15px;
+    line-height: 1.52;
   }
 
   .vt-feature__author {
+    padding-top: 12px;
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
+  }
+
+  .vt-controls__btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Horizontal swipe strip instead of 4 tall stacked cards */
+  .vt-side-col {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .vt-side-col::-webkit-scrollbar {
+    display: none;
+  }
+
+  .vt-side-col:last-child {
+    display: none;
+  }
+
+  .vt-card {
+    flex: 0 0 82%;
+    min-width: 230px;
+    min-height: 152px;
+    padding: 16px;
+    gap: 12px;
+    scroll-snap-align: start;
+  }
+
+  .vt-card__quote {
+    font-size: 13.5px;
+    line-height: 1.48;
   }
 }

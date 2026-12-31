@@ -143,6 +143,14 @@ button {
 }
 
 @media (max-width: 767px) {
+  .section {
+    padding-block: 40px;
+  }
+
+  .section--lg {
+    padding-block: 48px;
+  }
+
   .section-split {
     margin-top: var(--space-4);
     gap: var(--space-3);

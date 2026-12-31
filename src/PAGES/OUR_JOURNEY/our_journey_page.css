@@ -905,6 +905,12 @@
   contain-intrinsic-size: auto 520px;
 }
 
+@media (max-width: 767px) {
+  .journey-section {
+    padding-block: 40px;
+  }
+}
+
 /* Beyond Recognition */
 .container.beyond-grid {
   width: 100%;

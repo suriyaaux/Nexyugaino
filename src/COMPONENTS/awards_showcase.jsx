@@ -39,6 +39,7 @@ export default function AwardsShowcase() {
   const path0Ref = useRef(null);
   const timelineRef = useRef(null);
   const progressRef = useRef(0);
+  const currentStopIdxRef = useRef(0);
   const activeTweenRef = useRef(null);
   const isInViewRef = useRef(false);
   const glowRefs = useRef([]);
@@ -351,7 +352,7 @@ export default function AwardsShowcase() {
       );
       observer.observe(stage);
 
-      // One scroll = one award card, slow and cinematic
+      // One scroll = one award card, smooth & momentum-safe
       const stops = [
         'intro',
         ...MILESTONES.map((m) => `milestone-${m.id}`),
@@ -359,8 +360,10 @@ export default function AwardsShowcase() {
       ];
       let isStepping = false;
       let stepCooldownTimer = null;
+      let lastWheelTs = 0;
+      let lastWheelAbs = 0;
 
-      // Estimate current nearest stop index from timeline time
+      // Sync explicit stop index from saved timeline position
       const getCurrentStopIndex = () => {
         const curTime = tl.time();
         let bestIdx = 0;
@@ -376,11 +379,13 @@ export default function AwardsShowcase() {
         });
         return bestIdx;
       };
+      currentStopIdxRef.current = getCurrentStopIndex();
 
       // Center-zone wheel handler:
       // - While scrolling over the CENTER path area (22%–78% width), the page and
-      //   our_journey_full.svg viewport stay strictly still while stepping awards.
-      // - Only scrolling on the LEFT (<22%) or RIGHT (>78%) margins scrolls the page.
+      //   our_journey_full.svg viewport stay strictly still while stepping awards
+      //   EXACTLY one award per scroll gesture.
+      // - Scrolling on the LEFT (<22%) or RIGHT (>78%) margins scrolls the page normally.
       const handleWheel = (e) => {
         const rect = viewport.getBoundingClientRect();
         if (!rect.width) return;
@@ -391,17 +396,25 @@ export default function AwardsShowcase() {
         e.preventDefault();
         e.stopPropagation();
 
-        if (Math.abs(rect.top) > 1) {
+        const now = performance.now();
+        const absDelta = Math.abs(e.deltaY);
+        const dt = now - lastWheelTs;
+        const isTrackpadTail = dt < 140 && absDelta <= lastWheelAbs * 1.15;
+        lastWheelTs = now;
+        lastWheelAbs = absDelta;
+
+        // Align viewport cleanly once if slightly offset (never jitter every tick)
+        if (!isStepping && Math.abs(rect.top) > 12) {
           window.scrollTo({
             top: window.scrollY + rect.top,
-            behavior: 'auto',
+            behavior: 'smooth',
           });
         }
 
-        if (Math.abs(e.deltaY) < 4 || isStepping) return;
+        if (absDelta < 6 || isStepping || isTrackpadTail) return;
 
         const dir = e.deltaY > 0 ? 1 : -1;
-        const currentIdx = getCurrentStopIndex();
+        const currentIdx = currentStopIdxRef.current;
         const nextIdx = Math.max(0, Math.min(stops.length - 1, currentIdx + dir));
         if (nextIdx === currentIdx) return;
 
@@ -409,16 +422,17 @@ export default function AwardsShowcase() {
         if (typeof targetTime !== 'number') return;
 
         isStepping = true;
+        currentStopIdxRef.current = nextIdx;
         if (activeTweenRef.current) activeTweenRef.current.kill();
         activeTweenRef.current = tl.tweenTo(targetTime, {
-          duration: 2.2,
+          duration: 1.25,
           ease: 'power2.inOut',
           onComplete: () => {
             progressRef.current = tl.progress();
             activeTweenRef.current = null;
             stepCooldownTimer = window.setTimeout(() => {
               isStepping = false;
-            }, 180);
+            }, 140);
           },
         });
       };
@@ -486,6 +500,7 @@ export default function AwardsShowcase() {
       typeof window !== 'undefined' && window.matchMedia('(min-width: 901px)').matches;
 
     setActiveIdx(clamped);
+    currentStopIdxRef.current = clamped + 1;
 
     if (isDesktop && !prefersReduced) {
       const tl = timelineRef.current;
@@ -496,7 +511,7 @@ export default function AwardsShowcase() {
           activeTweenRef.current = null;
         }
         activeTweenRef.current = tl.tweenTo(labelTime, {
-          duration: Math.max(0.85, Math.min(2.2, Math.abs(labelTime - tl.time()) * 0.65)),
+          duration: 1.25,
           ease: 'power2.inOut',
           onComplete: () => {
             activeTweenRef.current = null;
@@ -518,10 +533,10 @@ export default function AwardsShowcase() {
 
   const handleStageKeyDown = (e) => {
     if (!isSectionActive) return;
-    if (e.key === 'ArrowRight') {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       goToMilestone(activeIdx + 1);
-    } else if (e.key === 'ArrowLeft') {
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       goToMilestone(activeIdx - 1);
     }
