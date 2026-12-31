@@ -139,6 +139,8 @@ const VITHARA_TESTIMONIALS = [
   },
 ];
 
+const STORY_AUTO_DELAY_MS = 4800;
+
 function QuoteMarkIcon({ size = 24, color = '#173a25' }) {
   return (
     <svg width={size} height={size * 0.78} viewBox="0 0 28 22" fill="none" aria-hidden="true">
@@ -160,6 +162,15 @@ export default function ProductsPage({ onNavigate }) {
   const [spotlightBook, setSpotlightBook] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [activeStoryIdx, setActiveStoryIdx] = useState(0);
+  const [isStoryPaused, setIsStoryPaused] = useState(false);
+
+  useEffect(() => {
+    if (isStoryPaused || prefersReducedMotion()) return undefined;
+    const timer = window.setTimeout(() => {
+      setActiveStoryIdx((prev) => (prev + 1) % VITHARA_TESTIMONIALS.length);
+    }, STORY_AUTO_DELAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [activeStoryIdx, isStoryPaused]);
   const pageRef = useRef(null);
   const scrollRafRef = useRef(0);
   const spotlightTimerRef = useRef(0);
@@ -1084,7 +1095,8 @@ export default function ProductsPage({ onNavigate }) {
         });
         const leftCards = surrounding.slice(0, 2);
         const rightCards = surrounding.slice(2, 4);
-        const progressPct = ((activeStoryIdx + 1) / total) * 100;
+        const baseProgressPct = (activeStoryIdx / total) * 100;
+        const segmentPct = (1 / total) * 100;
 
         const goStory = (nextIdx) => {
           setActiveStoryIdx(((nextIdx % total) + total) % total);
@@ -1092,7 +1104,17 @@ export default function ProductsPage({ onNavigate }) {
 
         return (
           <section className="vithara-section vt-section" id="vithara-testimonials">
-            <div className="container vt-shell">
+            <div
+              className="container vt-shell"
+              onMouseEnter={() => setIsStoryPaused(true)}
+              onMouseLeave={() => setIsStoryPaused(false)}
+              onFocus={() => setIsStoryPaused(true)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) {
+                  setIsStoryPaused(false);
+                }
+              }}
+            >
               <div className="vt-header">
                 <div className="vt-header__left">
                   <span className="vt-pill">User Stories</span>
@@ -1149,9 +1171,10 @@ export default function ProductsPage({ onNavigate }) {
                     <div className="vt-feature__top">
                       <div className="vt-feature__portrait-wrap">
                         <img
+                          key={`portrait-${featured.id}`}
                           src={featured.avatar}
                           alt={featured.name}
-                          className="vt-feature__portrait"
+                          className="vt-feature__portrait vt-anim-portrait"
                         />
                       </div>
                       <span className="vt-feature__counter">
@@ -1185,8 +1208,19 @@ export default function ProductsPage({ onNavigate }) {
                     </button>
                     <div className="vt-controls__track" aria-hidden="true">
                       <span
-                        className="vt-controls__fill"
-                        style={{ width: `${progressPct}%` }}
+                        className="vt-controls__fill-done"
+                        style={{ width: `${baseProgressPct}%` }}
+                      />
+                      <span
+                        key={`vt-timer-${activeStoryIdx}`}
+                        className={`vt-controls__fill-active ${
+                          isStoryPaused ? 'is-paused' : ''
+                        }`}
+                        style={{
+                          left: `${baseProgressPct}%`,
+                          width: `${segmentPct}%`,
+                          animationDuration: `${STORY_AUTO_DELAY_MS}ms`,
+                        }}
                       />
                     </div>
                     <button
